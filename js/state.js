@@ -6,7 +6,8 @@ const STORAGE_KEY = 'glassbox-state';
 
 // key: the digit that jumps to the lab (0 = overview). half: which skill the
 // lab trains, used by the overview map. "machinery" labs simulate Claude's
-// internals, "questions" labs train the exam format itself, "field" labs
+// internals, "questions" labs train the exam format itself, "partner" labs
+// cover the client-rollout material between the exam and the field, "field" labs
 // go beyond the exam into the job it certifies for. The id stays
 // "machinery"; the overview renders it as "See how it works", which is the
 // wording a first-time reader actually parses.
@@ -25,6 +26,10 @@ export const LABS = [
   { id: 'traps', key: '7', half: 'questions', label: 'Traps', hint: 'Distractor lures and near-miss stems, side by side' },
   { id: 'antipatterns', key: '8', half: 'questions', label: 'Anti-patterns', hint: 'The traps the exam loves to test' },
   { id: 'drill', key: '9', half: 'questions', label: 'Drill', hint: 'Answer the question bank and score yourself' },
+  // In between: the partner track. What a client rollout of Claude Code
+  // needs that the exam leaves out, and which credential covers what.
+  { id: 'partner', key: 'p', half: 'partner', label: 'Partner: Claude Code', hint: 'Deployment paths, install day, isolation layers and headless runs, as client scenarios' },
+  { id: 'tracks', key: 't', half: 'partner', label: 'Tracks & badges', hint: 'Foundations vs Partner badge vs Professional: what each covers, and the org-wide CLAUDE.md' },
   // Beyond the exam: the FDE track, the job the exam's skills are used in.
   // Keys: e(ngineer), m(ethod), h(arness), x (e-x-pectations).
   { id: 'fde', key: 'e', half: 'field', label: 'FDE: Role', hint: 'Who forward deployed engineers are, what they are measured on, and how the exam carries over' },

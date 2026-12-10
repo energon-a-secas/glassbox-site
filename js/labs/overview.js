@@ -24,6 +24,8 @@ import { ANTIPATTERNS } from '../data/antipatterns.js';
 import { FDE_PHASES, FDE_GATES, FDE_BRIDGE, FDE_LADDER } from '../data/fde.js';
 import { EVAL_TERMS, EVAL_RULES } from '../data/fde-evals.js';
 import { COMPARE_CASES } from '../data/fde-expect.js';
+import { PT_SIM, PARTNER_FIXES } from '../data/partner.js';
+import { TRACK_TOPICS, TRACK_BADGES } from '../data/tracks.js';
 import { escHtml } from '../utils.js';
 
 // Editorial card copy, keyed by lab id. Falls back to the rail hint so a
@@ -77,6 +79,14 @@ const CARDS = {
     desc: 'Sit a weighted slice of the bank in exam format, then read the reasoning for every option, right or wrong.',
     fact: `${QUESTIONS.length} questions · ${SCENARIOS.length} scenarios`,
   },
+  partner: {
+    desc: 'What a client rollout of Claude Code asks before any prompt is written: which cloud the traffic runs through, what the firewall must let out, which isolation layer the security review gets, how CI calls it. Worked as scenarios.',
+    fact: `${PT_SIM.steps.length}-call simulation · ${PARTNER_FIXES.length} course claims corrected`,
+  },
+  tracks: {
+    desc: 'Foundations, the Claude Partner Badge: Claude Code, and Architect: Professional side by side: what each covers, what earns it, and the org-wide CLAUDE.md the exam never mentions.',
+    fact: `${TRACK_BADGES.length} credentials · ${TRACK_TOPICS.filter((t) => t.gap).length} Foundations blind spots`,
+  },
   fde: {
     desc: 'Beyond the exam: who Anthropic’s forward deployed engineers are, what they are measured on, and where each exam domain does its work in the field.',
     fact: `${FDE_BRIDGE.length} domains mapped · ${FDE_LADDER.length} rungs`,
@@ -108,6 +118,7 @@ const DOMAIN_LABS = {
 const HALVES = [
   { id: 'machinery', title: 'See how it works' },
   { id: 'questions', title: 'Answer the questions' },
+  { id: 'partner', title: 'In between: the partner track' },
   { id: 'field', title: 'Beyond Foundations: the FDE track' },
 ];
 
