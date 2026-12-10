@@ -4,6 +4,18 @@
 // Kept exam-accurate: language mirrors the certification guide.
 
 export const TIPS = {
+  fde: {
+    term: 'Forward deployed engineer (FDE)',
+    body: 'An engineer in Anthropic’s Applied AI team who builds production Claude applications <em>inside</em> a customer’s systems (MCP servers, sub-agents, agent skills) and codifies the repeatable patterns back into the product. Not on the exam; the job its skills are used in.',
+  },
+  golden_dataset: {
+    term: 'Golden dataset',
+    body: 'The versioned, locked set of cases an agent is scored against: production snapshots with inputs frozen as the agent sees them, production proportions, the rationale behind each label, and a held-out split.',
+  },
+  shadow_mode: {
+    term: 'Shadow mode',
+    body: 'The agent runs on live cases but its outputs are not acted on. Experts grade it and the current process on the same rubric, which measures quality, cost and latency before go-live.',
+  },
   agentic_loop: {
     term: 'Agentic loop',
     body: 'Send a request with tools, read <code>stop_reason</code>, run any requested tool, append the result to history, and repeat. The model drives which tool comes next.',
