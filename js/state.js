@@ -6,7 +6,8 @@ const STORAGE_KEY = 'glassbox-state';
 
 // key: the digit that jumps to the lab (0 = overview). half: which skill the
 // lab trains, used by the overview map. "machinery" labs simulate Claude's
-// internals, "questions" labs train the exam format itself. The id stays
+// internals, "questions" labs train the exam format itself, "field" labs
+// go beyond the exam into the job it certifies for. The id stays
 // "machinery"; the overview renders it as "See how it works", which is the
 // wording a first-time reader actually parses.
 export const LABS = [
@@ -24,6 +25,8 @@ export const LABS = [
   { id: 'traps', key: '7', half: 'questions', label: 'Traps', hint: 'Distractor lures and near-miss stems, side by side' },
   { id: 'antipatterns', key: '8', half: 'questions', label: 'Anti-patterns', hint: 'The traps the exam loves to test' },
   { id: 'drill', key: '9', half: 'questions', label: 'Drill', hint: 'Answer the question bank and score yourself' },
+  // Beyond the exam: the job the exam's skills are used in. 'e' for engineer.
+  { id: 'fde', key: 'e', half: 'field', label: 'Field Guide', hint: 'How Anthropic’s forward deployed engineers take an agent to production' },
 ];
 
 export const state = {

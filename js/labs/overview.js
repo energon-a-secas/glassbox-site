@@ -21,6 +21,7 @@ import { VERB_GROUPS, DISTINCTIONS } from '../data/vocab.js';
 import { PATTERNS } from '../data/patterns.js';
 import { LURES, PAIRS } from '../data/traps/index.js';
 import { ANTIPATTERNS } from '../data/antipatterns.js';
+import { FDE_PHASES, FDE_SOURCES } from '../data/fde.js';
 import { escHtml } from '../utils.js';
 
 // Editorial card copy, keyed by lab id. Falls back to the rail hint so a
@@ -74,6 +75,10 @@ const CARDS = {
     desc: 'Sit a weighted slice of the bank in exam format, then read the reasoning for every option, right or wrong.',
     fact: `${QUESTIONS.length} questions · ${SCENARIOS.length} scenarios`,
   },
+  fde: {
+    desc: 'Beyond the exam: how Anthropic’s forward deployed engineers take one agent from idea to production. The fit check, the golden dataset, graders, pass^k, and how to compare two models, every line sourced.',
+    fact: `${FDE_PHASES.reduce((a, p) => a + p.steps.length, 0)} steps · ${Object.keys(FDE_SOURCES).length} sources`,
+  },
 };
 
 // Which labs train each weighted domain. Orientation metadata: DOMAINS
@@ -89,6 +94,7 @@ const DOMAIN_LABS = {
 const HALVES = [
   { id: 'machinery', title: 'See how it works' },
   { id: 'questions', title: 'Answer the questions' },
+  { id: 'field', title: 'Use it in the field' },
 ];
 
 const labById = Object.fromEntries(LABS.map((l) => [l.id, l]));

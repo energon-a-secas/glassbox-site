@@ -15,6 +15,7 @@ import { mountOverview } from './labs/overview.js';
 import { mountContext } from './labs/context.js';
 import { mountVocab } from './labs/vocab.js';
 import { mountFoundations } from './labs/foundations.js';
+import { mountFde } from './labs/fde.js';
 
 const LAB_MOUNT = {
   overview: mountOverview,
@@ -30,6 +31,7 @@ const LAB_MOUNT = {
   traps: mountTraps,
   antipatterns: mountAntipatterns,
   drill: mountDrill,
+  fde: mountFde,
 };
 
 /** Mount the active lab into #labMount.
