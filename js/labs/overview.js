@@ -21,7 +21,9 @@ import { VERB_GROUPS, DISTINCTIONS } from '../data/vocab.js';
 import { PATTERNS } from '../data/patterns.js';
 import { LURES, PAIRS } from '../data/traps/index.js';
 import { ANTIPATTERNS } from '../data/antipatterns.js';
-import { FDE_PHASES, FDE_SOURCES } from '../data/fde.js';
+import { FDE_PHASES, FDE_GATES, FDE_BRIDGE, FDE_LADDER } from '../data/fde.js';
+import { EVAL_TERMS, EVAL_RULES } from '../data/fde-evals.js';
+import { COMPARE_CASES } from '../data/fde-expect.js';
 import { escHtml } from '../utils.js';
 
 // Editorial card copy, keyed by lab id. Falls back to the rail hint so a
@@ -76,8 +78,20 @@ const CARDS = {
     fact: `${QUESTIONS.length} questions · ${SCENARIOS.length} scenarios`,
   },
   fde: {
-    desc: 'Beyond the exam: how Anthropic’s forward deployed engineers take one agent from idea to production. The fit check, the golden dataset, graders, pass^k, and how to compare two models, every line sourced.',
-    fact: `${FDE_PHASES.reduce((a, p) => a + p.steps.length, 0)} steps · ${Object.keys(FDE_SOURCES).length} sources`,
+    desc: 'Beyond the exam: who Anthropic’s forward deployed engineers are, what they are measured on, and where each exam domain does its work in the field.',
+    fact: `${FDE_BRIDGE.length} domains mapped · ${FDE_LADDER.length} rungs`,
+  },
+  'fde-method': {
+    desc: 'The FDE team’s own idea-to-production method as a clickable track, with the fit check that routes a use case and the three documents that carry it.',
+    fact: `${FDE_PHASES.reduce((a, p) => a + p.steps.length, 0)} steps · ${FDE_GATES.length} gates`,
+  },
+  'fde-evals': {
+    desc: 'The anatomy of an eval run, three grader kinds, capability vs regression, the hillclimbing loop, and pass@k against pass^k on a live curve.',
+    fact: `${EVAL_TERMS.length} terms · ${EVAL_RULES.length} rules`,
+  },
+  'fde-expect': {
+    desc: 'Success criteria set before the build, the four stages every number comes from, and a model comparison where the better average hides a critical regression.',
+    fact: `${COMPARE_CASES.length} cases to compare`,
   },
 };
 
@@ -94,7 +108,7 @@ const DOMAIN_LABS = {
 const HALVES = [
   { id: 'machinery', title: 'See how it works' },
   { id: 'questions', title: 'Answer the questions' },
-  { id: 'field', title: 'Use it in the field' },
+  { id: 'field', title: 'Beyond Foundations: the FDE track' },
 ];
 
 const labById = Object.fromEntries(LABS.map((l) => [l.id, l]));

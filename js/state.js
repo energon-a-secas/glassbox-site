@@ -25,8 +25,12 @@ export const LABS = [
   { id: 'traps', key: '7', half: 'questions', label: 'Traps', hint: 'Distractor lures and near-miss stems, side by side' },
   { id: 'antipatterns', key: '8', half: 'questions', label: 'Anti-patterns', hint: 'The traps the exam loves to test' },
   { id: 'drill', key: '9', half: 'questions', label: 'Drill', hint: 'Answer the question bank and score yourself' },
-  // Beyond the exam: the job the exam's skills are used in. 'e' for engineer.
-  { id: 'fde', key: 'e', half: 'field', label: 'Field Guide', hint: 'How Anthropic’s forward deployed engineers take an agent to production' },
+  // Beyond the exam: the FDE track, the job the exam's skills are used in.
+  // Keys: e(ngineer), m(ethod), h(arness), x (e-x-pectations).
+  { id: 'fde', key: 'e', half: 'field', label: 'FDE: Role', hint: 'Who forward deployed engineers are, what they are measured on, and how the exam carries over' },
+  { id: 'fde-method', key: 'm', half: 'field', label: 'FDE: Method', hint: 'Idea to production in thirteen steps, three gates and a fit check' },
+  { id: 'fde-evals', key: 'h', half: 'field', label: 'FDE: Evals', hint: 'Eval anatomy, graders, hillclimbing, pass@k vs pass^k' },
+  { id: 'fde-expect', key: 'x', half: 'field', label: 'FDE: Metrics', hint: 'Success criteria, where numbers come from, comparing two models' },
 ];
 
 export const state = {

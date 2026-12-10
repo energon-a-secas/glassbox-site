@@ -89,7 +89,7 @@ export const FDE_ROLE = {
   scale: [
     { when: 'May 2026', text: 'Anthropic co-founds an enterprise AI services company with Blackstone, Hellman & Friedman and Goldman Sachs; Anthropic’s applied AI engineers work alongside its engineers inside mid-sized businesses.', quote: 'Enterprise demand for Claude is significantly outpacing any single delivery model.', src: 'services' },
     { when: 'Oct 2026', text: 'Claude Frontier Academy: $100M to train 10,000 Frontier Deployed Engineers by the end of 2027, through a residency that practises use-case selection, security review and handover in a simulated enterprise deployment.', src: 'academy' },
-    { when: 'Dec 2026', text: 'The FDE team publishes its own five-phase, thirteen-step method for taking one agent from idea to production (the backbone of this lab).', src: 'ideas' },
+    { when: 'Dec 2026', text: 'The FDE team publishes its own five-phase, thirteen-step method for taking one agent from idea to production (the backbone of this track).', src: 'ideas' },
   ],
   stance: [
     { text: 'Prototypes are fast; production is slow. The delay is rarely the agent: it is system access, subject-matter-expert time, and risk and compliance sign-off.', src: 'ideas' },
@@ -192,66 +192,58 @@ export const FDE_GOLDEN = [
 ];
 // The `rule` lines are the source's; the `why` lines are ours.
 
-// ── 4. Eval vocabulary (Demystifying evals) ──────────────────
-export const EVAL_TERMS = [
-  { term: 'Task', def: 'A single test with defined inputs and success criteria.' },
-  { term: 'Trial', def: 'One attempt at a task. Outputs vary, so you run several.' },
-  { term: 'Grader', def: 'Logic that scores some aspect of performance. A task can have several, each with several assertions.' },
-  { term: 'Transcript', def: 'The complete record of a trial: outputs, tool calls, reasoning, intermediate results. Also called a trace or trajectory.' },
-  { term: 'Outcome', def: 'The final state of the environment: whether the reservation exists in the database, not whether the agent said it did.' },
-  { term: 'Evaluation harness', def: 'The infrastructure that runs evals end to end: runs tasks, records steps, grades, aggregates.' },
-  { term: 'Agent harness', def: 'The scaffold that lets a model act as an agent. Evaluating "an agent" evaluates harness and model together.' },
-  { term: 'Suite', def: 'A collection of tasks measuring a capability or behaviour, usually sharing a broad goal.' },
+
+export const FDE_ACCEPTANCE = [
+  { k: 'Accuracy targets', v: 'How each is measured, including sampling coverage and regression testing; set by risk tier.' },
+  { k: 'Critical errors', v: 'A short list, agreed with risk and compliance, of mistakes the agent must never make or must always catch.' },
+  { k: 'Human-in-the-loop checkpoints', v: 'Guardrails on high-risk or irreversible actions.' },
+  { k: 'Entitlements', v: 'Which systems and data the agent can read or write, and what stays human-only.' },
+  { k: 'Interaction', v: 'How the agent is triggered, where users see its output, how they escalate or override it.' },
+  { k: 'Business metrics', v: 'Leading and lagging measures, and how each is baselined.' },
 ];
 
-export const GRADERS = [
-  { kind: 'Code', examples: 'String match, unit tests, static analysis, outcome and tool-call checks', good: 'Fast, cheap, objective, reproducible, easy to debug', bad: 'Brittle to valid variations; no nuance for subjective tasks' },
-  { kind: 'Model', examples: 'Rubrics, natural-language assertions, pairwise comparison, reference-based, multi-judge', good: 'Flexible, scalable, handles open-ended output', bad: 'Non-deterministic, costlier, must be calibrated against humans' },
-  { kind: 'Human', examples: 'SME review, spot checks, A/B tests, inter-annotator agreement', good: 'Gold standard; calibrates the model graders', bad: 'Slow, expensive, does not scale' },
+// The three points in the method where a decision is made and written down.
+// Step numbers index FDE_PHASES. Sourced: the method names each of them.
+export const FDE_GATES = [
+  { at: 1, label: 'Route', text: 'Two checkpoints send the use case to build, delay, redirect or backlog.' },
+  { at: 5, label: 'Criteria signed', text: 'Acceptance criteria agreed in writing before the build starts.' },
+  { at: 11, label: 'Go / no-go', text: 'Near-mechanical, because it is read against the criteria from step 5.' },
 ];
 
-export const EVAL_RULES = [
-  { text: 'Start early: 20 to 50 simple tasks drawn from real failures is a great start.', src: 'evals' },
-  { text: 'Capability evals should start at a low pass rate, a hill to climb. Regression evals should sit near 100%. A capability eval that saturates graduates into the regression suite.', src: 'evals' },
-  { text: 'Write tasks two domain experts would grade the same way, each with a reference solution that passes every grader. A 0% pass rate across many trials usually means a broken task.', src: 'evals' },
-  { text: 'Test both directions: when the behaviour should happen and when it should not, or the agent optimises one-sidedly.', src: 'evals' },
-  { text: 'Isolate every trial in a clean environment. Shared state causes correlated failures or inflated scores.', src: 'evals' },
-  { text: 'Grade the outcome, not a rigid step sequence. Give LLM judges an "Unknown" option and score each dimension separately.', src: 'evals' },
-  { text: 'Read the transcripts. Without them you cannot tell an agent error from a grader rejecting a valid answer.', src: 'evals' },
-  { text: 'Weight graders by the cost of each error type. In regulated workflows a missed error usually costs more than a false alarm.', src: 'ideas' },
-  { text: 'Cluster failures before patching: it keeps the agent tuned to the workflow rather than to individual cases.', src: 'ideas' },
-  { text: 'Use a different model to grade than the one that produced the output, with thinking on so it reasons before it scores.', src: 'success' },
+// ── 4. Beyond Foundations ────────────────────────────────────
+// The ladder. The two Academy badges are sourced; placing the Foundations
+// exam on the first rung is ours (the Academy page does not mention it).
+export const FDE_LADDER = [
+  { label: 'Claude Certified Architect, Foundations', what: 'Know how the pieces work: the agent loop, tools and MCP, Claude Code config, prompting, context.', ours: true },
+  { label: 'Claude Resident Engineer', what: 'Badge for passing the Academy’s initial multi-day programme: use-case selection, security review and handover, practised in a simulated enterprise deployment.', src: 'academy' },
+  { label: 'Claude Frontier Deployed Engineer', what: 'Badge for passing the end-of-residency assessment, after leading a real Claude use case at your own organisation for 12 weeks. First expected early 2027.', src: 'academy' },
 ];
 
-// ── 5. Success criteria (Claude docs) ─────────────────────────
-export const SUCCESS_SMAR = [
-  { k: 'Specific', v: 'Not "good performance": "accurate sentiment classification".' },
-  { k: 'Measurable', v: 'Quantitative metrics, or qualitative scales applied consistently alongside them.' },
-  { k: 'Achievable', v: 'Grounded in benchmarks, prior experiments or expert knowledge; not beyond frontier models.' },
-  { k: 'Relevant', v: 'Citation accuracy matters for a medical app, much less for a casual chatbot.' },
+// Each exam domain, and where the FDE method puts it to work. The mapping is
+// ours; the step numbers point at FDE_PHASES, which is sourced.
+export const FDE_BRIDGE = [
+  { domain: 'd1', steps: [3, 6], use: 'Triggers, decision points, escalation paths and sub-agents are designed in step 3 and built in step 6. Coordinator/subagent is the shape of most of them.' },
+  { domain: 'd2', steps: [4, 7], use: 'One MCP server per source system is the platform. The same servers, pointed at snapshots, become the eval environment.' },
+  { domain: 'd3', steps: [6, 13], use: 'Skills, hooks and CLAUDE.md are how the agent’s instructions stay in step with the SOP once it is live.' },
+  { domain: 'd4', steps: [6, 8], use: 'The system prompt is written from the SOP; hillclimbing is mostly prompt, tool and skill patches against the eval set.' },
+  { domain: 'd5', steps: [7, 10], use: 'Frozen inputs, structured errors and escalation paths are what the golden set and shadow mode actually test.' },
 ];
 
-export const SUCCESS_CRITERIA = [
-  { k: 'Task fidelity', how: 'Exact match against labelled answers' },
-  { k: 'Consistency', how: 'Similarity between answers to paraphrased questions' },
-  { k: 'Relevance and coherence', how: 'ROUGE-L against reference summaries' },
-  { k: 'Tone and style', how: 'LLM-graded 1–5 scale' },
-  { k: 'Privacy preservation', how: 'LLM-graded yes/no check for sensitive data' },
-  { k: 'Context utilization', how: 'LLM-graded ordinal scale' },
-  { k: 'Latency', how: 'Measured per request' },
-  { k: 'Price', how: 'Cost per case' },
+// The layered ownership model. `talk` states the customer layer / shared
+// platform split; `jdFde` the feedback into Product and Engineering; `ideas`
+// the platform contents.
+export const FDE_LAYERS = [
+  { id: 'customer', label: 'Customer layer', items: ['SOPs and decision logic', 'Source systems', 'SMEs and the business DRI'], src: 'talk' },
+  { id: 'platform', label: 'Shared platform', items: ['MCP servers, one per system', 'Sandboxed runtime', 'Eval suite and runbooks'], src: 'ideas' },
+  { id: 'anthropic', label: 'Anthropic', items: ['Claude models', 'Agent SDK, Claude Code', 'MCP, agent skills'], src: 'jdHead' },
 ];
 
-// ── 6. Comparing two models ──────────────────────────────────
-// A recipe, assembled from the sources above. Each step cites where its
-// substance comes from; the ordering into one procedure is ours.
-export const MODEL_COMPARE = [
-  { text: 'Lock the golden set version and the graders before either model runs. Same set, same graders, or the comparison is meaningless.', src: 'ideas' },
-  { text: 'Keep the agent harness fixed and change only the model: an agent eval scores harness and model together, so changing both hides which one moved.', src: 'evals' },
-  { text: 'Run several trials per case for each model, and report pass^k for anything customer-facing, not only pass@1.', src: 'evals' },
-  { text: 'Diff per case, not only the aggregate: a flat average can hide one model fixing ten cases and breaking ten others, including a critical error.', src: 'ideas', ours: true },
-  { text: 'Check the critical-error list separately from accuracy. One critical error can veto a model that wins on average.', src: 'ideas' },
-  { text: 'Read the transcripts of every case that flipped, to tell a real regression from a grader that rejects a new but valid answer.', src: 'evals' },
-  { text: 'Put cost per case and latency next to quality. A new model is adopted when it clears the acceptance criteria, not when it scores higher.', src: 'ideas', ours: true },
-  { text: 'Treat a model upgrade as a change like any other: it runs the regression suite before it ships.', src: 'ideas' },
+// What the FDE is trying to move, in the units the organisation is measured
+// in (jdHead) and the units the method baselines (ideas).
+export const FDE_GOALS = [
+  { k: 'Time to value', v: 'From idea to a production agent. Prototypes take days; the work is in access, SME time and sign-off.', src: 'jdHead' },
+  { k: 'Adoption', v: 'Phased rollout with human review that eases as trust builds.', src: 'ideas' },
+  { k: 'Production milestones', v: 'Shadow mode, go-live sign-off, rollout. Each read against criteria agreed up front.', src: 'ideas' },
+  { k: 'Business ROI', v: 'Against the baselines taken on day one: volume, cycle time, error rate, quality, cost per case.', src: 'ideas' },
+  { k: 'Repeatability', v: 'Codified deployment patterns, fed back to Product and Engineering, so the next engagement starts further along.', src: 'jdFde' },
 ];

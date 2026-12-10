@@ -16,6 +16,9 @@ import { mountContext } from './labs/context.js';
 import { mountVocab } from './labs/vocab.js';
 import { mountFoundations } from './labs/foundations.js';
 import { mountFde } from './labs/fde.js';
+import { mountFdeMethod } from './labs/fde-method.js';
+import { mountFdeEvals } from './labs/fde-evals.js';
+import { mountFdeExpect } from './labs/fde-expect.js';
 
 const LAB_MOUNT = {
   overview: mountOverview,
@@ -32,6 +35,9 @@ const LAB_MOUNT = {
   antipatterns: mountAntipatterns,
   drill: mountDrill,
   fde: mountFde,
+  'fde-method': mountFdeMethod,
+  'fde-evals': mountFdeEvals,
+  'fde-expect': mountFdeExpect,
 };
 
 /** Mount the active lab into #labMount.
@@ -41,11 +47,16 @@ const LAB_MOUNT = {
  *  its subsection view is scanned out of the markup the lab just wrote. */
 let unmount = null;
 export function mountLab(s) {
-  const mount = $('labMount');
-  if (!mount) return;
+  const old = $('labMount');
+  if (!old) return;
   if (typeof unmount === 'function') unmount();
   unmount = null;
-  mount.innerHTML = '';
+  // A fresh, empty node per mount. Labs delegate with root.addEventListener,
+  // and #labMount used to survive every mount, so each visit stacked one more
+  // listener: on a second visit an Anti-patterns card toggled twice and never
+  // flipped, a drill click ran twice. Swapping the node drops them all.
+  const mount = old.cloneNode(false);
+  old.replaceWith(mount);
   document.body.dataset.lab = s.activeLab;
   document.body.dataset.capture = ''; // labs opt back in on mount (drill does)
   const ret = (LAB_MOUNT[s.activeLab] || (() => {}))(mount);
