@@ -85,7 +85,7 @@ js/
     drill-recall.js  The drill's "Since last time" card: history.js aggregates → the setup view's domain bars and its two preset buttons
     loop-theory.js  context-stores.js  sdk-tools.js  sdk-bench.js  sdk-sessions.js  mcp-stdio.js  mcp-lifecycle.js
                     Partials, not labs: HTML builders (+ an optional binder, or a `*Click(e)` that returns whether it consumed the event) imported by loop.js / context.js / sdk.js / mcp.js so those stay under the 500-line cap
-docs/architecture.mmd + .svg   Diagram source + render
+docs/architecture.mmd + .svg   Diagram source + render (`make diagram` re-renders the svg)
 ```
 
 ## Conventions

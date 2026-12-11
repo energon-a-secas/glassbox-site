@@ -33,7 +33,7 @@ export const SDK_TS = {
 const client = new Anthropic();
 
 const resp = await client.messages.create({
-  model: "claude-sonnet-4-6",
+  model: "claude-sonnet-5-5",
   max_tokens: 1024,
   system: "You are a customer support agent.",
   messages: [
@@ -42,9 +42,9 @@ const resp = await client.messages.create({
 });
 
 // content is a union of block types - narrow before reading .text
-const first = resp.content[0];
-console.log(first.type === "text" ? first.text : "");`,
-    note: 'The same five fields, in the same order, with the same snake_case names. The wire format is the wire format. The one real difference is at the end: <code>content</code> is a <em>discriminated union</em> of block types, so you narrow on <code>type</code> before touching <code>.text</code>. That is the type system telling you something true about the API that the Python version lets you forget until a tool-use block arrives at <code>content[0]</code>.',
+const text = resp.content.find((b) => b.type === "text");
+console.log(text?.type === "text" ? text.text : "");`,
+    note: 'The same five fields, in the same order, with the same snake_case names. The wire format is the wire format. The one real difference is at the end: <code>content</code> is a <em>discriminated union</em> of block types, so you narrow on <code>type</code> before touching <code>.text</code>. That is the type system telling you something true about the API that the Python version lets you forget until a thinking or tool-use block arrives at <code>content[0]</code>. Current models think by default, so that can happen on the very first call.',
   },
 
   l1: {
@@ -68,7 +68,7 @@ const messages: Anthropic.MessageParam[] = [
 
 while (true) {
   const resp = await client.messages.create({
-    model: "claude-sonnet-4-6", max_tokens: 1024,
+    model: "claude-sonnet-5-5", max_tokens: 1024,
     system: SYSTEM, tools: TOOLS,
     tool_choice: { type: "auto" },
     messages,

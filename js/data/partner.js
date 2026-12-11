@@ -366,7 +366,7 @@ export const PARTNER_FIXES = [
   {
     topic: 'Model names',
     course: 'Names Haiku 4.5, Sonnet 4.6 and Opus 4.8, with per-model effort levels.',
-    now: 'The docs now reference Fable 5.2, Opus 5, Sonnet 5 and Haiku 5.5. The tiering logic holds; the names and the effort ceilings per model do not. Check the models overview before a client call.',
+    now: 'The docs now reference Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5. The tiering logic holds; the names and the effort ceilings per model do not. Check the models overview before a client call.',
     src: 'featAvail',
   },
   {
