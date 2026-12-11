@@ -43,6 +43,7 @@ function labTab(lab, mark) {
   const btn = el('button', 'lab-tab');
   btn.type = 'button';
   btn.dataset.lab = lab.id;
+  btn.dataset.half = lab.half;
   const chip = lab.id === 'overview' ? HOUSE : lab.key;
   // Inside its group the short label is enough ("FDE track" > "Evals");
   // the tooltip and the screen-reader name keep the full one.
@@ -67,6 +68,7 @@ function renderLabList(sections) {
     if (half.rail) {
       const head = el('div', 'rail-group');
       head.textContent = half.rail;
+      head.dataset.half = half.id;
       head.setAttribute('aria-hidden', 'true');
       inner.appendChild(head);
     }
@@ -98,6 +100,7 @@ function renderSubList(sections) {
 
   const head = el('div', 'rail-head');
   const half = lab && HALVES.find((h) => h.id === lab.half);
+  if (half) head.dataset.half = half.id;
   head.innerHTML = `${half && half.rail ? `<small>${escHtml(half.rail)}</small>` : ''}${lab ? escHtml(lab.label) : ''}`;
   inner.appendChild(head);
 

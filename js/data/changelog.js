@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-11', kind: 'site', ref: null,
+    title: 'Each group of labs has its own colour, and text is easier to read',
+    body: 'How it works is teal, Answer the questions gold, the partner track violet and the FDE track blue, in the menu, on the overview cards and chips, along each lab’s title rule and reading bar, and on the previous / next cards. Body text in cards and tables went from 14px to 15px, and the small labels that fell under the contrast floor (red tags on red tints, clay numbers on dark chips) now pass it.',
+    labs: [],
+  },
+  {
     date: '2026-12-11', kind: 'fixed', ref: 'e7be8d9',
     title: 'No more empty band above the footer, and steadier spacing',
     body: 'On a wide screen the lab menu made every page at least a screen tall, so short labs such as the Drill ended in a band of empty page before the footer. The menu now follows the lab’s own height. Sections get more room above them than blocks inside a section, the doubled rule under each lab title is gone, two lists lost a second bullet, and the previous / next cards sit clear of the lab and line up with it on phones.',

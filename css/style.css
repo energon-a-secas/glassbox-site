@@ -15,7 +15,7 @@
  *  header:             ember skin (kit), gradient end re-pointed at --bg
  *
  *  Typography scale (rem)
- *  --text-2xs: 0.6875 --text-xs: 0.75    --text-sm: 0.875   --text-base: 1
+ *  --text-2xs: 0.6875 --text-xs: 0.8125  --text-sm: 0.9375  --text-base: 1
  *  --text-lg: 1.125   --text-xl: 1.25    --text-2xl: 1.5
  *  --text-code: 0.85 (code samples)   --text-mono-sm: 0.8 (dense logs)
  *  --measure: 66ch (prose)   --measure-tight: 54ch (captions, columns)
@@ -94,6 +94,16 @@
      borders and fills keep the base hue. */
   --rose-text: #f2a7b1;
   --violet-text: #c4b5fd;
+  /* Category hues: one per group of labs (state.js HALVES), for wayfinding
+     only (the menu, the overview, a lab's masthead rule, the pager). They
+     stay off verdicts: green, rose and amber keep meaning right / wrong /
+     careful, so no group takes them, and clay stays the brand and the
+     default for the overview and the site group. All four clear 7:1 on
+     --bg, so they can carry small labels as well as fills. */
+  --cat-how: #4fc2b0;
+  --cat-ask: #e2b454;
+  --cat-partner: #b39ff7;
+  --cat-fde: #73b4ec;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --danger: #e11d48;
   --danger-hover: #f43f5e;
@@ -101,7 +111,11 @@
   /* --text-2xs is the floor for micro-labels (log kinds, rank chips). Study
      material is read in long sittings; nothing below 11px earns its place. */
   --text-2xs: 0.6875rem;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem;
+  /* --text-sm is the body size of nearly every card, table and note (two
+     thirds of the site's text), so it sits at 15px rather than 14: light
+     text on a dark ground reads thinner than the same size dark-on-light,
+     and these are long sittings. --text-xs follows one step up to 13px. */
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-base: 1rem;
   --text-lg: 1.125rem; --text-xl: 1.25rem; --text-2xl: 1.5rem;
   /* Two mono tiers, replacing the ad-hoc .74/.78/.8/.82/.84rem spread:
      --text-code for code samples, --text-mono-sm for dense logs and
@@ -1323,11 +1337,11 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 
 .loop-note { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 12px 14px; max-width: var(--measure); }
 .loop-note.is-empty { display: none; }
-.loop-note__tag { display: inline-block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--clay); margin-right: 8px; }
+.loop-note__tag { display: inline-block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-bright); margin-right: 8px; }
 
 .loop-flag { border: 1px solid rgba(224,90,107,.4); border-radius: var(--radius); overflow: hidden; background: rgba(224,90,107,.05); }
 .flag__head { padding: 10px 14px; font-weight: 650; border-bottom: 1px solid rgba(224,90,107,.25); }
-.flag__badge { display: inline-block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--rose); background: rgba(224,90,107,.15); padding: 2px 8px; border-radius: 999px; margin-right: 8px; }
+.flag__badge { display: inline-block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--rose-text); background: rgba(224,90,107,.15); padding: 2px 8px; border-radius: 999px; margin-right: 8px; }
 .flag__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(var(--ink),.06); }
 .flag__bad, .flag__fix { padding: 12px 14px; background: #17110d; font-size: var(--text-sm); line-height: 1.5; }
 .flag__bad span, .flag__fix span { display: block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
@@ -1392,7 +1406,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .led-cycle__n {
   flex: none; width: 18px; height: 18px; display: grid; place-items: center;
   border-radius: 50%; background: var(--clay-soft); border: 1px solid var(--clay-line);
-  color: var(--clay); font-size: var(--text-2xs); font-weight: 800;
+  color: var(--accent-bright); font-size: var(--text-2xs); font-weight: 800;
 }
 .led-group { display: flex; flex-direction: column; gap: var(--space-2); }
 .led-group__sub { font-size: var(--text-sm); line-height: 1.55; color: var(--text-muted); max-width: var(--measure-lead); margin-top: -4px; }
@@ -1448,7 +1462,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .hub-duties__n {
   flex: none; width: 22px; height: 22px; display: grid; place-items: center;
   border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border);
-  color: var(--clay); font-size: var(--text-2xs); font-weight: 800;
+  color: var(--accent-bright); font-size: var(--text-2xs); font-weight: 800;
 }
 .hub-duties h4 { font-size: var(--text-sm); font-weight: 650; margin-bottom: 2px; }
 .hub-duties p { font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
@@ -1583,7 +1597,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .store__meta dd { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; }
 .store__note { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; }
 .store__exam { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; background: var(--clay-soft); border: 1px solid var(--clay-line); border-radius: var(--radius); padding: 10px 12px; }
-.store__tag { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--clay); margin-right: 6px; }
+.store__tag { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-bright); margin-right: 6px; }
 .store code { font-family: var(--mono); font-size: .84em; background: rgba(var(--ink),.08); padding: 1px 4px; border-radius: 4px; color: var(--text-primary); }
 .store__meta dd code { background: rgba(var(--ink),.08); }
 .store .code-block { min-width: 0; }
@@ -1704,7 +1718,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .mcp-summary dd { font-size: var(--text-sm); font-weight: 650; }
 .yn { font-size: var(--text-xs); font-weight: 700; padding: 1px 8px; border-radius: 999px; }
 .yn--y { background: rgba(156,186,127,.16); color: var(--green); }
-.yn--n { background: rgba(224,90,107,.16); color: var(--rose); }
+.yn--n { background: rgba(224,90,107,.16); color: var(--rose-text); }
 .mcp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.4; }
 .mcp-list li { padding-left: 20px; position: relative; }
 .mcp-list--con li::before { content: "\2717"; position: absolute; left: 0; color: var(--rose); font-weight: 700; }
@@ -1749,7 +1763,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .err-card code { font-family: var(--mono); font-size: var(--text-code); line-height: 1.55; white-space: pre; }
 .err-card__note { padding: 10px 14px; font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.45; }
 .prim { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
-.prim h4 { font-size: var(--text-base); font-weight: 650; margin-bottom: 6px; color: var(--clay); }
+.prim h4 { font-size: var(--text-base); font-weight: 650; margin-bottom: 6px; color: var(--accent-bright); }
 .prim p { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5; }
 
 /* ── MCP: definition strip ────────────────────────────────────
@@ -1767,7 +1781,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .mcp-def__why-col span { display: block; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; margin-bottom: 4px; }
 .mcp-def__why-col p { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5; }
 .mcp-def__why-col--before { background: rgba(224,90,107,.06); border-color: rgba(224,90,107,.28); }
-.mcp-def__why-col--before span { color: var(--rose); }
+.mcp-def__why-col--before span { color: var(--rose-text); }
 .mcp-def__why-col--after { background: var(--green-soft); border-color: var(--green-line); }
 .mcp-def__why-col--after span { color: var(--green); }
 .mcp-def__arrow { color: var(--text-muted); font-size: 1.3rem; }
@@ -1896,7 +1910,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   font-family: var(--mono); font-size: var(--text-sm); font-weight: 700;
   background: var(--surface-2); color: var(--text-muted);
 }
-.fd.is-active .fd__n { background: var(--clay); color: #fff; }
+.fd.is-active .fd__n { background: var(--clay); color: #1a0e08; }
 .fd__name code { font-family: var(--mono); font-size: var(--text-sm); color: var(--text-primary); }
 .fd__dir { font-size: var(--text-2xs); color: var(--text-muted); }
 .fd__role { grid-column: 2; font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
@@ -2017,7 +2031,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .cfg-main .code-block { background: var(--well); }
 .cfg-empty { color: var(--text-muted); text-align: center; padding: var(--space-8); }
 .cfg-annot { background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 12px 14px; }
-.cfg-annot__tag { display: inline-block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--clay); margin-bottom: 6px; }
+.cfg-annot__tag { display: inline-block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-bright); margin-bottom: 6px; }
 .cfg-annot p { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; max-width: var(--measure); }
 .cfg-annot code { font-family: var(--mono); font-size: .84em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--text-primary); }
 
@@ -2076,7 +2090,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .ap-card__title { font-size: var(--text-base); font-weight: 650; line-height: 1.25; }
 .ap-card__bad { font-family: var(--mono); font-size: var(--text-mono-sm); color: var(--text-secondary); background: var(--rose-soft); border-left: 2px solid var(--rose); padding: var(--space-2) var(--space-3); border-radius: 0 6px 6px 0; line-height: 1.5; }
 .ap-card__bad span, .ap-card__why span, .ap-card__fix span { display: block; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; font-family: var(--font); }
-.ap-card__bad span { color: var(--rose); }
+.ap-card__bad span { color: var(--rose-text); }
 .ap-card__more { margin-top: auto; font-size: var(--text-xs); color: var(--text-muted); font-weight: 600; }
 .ap-card__why, .ap-card__fix { font-size: var(--text-sm); line-height: 1.5; color: var(--text-secondary); }
 .ap-card__why span { color: var(--amber); }
@@ -2363,7 +2377,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   display: inline-flex; align-items: center; gap: 5px;
   padding: 2px 8px; border-radius: 999px;
   background: var(--clay-soft); border: 1px dashed var(--clay-line);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--mono); font-size: var(--text-2xs); font-weight: 700;
   letter-spacing: .02em; text-transform: none; white-space: nowrap;
 }
@@ -3929,7 +3943,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fde-check b { color: var(--text-primary); font-weight: 600; display: block; }
 .fde-check__ask { display: block; font-size: var(--text-xs); color: var(--text-muted); line-height: 1.5; }
 .fde-check__box { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; font-weight: 800; font-size: 12px; background: var(--green-soft); border: 1px solid var(--green-line); color: var(--green); }
-.fde-check[aria-pressed="false"] .fde-check__box { background: var(--rose-soft); border-color: var(--rose-line); color: var(--rose); }
+.fde-check[aria-pressed="false"] .fde-check__box { background: var(--rose-soft); border-color: var(--rose-line); color: var(--rose-text); }
 .fde-check[aria-pressed="false"] b { text-decoration: line-through; text-decoration-color: var(--rose-line); }
 .fde-route { display: flex; flex-direction: column; gap: 4px; border-radius: var(--radius); padding: var(--space-3) var(--space-4); border: 1px solid; font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; }
 .fde-route__label { font-weight: 700; font-size: var(--text-base); color: var(--text-primary); }
@@ -4338,7 +4352,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .pt-prec[aria-pressed="false"] .fde-check__box { background: var(--surface-2); border-color: var(--border); color: var(--text-muted); }
 .pt-prec[aria-pressed="false"] b { text-decoration: none; color: var(--text-muted); }
 .pt-kind { font-family: var(--mono); font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; }
-.pt-kind--deny { color: var(--rose); background: var(--rose-soft); }
+.pt-kind--deny { color: var(--rose-text); background: var(--rose-soft); }
 .pt-kind--ask { color: var(--amber); background: var(--amber-soft); }
 .pt-kind--allow { color: var(--green); background: var(--green-soft); }
 #ppPerm .fde-check[aria-pressed="false"] .fde-check__box { background: var(--surface-2); border-color: var(--border); }
@@ -4624,3 +4638,73 @@ a.cl-ref:hover { color: var(--accent-bright); border-bottom-color: var(--clay-li
   .pt-sort__choices { justify-content: flex-start; }
   .pt-styles, .pt-owners { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ── Categories ───────────────────────────────────────────────
+ * Each group of labs carries its own hue (tokens in :root), declared once
+ * per group on any element with data-half: the body (set by render.js for
+ * the open lab), the menu's tabs and group headings (rail.js), the overview's
+ * sections, cards and chips (overview.js) and the pager's cards (chrome.js).
+ * Every rule below reads --cat, so a new place only needs the attribute.
+ * The overview and the site group fall back to clay, the brand. */
+:root, [data-half] { --cat: var(--clay); }
+[data-half="machinery"] { --cat: var(--cat-how); }
+[data-half="questions"] { --cat: var(--cat-ask); }
+[data-half="partner"]   { --cat: var(--cat-partner); }
+[data-half="field"]     { --cat: var(--cat-fde); }
+[data-half] {
+  --cat-soft: color-mix(in srgb, var(--cat) 14%, transparent);
+  --cat-line: color-mix(in srgb, var(--cat) 45%, transparent);
+}
+
+/* Menu: the group heading takes the hue, with a swatch so the colour reads
+   even at 11px; each tab's key chip is tinted; the open lab's pill uses its
+   own group's hue instead of one clay for every group. */
+.rail-group[data-half] { color: var(--cat); display: flex; align-items: center; gap: 6px; }
+.rail-group[data-half]::before {
+  content: ""; width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0;
+  background: var(--cat);
+}
+.lab-tab[data-half] .lab-tab__num { background: var(--cat-soft); color: var(--cat); }
+.lab-tab[data-half].is-active { background: var(--cat-soft); border-color: var(--cat-line); }
+.lab-tab[data-half].is-active:hover { background: color-mix(in srgb, var(--cat) 22%, transparent); }
+.lab-tab[data-half].is-active .lab-tab__num { background: var(--cat); color: #121012; }
+.rail-head[data-half] small { color: var(--cat); }
+body[data-half] .lab-tab--sub.is-active { background: var(--cat-soft); border-color: var(--cat-line); }
+body[data-half] .lab-tab--sub.is-active .lab-tab__dot { background: var(--cat); box-shadow: 0 0 0 3px var(--cat-soft); }
+/* In the wide column the "New" pill steps back to a word: thirteen filled
+   green pills down one column outshouted the group colours beside them. */
+@media (min-width: 1024px) {
+  .lab-tab .fresh { background: transparent; border-color: transparent; padding: 1px 2px; }
+}
+
+/* Overview: a swatch before each section title, and every card and chip
+   keyed in its group's hue, so the five groups separate at a glance. */
+.ov-sec[data-half] > .ov-sec__head h3 { display: flex; align-items: center; gap: var(--space-2); }
+.ov-sec[data-half] > .ov-sec__head h3::before {
+  content: ""; width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
+  background: var(--cat);
+}
+.ov-card[data-half] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cat) 7%, transparent), transparent 55%), var(--panel);
+  border-color: color-mix(in srgb, var(--cat) 24%, var(--border));
+}
+.ov-card[data-half]:hover { border-color: var(--cat-line); background: linear-gradient(180deg, color-mix(in srgb, var(--cat) 11%, transparent), transparent 60%), var(--surface-2); }
+.ov-card[data-half] .ov-card__key { background: var(--cat-soft); border-color: var(--cat-line); color: var(--cat); }
+.ov-card[data-half]:hover .ov-card__key { background: var(--cat); color: #121012; }
+.ov-chip[data-half] b { background: var(--cat-soft); color: var(--cat); font-size: var(--text-2xs); }
+.ov-chip[data-half]:hover { border-color: var(--cat-line); background: var(--cat-soft); }
+.ov-chip[data-half]:hover b { background: var(--cat); color: #121012; }
+
+/* A lab: its masthead rule, the reading-progress bar and the track nav
+   (partner and FDE labs) take the open lab's group colour. */
+body[data-half] .lab__head { border-bottom-color: var(--cat-line); }
+body[data-half] .read-progress { background: var(--cat); }
+body[data-half] .fde-track__label { color: var(--cat); }
+body[data-half] .fde-track a.is-current { border-color: var(--cat); background: var(--cat-soft); }
+body[data-half] .fde-track a.is-current b { background: var(--cat); color: #121012; }
+
+/* Pager: the neighbour's group name in its own hue, so leaving a group is
+   visible before the click. */
+.lab-pager__link[data-half] .lab-pager__half { color: var(--cat); }
+.lab-pager__link[data-half]:hover { border-color: var(--cat-line); }
