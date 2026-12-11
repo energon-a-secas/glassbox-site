@@ -58,7 +58,7 @@ export const TIPS = {
   },
   tool_choice: {
     term: 'tool_choice',
-    body: '<code>auto</code> lets the model decide; <code>any</code> forces some tool (guaranteed structured output); <code>{type:"tool",name:...}</code> forces a specific first step.',
+    body: '<code>auto</code> lets the model decide; <code>any</code> forces some tool (guaranteed structured output); <code>{type:"tool",name:...}</code> forces a specific first step. The exam still tests forcing, but the newest models (Opus 5.5, Sonnet 5.5, Fable 5.1 and 5.2) reject <code>any</code> and <code>tool</code> with a 400: on those, use <code>auto</code> with <code>strict: true</code> on the tool, or structured outputs.',
   },
   system_prompt: {
     term: 'System prompt',
@@ -188,7 +188,7 @@ export const TIPS = {
   },
   prompt_caching: {
     term: 'Prompt caching',
-    body: 'Reuses a processed prefix across calls. Five numbers decide whether it pays: a <strong>1,024</strong>-token minimum on Sonnet and Opus, <strong>2,048</strong> on Haiku, at most <strong>4</strong> <code>cache_control</code> breakpoints, a write at <strong>1.25×</strong> base input (2× for the one-hour TTL), a read at <strong>0.1×</strong>. Matching is exact-prefix, so one changed token near the top invalidates everything after it.',
+    body: 'Reuses a processed prefix across calls. Five numbers decide whether it pays: a minimum prefix that depends on the model (<strong>512</strong> tokens on the current lineup, <strong>1,024</strong> to <strong>4,096</strong> on the 4.x models; banks still quote 1,024, and 2,048 for Haiku), at most <strong>4</strong> <code>cache_control</code> breakpoints, a write at <strong>1.25×</strong> base input (2× for the one-hour TTL), a read at <strong>0.1×</strong> (0.05× on Opus 5.5 and Sonnet 5.5). Matching is exact-prefix, so one changed token near the top invalidates everything after it.',
   },
   model_tiers: {
     term: 'Model tiers',

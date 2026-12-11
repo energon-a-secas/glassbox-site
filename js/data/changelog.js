@@ -31,6 +31,30 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-11', kind: 'changed', ref: '78e373e',
+    title: 'Code samples and agent runs use the current models',
+    body: 'Every model id on the site moves from the 4.x names to Opus 5.5, Sonnet 5.5 and Haiku 5.5, as the models overview lists them today. Because current models think by default, the first SDK sample now picks the text block by type instead of reading content[0]. The tool_choice tip adds that Opus 5.5, Sonnet 5.5 and Fable 5.1 and 5.2 reject forced tool use: the exam still tests it, the newest models do not accept it.',
+    labs: ['sdk', 'loop', 'mcp'],
+  },
+  {
+    date: '2026-12-11', kind: 'fixed', ref: '78e373e',
+    title: 'Prompt-caching minimums match the docs again',
+    body: 'The caching tip, the Lexicon and two near-miss pairs said 1,024 tokens on Sonnet and Opus and 2,048 on Haiku. The docs now give 512 on the current models and up to 4,096 on Opus 4.6 and Haiku 4.5, so each place gives both the figure banks quote and the one that holds. A cache read on Opus 5.5 and Sonnet 5.5 is 0.05× base input, not 0.1×.',
+    labs: ['traps', 'vocab'],
+  },
+  {
+    date: '2026-12-11', kind: 'fixed', ref: '78e373e',
+    title: 'Partner: the model-names correction names the current models',
+    body: 'The row on the course’s dated model names said the docs reference Opus 5 and Sonnet 5. They now reference Opus 5.5 and Sonnet 5.5.',
+    labs: ['partner'],
+  },
+  {
+    date: '2026-12-11', kind: 'site', ref: '78e373e',
+    title: 'Architecture diagram and README cover the whole site',
+    body: 'The diagram and the README were last drawn at twelve labs. Both now show the partner and FDE tracks, What’s new, the pager, and the skills published for other agents at /.well-known/agent-skills/.',
+    labs: [],
+  },
+  {
     date: '2026-12-11', kind: 'fixed', ref: 'e7be8d9',
     title: 'No more empty band above the footer, and steadier spacing',
     body: 'On a wide screen the lab menu made every page at least a screen tall, so short labs such as the Drill ended in a band of empty page before the footer. The menu now follows the lab’s own height. Sections get more room above them than blocks inside a section, the doubled rule under each lab title is gone, two lists lost a second bullet, and the previous / next cards sit clear of the lab and line up with it on phones.',

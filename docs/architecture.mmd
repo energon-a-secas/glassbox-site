@@ -2,46 +2,68 @@
 config:
   theme: base
   themeVariables:
-    primaryColor: "#0f172a"
-    primaryTextColor: "#e2e8f0"
-    primaryBorderColor: "#0063e5"
-    lineColor: "#38bdf8"
-    secondaryColor: "#1e293b"
-    tertiaryColor: "#1e293b"
-    clusterBkg: "#f0f7ff"
-    clusterBorder: "#bfdbfe"
-    edgeLabelBackground: "#e8f0ff"
-    mainBkg: "#0f172a"
-    nodeBorder: "#0063e5"
-    titleColor: "#1e1b4b"
+    primaryColor: "#1d1916"
+    primaryTextColor: "#f3ece6"
+    primaryBorderColor: "#cc785c"
+    lineColor: "#cc785c"
+    secondaryColor: "#2a2420"
+    tertiaryColor: "#2a2420"
+    clusterBkg: "#fbf4ef"
+    clusterBorder: "#e8c9ba"
+    edgeLabelBackground: "#3a2f29"
+    mainBkg: "#1d1916"
+    nodeBorder: "#cc785c"
+    titleColor: "#3b2a20"
     fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "13px"
 ---
 flowchart TB
-    User([User]) --> HTML["index.html\nApp shell + lab rail"]
+    User([Reader]) --> HTML["index.html\nApp shell, lab rail, inspector\n+ rel=agent-skills link"]
+    Agent([Another agent]) -->|"GET /.well-known/agent-skills/index.json"| WK
 
-    subgraph App["ES Modules"]
+    subgraph App["ES modules"]
         HTML --> app["app.js\nEntry point"]
-        app --> state["state.js\n12 labs + exam mode (localStorage)"]
-        app --> render["render.js\nShell + lab router"]
-        app --> events["events.js\nRail, exam toggle, keyboard 0-9 + f c v, hash nav"]
-        render --> rail["rail.js\nAll labs ↔ one lab's data-section list\n+ scroll tracking"]
+        app --> state["state.js\nOverview + 22 labs, grouped by HALVES\n+ exam mode (localStorage)"]
+        app --> render["render.js\nShell + LAB_MOUNT router"]
+        app --> events["events.js\nRail, exam toggle, hash nav\nkeys 0-9, letters, [ ] ? n"]
+        render --> rail["rail.js\nAll labs ↔ one lab's data-section list"]
+        render --> chrome["chrome.js\nPrev / next pager, reading progress,\n? shortcuts sheet (HALVES then LABS order)"]
 
-        render --> sims["labs: see the machinery\nfoundations · loop (+loop-theory)\nsdk (+sdk-tools, sdk-bench, sdk-sessions)\nmcp (+mcp-lifecycle) · config · planning\ncontext (+context-stores)"]
-        render --> study["labs: answer the questions\npatterns · vocab · traps · antipatterns · drill"]
+        render --> overview["overview.js\nThe landing map: counts derived\nfrom the data modules, never typed"]
+        render --> sims["See how it works\nfoundations · loop · sdk · mcp\nconfig · planning · context\n(+ partials: loop-theory, sdk-tools, sdk-bench,\nsdk-sessions, mcp-stdio, mcp-lifecycle, context-stores)"]
+        render --> study["Answer the questions\npatterns · vocab · traps\nantipatterns · drill (+ drill-recall)"]
+        render --> partner["Partner track\npartner · governance · rollout\npartner-prep · tracks\n(+ partner-common, partner-install, rollout-delivery)"]
+        render --> field["FDE track\nfde · fde-method · fde-evals · fde-expect\n(+ fde-common)"]
+        render --> site["What's new\nchangelog"]
+
+        sims --> simdata["data/*.js\nfoundations · runs · loop-* · sdk-*\nmcp · mcp-authoring · mcp-stdio · mcp-lifecycle\nconfig · planning · context · context-stores"]
+        study --> studydata["data/*.js\nexam-brief · patterns · vocab\ntraps/ · antipatterns"]
+        study --> qbank["data/questions/\n96 questions, one file per exam scenario"]
+        partner --> partnerdata["data/*.js\npartner · partner-install · partner-govern\npartner-rollout · partner-delivery\npartner-prep · tracks"]
+        field --> fdedata["data/*.js\nfde · fde-evals · fde-expect"]
+        field --> skillsdata["data/agent-skills.js\n(generated)"]
+        site --> changes["data/changelog.js\nCHANGES, RECENT_DAYS"]
+
+        recency["recency.js\nNew / Updated marks"] --> changes
+        rail --> recency
+        overview --> recency
+        site --> recency
 
         sims --> ui["ui.js\nInspector drawer + glossary tooltips"]
-        sims --> simdata["data/*.js\nfoundations · runs · loop-contrast · loop-theory\nloop-orchestration · sdk · sdk-config · sdk-tools\nsdk-ts · sdk-sessions · mcp · mcp-authoring\nmcp-lifecycle · config · planning · context\ncontext-stores"]
-        study --> studydata["data/*.js\npatterns · vocab · traps · antipatterns"]
-        study --> qbank["data/questions/\n96 questions, one file per exam scenario"]
-
-        sims --> utils["utils.js\nescHtml, highlightCode, toast"]
-        study --> utils
-        ui --> tips["tips.js\nGlossary definitions"]
+        ui --> tips["tips.js\nGlossary (data-tip keys)"]
         study --> history["history.js\nDrill run log: rolling accuracy,\nweakest domains, unlearned pool"]
     end
 
-    qbank -.->|"pattern label to playbook id"| studydata
+    subgraph Build["Generated + committed (make)"]
+        cerebro[("Cerebrotrust\nskills/*/SKILL.md")] --> exportSkills["make skills\nscripts/export-skills.mjs"]
+        exportSkills --> WK["/.well-known/agent-skills/\nindex.json (sha256 digests)\n+ one SKILL.md per skill"]
+        exportSkills --> skillsdata
+        qbank --> exportProctor["make proctor\nscripts/export-proctor.mjs"]
+        exportProctor --> proctor["proctor-drill.json"]
+    end
+
+    overview -.->|"embeds via proctor.neorgon.com"| proctor
+    qbank -.->|"pattern label to playbook card"| studydata
     state <-->|"glassbox-state"| Storage[("localStorage")]
     history <-->|"glassbox-drill-history"| Storage
     study <-.->|"glassbox-open-pattern"| Session[("sessionStorage")]

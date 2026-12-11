@@ -278,7 +278,7 @@ export const PAIRS = [
     sides: [
       {
         when: 'High volume, narrow and well-specified work, and latency or cost per call is the binding constraint - classification, routing, extraction against a fixed schema, a first-pass filter.',
-        answer: 'The Haiku tier. It is the fast, cheap end of the family, and a task with a tight specification does not need the reasoning headroom you would be paying for. Note that the minimum cacheable prompt is <em>2,048</em> tokens on Haiku against 1,024 on Sonnet and Opus, so short prompts you expected to cache may not.',
+        answer: 'The Haiku tier. It is the fast, cheap end of the family, and a task with a tight specification does not need the reasoning headroom you would be paying for. Check the minimum cacheable prompt for the exact model before counting on a cache: banks quote <em>2,048</em> tokens on Haiku against 1,024 on Sonnet and Opus, the docs now give 4,096 for Haiku 4.5 and 512 for Haiku 5.5, so a short prompt may not cache at all.',
         ref: null,
       },
       {
@@ -382,7 +382,7 @@ export const PAIRS = [
     sides: [
       {
         when: 'The cached block is short - a compact system prompt or a handful of tool definitions.',
-        answer: 'It may be under the minimum cacheable length: 1,024 tokens on the Sonnet and Opus tiers, and <em>2,048</em> on Haiku. Below that the block is simply not cached, with no error to tell you.',
+        answer: 'It may be under the minimum cacheable length, which depends on the model: banks quote 1,024 tokens on Sonnet and Opus and <em>2,048</em> on Haiku; the docs now give 512 on the current lineup and up to 4,096 on Opus 4.6 and Haiku 4.5. Below that the block is simply not cached, with no error to tell you.',
         ref: null,
       },
       {
