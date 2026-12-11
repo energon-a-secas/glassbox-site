@@ -10,7 +10,7 @@ import { TRACK_BADGES, TRACK_LEVELS, TRACK_TOPICS, ORG_MD } from '../data/tracks
 import { EXAM_BRIEF } from '../data/exam-brief.js';
 import { LABS } from '../state.js';
 import { escHtml } from '../utils.js';
-import { pchip, pours, psourcesHtml, decisionHtml, decisionClick } from './partner-common.js';
+import { partnerNavHtml, pchip, pours, psourcesHtml, decisionHtml, decisionClick } from './partner-common.js';
 
 const LAB = Object.fromEntries(LABS.map((l) => [l.id, l]));
 let filter = 'all';
@@ -31,15 +31,7 @@ const SECRETS_CASE = {
 
 function headHtml() {
   return `
-    <nav class="fde-track" aria-label="Where this sits">
-      <span class="fde-track__label">In between · Partner track</span>
-      <ol>
-        <li><a href="#overview"><b>1</b>Foundations exam</a></li>
-        <li><a href="#partner"><b>2</b>Partner: Claude Code</a></li>
-        <li><a href="#tracks" class="is-current" aria-current="page"><b>3</b>Tracks &amp; badges</a></li>
-        <li><a href="#fde"><b>4</b>FDE track</a></li>
-      </ol>
-    </nav>
+    ${partnerNavHtml('tracks')}
     <header class="lab__head">
       <div>
         <h2 class="lab__title">Tracks &amp; badges: what each one covers</h2>
@@ -81,7 +73,7 @@ function matrixHtml() {
   return `
     <div class="lab-sub" id="ptMatrix" data-section="Coverage map">
       <h3>Who covers what</h3>
-      <p class="lab__lead">One row per topic. Click a row for the detail. A dashed partner cell is implied only by the title of a course not read here (five of the eight); a Professional cell is always ${pours('Professional publishes a one-line scope (integration architecture, governance, evaluation); the per-topic reading is ours')}.</p>
+      <p class="lab__lead">One row per topic. Click a row for the detail. Every partner cell comes from a course read for this site: all eight and the capstone (the Extensibility copy was missing its skills lesson, so skills come from the docs). A dashed partner cell would mean a topic implied only by a course title; a Professional cell is always ${pours('Professional publishes a one-line scope (integration architecture, governance, evaluation); the per-topic reading is ours')}.</p>
       <div class="chip-row" role="group" aria-label="Filter">
         ${[['all', 'All topics'], ['gap', 'Foundations blind spots'], ['partner', 'Partner goes deeper']].map(([id, l]) => `
           <button type="button" class="chip${filter === id ? ' is-active' : ''}" data-tfilter="${id}" aria-pressed="${filter === id}">${l}</button>`).join('')}

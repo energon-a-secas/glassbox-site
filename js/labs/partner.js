@@ -15,22 +15,14 @@ import {
   PT_DRIVERS, PT_PATHS, pickPath, PT_SIM, PARTNER_FIXES,
 } from '../data/partner.js';
 import { escHtml } from '../utils.js';
-import { pchip, psourcesHtml, decisionHtml, decisionClick, picks, POINTS } from './partner-common.js';
+import { partnerNavHtml, pchip, psourcesHtml, decisionHtml, decisionClick, picks, POINTS } from './partner-common.js';
 import { installHtml, isolationHtml, benchHtml, installClick } from './partner-install.js';
 
 const answers = { cloud: 'none', gov: 'yes', scope: 'org' };
 
 function headHtml() {
   return `
-    <nav class="fde-track" aria-label="Where this sits">
-      <span class="fde-track__label">In between · Partner track</span>
-      <ol>
-        <li><a href="#overview"><b>1</b>Foundations exam</a></li>
-        <li><a href="#partner" class="is-current" aria-current="page"><b>2</b>Partner: Claude Code</a></li>
-        <li><a href="#tracks"><b>3</b>Tracks &amp; badges</a></li>
-        <li><a href="#fde"><b>4</b>FDE track</a></li>
-      </ol>
-    </nav>
+    ${partnerNavHtml('partner')}
     <header class="lab__head">
       <div>
         <h2 class="lab__title">Partner: delivering Claude Code</h2>

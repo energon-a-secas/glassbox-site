@@ -1,10 +1,10 @@
 // ── Partner track: Claude Code delivery ──────────────────────
 // The material between the Foundations exam and the FDE track: how a
 // consultant scopes, installs and deploys Claude Code for a client. The
-// backbone is the first three courses of Anthropic's partner learning path
-// for the "Claude Partner Badge: Claude Code" (Product Foundations,
-// Installation and Environments, Deployment Architecture), reworked into
-// Glass Box's own scenarios. Nothing here is the course's wording.
+// backbone is Anthropic's partner learning path for the "Claude Partner
+// Badge: Claude Code" (this file: Product Foundations, Installation and
+// Environments, Deployment Architecture), reworked into Glass Box's own
+// scenarios. Nothing here is the course's wording.
 //
 // The course is partner-only and dated in places, so every fact that can
 // go stale was checked against code.claude.com in December 2026. Where the
@@ -18,7 +18,7 @@
 
 export const PARTNER_SOURCES = {
   course: {
-    label: 'Anthropic Partner Academy: Claude Partner Badge: Claude Code learning path (Product Foundations, Installation and Environments, Deployment Architecture)',
+    label: 'Anthropic Partner Academy: Claude Partner Badge: Claude Code learning path: all eight courses (Product Foundations, Installation and Environments, Deployment Architecture, Configuration and Customization, Extensibility, Security and Governance, Administration and Measurement, Delivery Methodology) and the capstone',
     url: 'https://anthropic-partners.skilljar.com/path/partner-badge-claude-code',
     date: 'read Dec 2026 · partner-only',
   },
@@ -60,6 +60,116 @@ export const PARTNER_SOURCES = {
   envVars: {
     label: 'Claude Code docs: Environment variables',
     url: 'https://code.claude.com/docs/en/env-vars',
+    date: 'read Dec 2026',
+  },
+  settings: {
+    label: 'Claude Code docs: Settings (scopes and precedence)',
+    url: 'https://code.claude.com/docs/en/settings',
+    date: 'read Dec 2026',
+  },
+  permissions: {
+    label: 'Claude Code docs: Configure permissions',
+    url: 'https://code.claude.com/docs/en/permissions',
+    date: 'read Dec 2026',
+  },
+  serverManaged: {
+    label: 'Claude Code docs: Server-managed settings',
+    url: 'https://code.claude.com/docs/en/server-managed-settings',
+    date: 'read Dec 2026',
+  },
+  monitoring: {
+    label: 'Claude Code docs: Monitoring (OpenTelemetry)',
+    url: 'https://code.claude.com/docs/en/monitoring-usage',
+    date: 'read Dec 2026',
+  },
+  analytics: {
+    label: 'Claude Code docs: Analytics',
+    url: 'https://code.claude.com/docs/en/analytics',
+    date: 'read Dec 2026',
+  },
+  costs: {
+    label: 'Claude Code docs: Manage costs effectively',
+    url: 'https://code.claude.com/docs/en/costs',
+    date: 'read Dec 2026',
+  },
+  gateway: {
+    label: 'Claude Code docs: LLM gateway configuration',
+    url: 'https://code.claude.com/docs/en/llm-gateway',
+    date: 'read Dec 2026',
+  },
+  compliance: {
+    label: 'Claude Platform docs: Compliance API FAQ',
+    url: 'https://platform.claude.com/docs/en/manage-claude/compliance-faq',
+    date: 'read Dec 2026',
+  },
+  pluginsOrg: {
+    label: 'Claude Code docs: Manage Claude Code plugins for your organization',
+    url: 'https://code.claude.com/docs/en/plugins/org',
+    date: 'read Dec 2026',
+  },
+  pluginsAdmin: {
+    label: 'Claude docs: Manage plugins for your organization (availability per group)',
+    url: 'https://claude.com/docs/plugins/admin',
+    date: 'read Dec 2026',
+  },
+  skills: {
+    label: 'Claude Code docs: Skills',
+    url: 'https://code.claude.com/docs/en/skills',
+    date: 'read Dec 2026',
+  },
+  slashCmds: {
+    label: 'Claude Code docs: Slash commands',
+    url: 'https://code.claude.com/docs/en/slash-commands',
+    date: 'read Dec 2026',
+  },
+  outputStyles: {
+    label: 'Claude Code docs: Output styles',
+    url: 'https://code.claude.com/docs/en/output-styles',
+    date: 'read Dec 2026',
+  },
+  hooks: {
+    label: 'Claude Code docs: Hooks',
+    url: 'https://code.claude.com/docs/en/hooks',
+    date: 'read Dec 2026',
+  },
+  subagents: {
+    label: 'Claude Code docs: Subagents',
+    url: 'https://code.claude.com/docs/en/sub-agents',
+    date: 'read Dec 2026',
+  },
+  ghActions: {
+    label: 'Claude Code docs: GitHub Actions',
+    url: 'https://code.claude.com/docs/en/github-actions',
+    date: 'read Dec 2026',
+  },
+  network: {
+    label: 'Claude Code docs: Enterprise network configuration',
+    url: 'https://code.claude.com/docs/en/network-config',
+    date: 'read Dec 2026',
+  },
+  gatewayProto: {
+    label: 'Claude Code docs: LLM gateway protocol (headers Claude Code sends)',
+    url: 'https://code.claude.com/docs/en/llm-gateway-protocol',
+    date: 'read Dec 2026',
+  },
+  zdr: {
+    label: 'Claude Code docs: Zero data retention',
+    url: 'https://code.claude.com/docs/en/zero-data-retention',
+    date: 'read Dec 2026',
+  },
+  managedMcp: {
+    label: 'Claude Code docs: Managed MCP configuration',
+    url: 'https://code.claude.com/docs/en/managed-mcp',
+    date: 'read Dec 2026',
+  },
+  mcp: {
+    label: 'Claude Code docs: Connect Claude Code to tools via MCP',
+    url: 'https://code.claude.com/docs/en/mcp',
+    date: 'read Dec 2026',
+  },
+  pluginsRef: {
+    label: 'Claude Code docs: Plugin manifest reference',
+    url: 'https://code.claude.com/docs/en/plugins/manifest-reference',
     date: 'read Dec 2026',
   },
 };
@@ -300,6 +410,84 @@ export const PARTNER_FIXES = [
     course: 'Seven paths, with Vertex AI as the Google option.',
     now: 'Two more exist: Claude Platform on AWS (Anthropic API bought through AWS Marketplace) and Google Cloud (Anthropic managed). Vertex is now Google Cloud’s Agent Platform.',
     src: 'featAvail',
+  },
+  {
+    topic: 'Telemetry settings key',
+    course: 'Deploys OpenTelemetry with a "telemetry" block (enabled, otlpEndpoint) in managed-settings.json.',
+    now: 'There is no such key. Telemetry is environment variables (CLAUDE_CODE_ENABLE_TELEMETRY=1, OTEL_*_EXPORTER, OTEL_EXPORTER_OTLP_ENDPOINT), delivered through the env block of managed settings.',
+    src: 'monitoring',
+  },
+  {
+    topic: 'When cost.usage is emitted',
+    course: 'Says the cost metric is written once, at the end of a session.',
+    now: 'A counter incremented after every API request, with model, effort, skill, plugin and MCP-server attributes. It is an estimate; reconcile it against billing.',
+    src: 'monitoring',
+  },
+  {
+    topic: 'Analytics API coverage',
+    course: 'Says the Analytics API does not cover Claude Code, so per-user cost needs OTel.',
+    now: 'The Enterprise Analytics API now reports Claude Code engagement, usage and cost per user (a read:analytics key the Primary Owner creates). OTel remains the route for per-team labels and tool-level detail.',
+    src: 'analytics',
+  },
+  {
+    topic: 'Custom command structure',
+    course: 'Treats YAML frontmatter as required for a working command.',
+    now: 'A plain Markdown file in .claude/commands/ works; frontmatter is optional (a description is recommended). Skills are now the preferred form.',
+    src: 'slashCmds',
+  },
+  {
+    topic: 'Output style names',
+    course: 'Has the team pick a “concise vs. verbose output mode”.',
+    now: 'The styles are Default, Explanatory, Learning and the newer built-ins (Proactive, Concise), set with outputStyle. There is no verbose style; --verbose is a logging flag.',
+    src: 'outputStyles',
+  },
+  {
+    topic: 'HIPAA and ZDR',
+    course: 'Says a BAA covers Claude Code only once ZDR is active, so healthcare clients need both.',
+    now: 'An Enterprise organisation with the HIPAA configuration brings the Claude Code CLI and the Desktop Code tab under its BAA without ZDR. Organisations without that configuration still need ZDR for coverage.',
+    src: 'zdr',
+  },
+  {
+    topic: 'What ZDR requires',
+    course: 'Calls ZDR a contract-level agreement that requires a BAA.',
+    now: 'ZDR is enabled by Anthropic for qualified accounts and switches some features off. It does not need a BAA; a BAA is the HIPAA instrument.',
+    src: 'zdr',
+  },
+  {
+    topic: 'Proxy variables',
+    course: 'Says the proxy variables cannot be set in Claude Code’s settings files.',
+    now: 'They can: HTTPS_PROXY, NO_PROXY and the certificate variables all go in the env block of settings.json, which is how managed settings push them to a fleet.',
+    src: 'network',
+  },
+  {
+    topic: 'Certificate store',
+    course: 'Gives the system store as CLAUDE_CODE_CERT_STORE’s default.',
+    now: 'The default is bundled,system: the bundled roots and the operating system’s store together.',
+    src: 'network',
+  },
+  {
+    topic: 'allowManagedMcpServersOnly',
+    course: 'Says it blocks every user-added server whatever the allowlist says.',
+    now: 'It makes the managed allowedMcpServers the only allowlist that counts. Users can still add servers; the ones that match the list load. To deploy a fixed set, use managed-mcp.json or managedMcpServers.',
+    src: 'managedMcp',
+  },
+  {
+    topic: 'plugin.json fields',
+    course: 'Lists name, version and description as the three required fields.',
+    now: 'name is the only required key, and the manifest itself is optional. A missing version or description is a validator warning, not an error.',
+    src: 'pluginsRef',
+  },
+  {
+    topic: 'Remote MCP transport',
+    course: 'Connects remote servers with --transport sse.',
+    now: 'SSE is deprecated. Use --transport http for remote servers.',
+    src: 'mcp',
+  },
+  {
+    topic: 'Switching output style',
+    course: 'Says a style change mid-session does nothing until /clear or a new session.',
+    now: 'Since v2.1.251 the new style applies from the next message. There are also four built-ins besides Default (Proactive, Concise, Explanatory, Learning).',
+    src: 'outputStyles',
   },
   {
     topic: 'CLAUDE_CODE_MAX_TURNS',

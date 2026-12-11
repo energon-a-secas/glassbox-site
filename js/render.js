@@ -17,6 +17,9 @@ import { mountContext } from './labs/context.js';
 import { mountVocab } from './labs/vocab.js';
 import { mountFoundations } from './labs/foundations.js';
 import { mountPartner } from './labs/partner.js';
+import { mountGovernance } from './labs/governance.js';
+import { mountRollout } from './labs/rollout.js';
+import { mountPartnerPrep } from './labs/partner-prep.js';
 import { mountTracks } from './labs/tracks.js';
 import { mountFde } from './labs/fde.js';
 import { mountFdeMethod } from './labs/fde-method.js';
@@ -39,6 +42,9 @@ const LAB_MOUNT = {
   antipatterns: mountAntipatterns,
   drill: mountDrill,
   partner: mountPartner,
+  governance: mountGovernance,
+  rollout: mountRollout,
+  'partner-prep': mountPartnerPrep,
   tracks: mountTracks,
   fde: mountFde,
   'fde-method': mountFdeMethod,
