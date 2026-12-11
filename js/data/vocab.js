@@ -194,7 +194,7 @@ export const VERB_GROUPS = [
         term: 'cache',
         gloss: '<span data-tip="prompt_caching">Prompt caching</span> reuses a processed prefix across calls for cost and latency.',
         tell: 'Know that it exists and when it helps: a prefix reused many times wins, a prefix reused once does not.',
-        trap: 'The guide puts the internals out of scope, so on a guide-shaped stem an option hinging on cache mechanics is testing whether you’ll overthink. Third-party banks disagree and ask for the numbers directly, so learn the five of them anyway: a 1,024-token minimum (2,048 on Haiku), four <code>cache_control</code> breakpoints at most, a write at 1.25× base input, a read at 0.1×. Cheap to hold, and never the answer to a guide-shaped stem.',
+        trap: 'The guide puts the internals out of scope, so on a guide-shaped stem an option hinging on cache mechanics is testing whether you’ll overthink. Third-party banks disagree and ask for the numbers directly, so learn the five of them anyway: a 1,024-token minimum (2,048 on Haiku; the current models need only 512), four <code>cache_control</code> breakpoints at most, a write at 1.25× base input, a read at 0.1×. Cheap to hold, and never the answer to a guide-shaped stem.',
       },
     ],
   },

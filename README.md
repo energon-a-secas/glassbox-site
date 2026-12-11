@@ -32,7 +32,7 @@ See what Claude actually does under the hood, one clickable step at a time.
 
 Glass Box turns the hidden inner workings of Claude into something you can click through. One line like "spin up subagents to review my writing" becomes a live diagram of the coordinator, the `Task` tool, and the isolated subagents underneath, replayed step by step with the raw API turns beside them.
 
-It is study fuel for the Claude Certified Architect &mdash; Foundations exam: twelve interactive labs, exam-accurate language, a level-by-level Agent SDK build, a playbook of the decision patterns that settle most questions, and a bank of **96 scenario questions** you can drill and score.
+It is study fuel for the Claude Certified Architect &mdash; Foundations exam: twelve labs that train the exam, with exam-accurate language, a level-by-level Agent SDK build, a playbook of the decision patterns that settle most questions, and a bank of **96 scenario questions** you can drill and score. Around them sit a five-lab **partner track** on rolling Claude Code out to a client, and a four-lab **FDE track** on how Anthropic's forward deployed engineers take an agent to production.
 
 Every run is a hand-authored simulation, not a live API call, so it runs entirely in your browser with no keys and no setup.
 
@@ -61,9 +61,34 @@ Every run is a hand-authored simulation, not a live API call, so it runs entirel
 - **Drill** -- 96 questions in the exam's own format. Filter by scenario, weighted domain or difficulty; every answer returns the reasoning for the winner *and* for each option you rejected; the result screen gives a domain-weighted score estimate, groups your misses by the pattern behind them, and reopens any of them in full. It also remembers: the setup screen shows rolling per-domain accuracy across your last runs, with one button that drills your two weakest domains and one that retries the questions you have not got right yet. A run you walk away from is waiting where you left it. Nothing leaves the browser, and **Forget history** clears it.
 - **Portable bank** -- the whole bank exports to [Proctor](https://proctor.neorgon.com/)'s format ([`proctor-drill.json`](proctor-drill.json), regenerated with `make proctor`) and runs embedded on the overview -- study mode, timed simulator, PDF export, notes.
 
+**In between: the partner track**
+
+- **Partner: Claude Code** -- deployment paths, install day, isolation layers and headless runs, worked as client scenarios, plus the course claims today's docs contradict.
+- **Partner: Governance** -- configure, extend and secure: where a setting lives, which mechanism a need takes, allow / ask / deny, and the Day 0 managed-settings block.
+- **Partner: Rollout** -- the admin pre-flight, five observability surfaces, a draggable adoption scorecard, and the 30-day delivery method through to a clean close.
+- **Partner: Badge prep** -- the rules under the Partner Badge assessment: twelve patterns, testers for settings precedence and permission order, cheat sheets. It teaches the rules and never reproduces the assessment.
+- **Tracks & badges** -- Foundations vs the Partner Badge vs Professional, what each covers, and the org-wide `CLAUDE.md`.
+
+**Beyond Foundations: the FDE track**
+
+- **FDE: Role** -- who forward deployed engineers are, what they are measured on, and how the exam carries over.
+- **FDE: Method** -- idea to production in thirteen steps, three gates and a fit check. Its *For agents* section lists the same method as skills another agent can pull (see below).
+- **FDE: Evals** -- eval anatomy, graders, the hillclimbing loop, pass@k vs pass^k.
+- **FDE: Metrics** -- success criteria, where numbers come from, and comparing two models on twelve hand-authored cases.
+
+Every FDE and partner claim carries a numbered source or an "Our reading" badge.
+
+**About the site**
+
+- **What's new** -- every reader-visible change, newest first. Labs changed in the last 60 days carry a *New* or *Updated* mark on the rail and the overview.
+
+### For agents
+
+[Cerebrotrust](https://github.com/LucianoAdonis/cerebrotrust)'s FDE skills are published at [`/.well-known/agent-skills/index.json`](https://glassbox.neorgon.com/.well-known/agent-skills/index.json) (Agent Skills discovery, one `SKILL.md` per skill with a `sha256` digest). The files are generated with `make skills`; don't edit them by hand.
+
 ### Getting around
 
-The rail lists every lab. Click into one and it swaps to *that lab's* sections, highlighting the one you are reading as you scroll, with a back step to the full list -- which is what makes the long labs (Loop, SDK, MCP, Context) navigable instead of a page you scroll and lose your place in.
+The rail lists every lab, grouped as on the overview. Click into one and it swaps to *that lab's* sections, highlighting the one you are reading as you scroll, with a back step to the full list -- which is what makes the long labs (Loop, SDK, MCP, Context) navigable instead of a page you scroll and lose your place in.
 
 ### About the question bank
 
@@ -74,6 +99,8 @@ Q1&ndash;Q76 follow the official guide's practice test. The guide lists eight ex
 ## Keyboard shortcuts
 
 - **0&ndash;9**, **F**, **C**, **V** -- jump to a lab (0 is the overview, F Foundations, C the Context lab, V the Lexicon)
+- **P**, **G**, **R**, **B**, **T** -- the partner track; **E**, **M**, **H**, **X** -- the FDE track; **N** -- What's new (outside a running drill)
+- **[** / **]** -- previous / next lab; **?** -- the shortcuts sheet
 - **1&ndash;4** or **A&ndash;D** -- answer the current drill question (the drill claims the digits while running)
 - **Enter** / **N** -- next question, once the answer is revealed
 - **Esc** -- close the node inspector
@@ -104,61 +131,49 @@ glassbox-site/
 │   └── style.css           # Design tokens + all lab styles (clay accent)
 ├── js/
 │   ├── app.js              # Entry point
-│   ├── state.js            # Active lab + exam mode (localStorage)
+│   ├── state.js            # LABS + HALVES (the groups) + exam mode (localStorage)
 │   ├── render.js           # Shell render + lab router
 │   ├── rail.js             # The rail's two views: every lab, or one lab's sections + scroll tracking
+│   ├── chrome.js           # Prev / next pager, reading progress, "?" shortcuts sheet
 │   ├── events.js           # Rail, exam toggle, keyboard, hash nav
 │   ├── ui.js               # Inspector drawer + glossary tooltips
 │   ├── tips.js             # Glossary definitions (hover tips)
 │   ├── utils.js            # escHtml, highlightCode, toast, copy
+│   ├── recency.js          # "New" / "Updated" marks, read from the changelog
 │   ├── history.js          # Drill run log: rolling accuracy, weakest domains
 │   ├── data/               # Hand-authored content (pure data, no DOM)
 │   │   ├── foundations.js  #   tokenizer samples, next-token distributions, prompt techniques
 │   │   ├── runs.js         #   agent-loop scenarios
-│   │   ├── loop-contrast.js#   steer-with-prompt vs enforce-in-code
-│   │   ├── loop-theory.js  #   the concept ledger: meaning, consequence, exam note
-│   │   ├── loop-orchestration.js # hub-and-spoke, Task prompts, the built-in toolset
-│   │   ├── mcp.js          #   improvised vs defined MCP
-│   │   ├── mcp-authoring.js#   transports + caveats, server code, tool-call anatomy
-│   │   ├── mcp-lifecycle.js#   spawn → handshake → tools/list → injection, on a real server
+│   │   ├── loop-*.js       #   steer vs enforce, the concept ledger, hub-and-spoke + built-in tools
+│   │   ├── sdk*.js         #   L0→L5 build-up, config bench, tool definition, TypeScript variants, sessions demo
+│   │   ├── mcp*.js         #   improvised vs defined, transports + server code, stdio, the connection lifecycle
 │   │   ├── config.js       #   repo maturity levels + user scope
 │   │   ├── planning.js     #   plan-vs-direct signals + cases
-│   │   ├── context.js      #   conversation-memory playouts + technique matrix
-│   │   ├── context-stores.js #  where a fact lives: 8 stores + window hygiene
+│   │   ├── context*.js     #   conversation-memory playouts + where a fact can live
 │   │   ├── antipatterns.js #   anti-pattern gallery + inline flags
-│   │   ├── sdk.js          #   L0→L5 build-up: code, keys, caveats
-│   │   ├── sdk-config.js   #   config bench: knobs, requirements, notes
-│   │   ├── sdk-tools.js    #   defining a tool: the decorator, step by step, and the schema it derives
-│   │   ├── sdk-ts.js       #   the TypeScript variants of the levels where the API differs
-│   │   ├── sdk-sessions.js #   L5 demo: one trunk, two continuations, one of them tainted
 │   │   ├── exam-brief.js   #   format, scoring, domain weights, out of scope
 │   │   ├── patterns.js     #   the 21 answer patterns + their groups
 │   │   ├── traps/          #   lures, near-miss pairs, pre-answer checks
 │   │   ├── vocab.js        #   the exam's verbs: mechanisms, tells, traps
-│   │   └── questions/      #   question bank, one file per exam scenario
-│   │       ├── index.js    #     aggregate + scenario/domain/level vocabularies
-│   │       └── …           #     support, codegen, research, ci, conversational, authored
-│   └── labs/               # One module per lab (mount(root))
-│       ├── overview.js     #   the landing map: labs by half + domain weights
-│       ├── foundations.js  #   chunker, softmax bars, sampler
-│       ├── loop.js         #   the agentic-loop terminal
-│       ├── loop-theory.js  #   the loop lab's theory half (a partial, not a lab)
-│       ├── sdk.js          #   level stepper, with three partials below
-│       ├── sdk-tools.js    #   the tool-definition section (a partial)
-│       ├── sdk-bench.js    #   the config bench (a partial)
-│       ├── sdk-sessions.js #   the resume-vs-fork demo (a partial)
-│       ├── mcp.js
-│       ├── mcp-lifecycle.js#   the four-step connection lifecycle (a partial)
-│       ├── config.js
-│       ├── planning.js
-│       ├── context.js      #   conversation memory, split-screen
-│       ├── context-stores.js #  the context lab's storage half (a partial)
-│       ├── patterns.js
-│       ├── vocab.js        #   the Lexicon: verb cards + distinction pairs
-│       ├── traps.js
-│       ├── antipatterns.js
-│       ├── drill.js        #   question engine + scoring + miss review
-│       └── drill-recall.js #   the drill's "Since last time" card
+│   │   ├── questions/      #   question bank, one file per exam scenario
+│   │   ├── partner*.js     #   partner track: scenarios, install, governance, rollout, delivery, badge prep
+│   │   ├── tracks.js       #   the three credentials + coverage map
+│   │   ├── fde*.js         #   FDE track: role, method, evals, metrics (+ the source registry)
+│   │   ├── agent-skills.js #   GENERATED by `make skills`: Cerebrotrust's skills for the Method lab
+│   │   └── changelog.js    #   What's new, newest first
+│   └── labs/               # One module per lab (mount(root)), plus partials
+│       ├── overview.js     #   the landing map: labs by group + domain weights
+│       ├── foundations.js  loop.js  sdk.js  mcp.js  config.js  planning.js  context.js
+│       ├── patterns.js  vocab.js  traps.js  antipatterns.js  drill.js
+│       ├── partner.js  governance.js  rollout.js  partner-prep.js  tracks.js
+│       ├── fde.js  fde-method.js  fde-evals.js  fde-expect.js
+│       ├── changelog.js    #   What's new
+│       └── …               #   partials (loop-theory, sdk-tools, sdk-bench, sdk-sessions, mcp-stdio,
+│                           #   mcp-lifecycle, context-stores, drill-recall, partner-common,
+│                           #   partner-install, rollout-delivery, fde-common): HTML builders, not labs
+├── .well-known/agent-skills/  # GENERATED by `make skills`: index.json + one SKILL.md per skill
+├── proctor-drill.json      # GENERATED by `make proctor`: the bank in Proctor's format
+├── scripts/                # export-skills.mjs, export-proctor.mjs
 └── docs/architecture.mmd   # Mermaid source for the diagram above
 ```
 

@@ -28,7 +28,7 @@ export const RUNS = {
       user: { id: 'user', label: 'You', kind: 'user', blurb: 'Your one-line request.' },
       coord: {
         id: 'coord', label: 'Coordinator', kind: 'coordinator', role: 'Main agent',
-        model: 'claude-opus-4-6', tools: ['Task', 'Read'], tool_choice: 'auto', max_tokens: 4096,
+        model: 'claude-opus-5-5', tools: ['Task', 'Read'], tool_choice: 'auto', max_tokens: 4096,
         context: 'Full session history + the draft it reads',
         blurb: 'Decomposes the task, spawns reviewers, and merges their findings. It is the only thing that talks to the subagents.',
       },
@@ -38,19 +38,19 @@ export const RUNS = {
       },
       clarity: {
         id: 'clarity', label: 'reviewer:clarity', kind: 'subagent', role: 'Subagent',
-        model: 'claude-sonnet-4-6', tools: [], tool_choice: 'auto', max_tokens: 2048,
+        model: 'claude-sonnet-5-5', tools: [], tool_choice: 'auto', max_tokens: 2048,
         context: 'ISOLATED · only the pasted draft + a clarity rubric',
         blurb: 'Judges whether each paragraph earns its place and flags vague claims. Knows nothing about the other reviewers.',
       },
       structure: {
         id: 'structure', label: 'reviewer:structure', kind: 'subagent', role: 'Subagent',
-        model: 'claude-sonnet-4-6', tools: [], tool_choice: 'auto', max_tokens: 2048,
+        model: 'claude-sonnet-5-5', tools: [], tool_choice: 'auto', max_tokens: 2048,
         context: 'ISOLATED · only the pasted draft + a structure rubric',
         blurb: 'Checks flow, headings, and whether the intro promises what the body delivers.',
       },
       grammar: {
         id: 'grammar', label: 'reviewer:grammar', kind: 'subagent', role: 'Subagent',
-        model: 'claude-haiku-4-5', tools: [], tool_choice: 'auto', max_tokens: 2048,
+        model: 'claude-haiku-5-5', tools: [], tool_choice: 'auto', max_tokens: 2048,
         context: 'ISOLATED · only the pasted draft + a style guide',
         blurb: 'Line edits: grammar, tense, and banned words. Cheapest model because the task is narrow.',
       },
@@ -80,7 +80,7 @@ export const RUNS = {
       user: { id: 'user', label: 'Customer', kind: 'user', blurb: 'Reports a damaged item and asks for a refund.' },
       agent: {
         id: 'agent', label: 'Support agent', kind: 'coordinator', role: 'Agent',
-        model: 'claude-sonnet-4-6', tools: ['get_customer', 'lookup_order', 'process_refund', 'escalate_to_human'], tool_choice: 'auto', max_tokens: 2048,
+        model: 'claude-sonnet-5-5', tools: ['get_customer', 'lookup_order', 'process_refund', 'escalate_to_human'], tool_choice: 'auto', max_tokens: 2048,
         context: 'System prompt (policy) + conversation + a CASE FACTS block',
         blurb: 'Verifies identity before touching money, then resolves or escalates by explicit rules.',
       },
@@ -109,10 +109,10 @@ export const RUNS = {
     contextMax: 16000,
     nodes: {
       user: { id: 'user', label: 'You', kind: 'user', blurb: 'Asks for a complete, cited report.' },
-      coord: { id: 'coord', label: 'Coordinator', kind: 'coordinator', role: 'Main agent', model: 'claude-opus-4-6', tools: ['Task'], tool_choice: 'auto', max_tokens: 8192, context: 'Global state + each subagent\u2019s structured return', blurb: 'Splits coverage across researchers to avoid overlap, then synthesizes with citations and coverage notes.' },
-      art: { id: 'art', label: 'research:visual-art', kind: 'subagent', role: 'Subagent', model: 'claude-sonnet-4-6', tools: ['web_search'], tool_choice: 'auto', max_tokens: 4096, context: 'ISOLATED \u00b7 topic + query budget', blurb: 'Searches and returns claims with source, date, and confidence.' },
-      music: { id: 'music', label: 'research:music', kind: 'subagent', role: 'Subagent', model: 'claude-sonnet-4-6', tools: ['web_search'], tool_choice: 'auto', max_tokens: 4096, context: 'ISOLATED \u00b7 topic + query budget', blurb: 'Hits a timeout mid-run and returns a structured partial failure.' },
-      lit: { id: 'lit', label: 'research:literature', kind: 'subagent', role: 'Subagent', model: 'claude-sonnet-4-6', tools: ['web_search'], tool_choice: 'auto', max_tokens: 4096, context: 'ISOLATED \u00b7 topic + query budget', blurb: 'Returns full coverage with attributed claims.' },
+      coord: { id: 'coord', label: 'Coordinator', kind: 'coordinator', role: 'Main agent', model: 'claude-opus-5-5', tools: ['Task'], tool_choice: 'auto', max_tokens: 8192, context: 'Global state + each subagent\u2019s structured return', blurb: 'Splits coverage across researchers to avoid overlap, then synthesizes with citations and coverage notes.' },
+      art: { id: 'art', label: 'research:visual-art', kind: 'subagent', role: 'Subagent', model: 'claude-sonnet-5-5', tools: ['web_search'], tool_choice: 'auto', max_tokens: 4096, context: 'ISOLATED \u00b7 topic + query budget', blurb: 'Searches and returns claims with source, date, and confidence.' },
+      music: { id: 'music', label: 'research:music', kind: 'subagent', role: 'Subagent', model: 'claude-sonnet-5-5', tools: ['web_search'], tool_choice: 'auto', max_tokens: 4096, context: 'ISOLATED \u00b7 topic + query budget', blurb: 'Hits a timeout mid-run and returns a structured partial failure.' },
+      lit: { id: 'lit', label: 'research:literature', kind: 'subagent', role: 'Subagent', model: 'claude-sonnet-5-5', tools: ['web_search'], tool_choice: 'auto', max_tokens: 4096, context: 'ISOLATED \u00b7 topic + query budget', blurb: 'Returns full coverage with attributed claims.' },
     },
     steps: [
       { chat: '\u203a Write a cited report on AI\u2019s impact on creative industries.', raw: 'POST /v1/messages \u00b7 tools: [Task]', turn: 'request', reveal: ['user', 'coord'], edges: [['user', 'coord']], tokens: 1600 },
@@ -136,7 +136,7 @@ export const RUNS = {
       user: { id: 'user', label: 'Customer', kind: 'user', blurb: 'One customer, three orders, sixty turns. The chat never ends; the window would.' },
       agent: {
         id: 'agent', label: 'Support persona', kind: 'coordinator', role: 'Agent',
-        model: 'claude-sonnet-4-6', tools: ['lookup_order'], tool_choice: 'auto', max_tokens: 1024,
+        model: 'claude-sonnet-5-5', tools: ['lookup_order'], tool_choice: 'auto', max_tokens: 1024,
         context: 'System prompt (persona + exact-numbers policy) + every turn so far',
         blurb: 'A warm, named persona whose brief lives in the system prompt. The brief is resent on every call. What shrinks over time is its share of the window.',
       },

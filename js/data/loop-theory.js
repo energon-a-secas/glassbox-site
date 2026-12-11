@@ -25,7 +25,7 @@ export const LEDGER_GROUPS = [
         name: 'model',
         tip: 'model_tiers',
         where: 'request field',
-        controls: 'Which model answers: <code>claude-opus-4-6</code>, <code>claude-sonnet-4-6</code>, <code>claude-haiku-4-5</code>.',
+        controls: 'Which model answers: <code>claude-opus-5-5</code>, <code>claude-sonnet-5-5</code>, <code>claude-haiku-5-5</code>.',
         consequence: 'Pick by the task’s <em>shape</em>, not its importance: Haiku for high-volume narrow work, Sonnet as the default, Opus for open-ended reasoning at low volume. A bigger model never repairs a structural failure. If the format is unreliable, the fix is a schema; if a rule must hold, the fix is a hook.',
         exam: 'An option that upgrades the model to solve a determinism, format or policy problem is a distractor by construction.',
       },
