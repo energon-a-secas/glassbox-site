@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-11', kind: 'added', ref: 'd6fc0e8',
+    title: 'The FDE method as skills an agent can pull',
+    body: 'Each step of the Method lab now links the Cerebrotrust agent skill that does its work, and a new For agents section lists all ten. Agents fetch them from /.well-known/agent-skills/index.json on this site, from the Claude Code plugin, or through the Cerebrotrust MCP server.',
+    labs: ['fde-method'],
+  },
+  {
     date: '2026-12-11', kind: 'added', ref: '37cc4df',
     title: 'A changelog for the whole site',
     body: 'Every change a reader would notice since launch on 5 Aug 2026, newest first, with the labs each one landed in. Labs changed in the last two months carry a New or Updated mark in the side menu and on the overview.',

@@ -138,44 +138,46 @@ export const FDE_ROUTES = {
 // ── 3. The method: five phases, thirteen steps ───────────────
 // `tool` is what an eval/observability suite has to provide at that step.
 // It is always our reading (the source names no tooling), so it carries no
-// src and the view renders it under the "Our reading" badge.
+// src and the view renders it under the "Our reading" badge. `skills` names
+// the Cerebrotrust agent skills that do that work (data/agent-skills.js,
+// generated); the step-to-skill mapping is ours too.
 export const FDE_PHASES = [
   {
     id: 'prioritize', title: 'Prioritize',
     steps: [
-      { n: 1, title: 'Prioritize the use case', does: 'Two checkpoints (agent-shaped? ready?) route each candidate to build, delay, redirect or backlog.', makes: 'A route per use case', tool: 'A scored intake form, so every candidate is judged on the same fifteen questions.' },
+      { n: 1, title: 'Prioritize the use case', does: 'Two checkpoints (agent-shaped? ready?) route each candidate to build, delay, redirect or backlog.', makes: 'A route per use case', tool: 'A scored intake form, so every candidate is judged on the same fifteen questions.', skills: ['cerebrotrust-intake'] },
     ],
   },
   {
     id: 'discover', title: 'Discover and design',
     steps: [
-      { n: 2, title: 'Discover the use case', does: 'SME deep-dives, end-to-end workflow observation, baseline metrics (volume, cycle time, error rate, quality). The Agent Requirement Document starts on day one.', makes: 'Baselines + ARD', tool: 'Record the human baseline in the same units the agent will later be scored in.' },
-      { n: 3, title: 'Design the agent architecture', does: 'Reimagine the target process; define triggers, tools, decision points, escalation paths and sub-agents.', makes: 'Architecture', tool: 'Name each decision point now: each becomes a span to trace and a place a grader can look.' },
-      { n: 4, title: 'Design the agent platform', does: 'MCP servers (usually one per source system), a sandboxed runtime, supporting infrastructure; shared per enterprise or business unit.', makes: 'Platform design', tool: 'Mock MCP servers that replay production snapshots: the same servers later serve the evals.' },
-      { n: 5, title: 'Design the acceptance criteria', does: 'Accuracy targets, critical errors, human-in-the-loop checkpoints, entitlements, interaction design, business metrics. Agreed in writing before the build.', makes: 'Signed acceptance criteria', tool: 'Encode each criterion as a scorer with a threshold, so go-live can be read off a dashboard.' },
+      { n: 2, title: 'Discover the use case', does: 'SME deep-dives, end-to-end workflow observation, baseline metrics (volume, cycle time, error rate, quality). The Agent Requirement Document starts on day one.', makes: 'Baselines + ARD', tool: 'Record the human baseline in the same units the agent will later be scored in.', skills: ['cerebrotrust-intake'] },
+      { n: 3, title: 'Design the agent architecture', does: 'Reimagine the target process; define triggers, tools, decision points, escalation paths and sub-agents.', makes: 'Architecture', tool: 'Name each decision point now: each becomes a span to trace and a place a grader can look.', skills: ['cerebrotrust-instrument'] },
+      { n: 4, title: 'Design the agent platform', does: 'MCP servers (usually one per source system), a sandboxed runtime, supporting infrastructure; shared per enterprise or business unit.', makes: 'Platform design', tool: 'Mock MCP servers that replay production snapshots: the same servers later serve the evals.', skills: ['cerebrotrust-replay'] },
+      { n: 5, title: 'Design the acceptance criteria', does: 'Accuracy targets, critical errors, human-in-the-loop checkpoints, entitlements, interaction design, business metrics. Agreed in writing before the build.', makes: 'Signed acceptance criteria', tool: 'Encode each criterion as a scorer with a threshold, so go-live can be read off a dashboard.', skills: ['cerebrotrust-expectations'] },
     ],
   },
   {
     id: 'build', title: 'Build, evaluate, prove it in production',
     steps: [
-      { n: 6, title: 'Build the agent prototype', does: 'From the SOP and ARD: system prompt, skills, tools and knowledge sources.', makes: 'Prototype', tool: 'Trace every run from the first one: prompt, tool calls, tokens, latency, cost.' },
-      { n: 7, title: 'Create the evals', does: 'A golden dataset from production snapshots served through mock MCP servers; code graders where answers match, model graders on SME rubrics for judgment.', makes: 'Versioned golden set + graders', tool: 'Promote traces into a versioned, locked dataset; keep a held-out split.' },
-      { n: 8, title: 'Hillclimb on the evals', does: 'Run the full set (several trials per case), SMEs read traces, cluster failures, fix the most common mode first, rerun for regressions. Set a budget and a stop rule.', makes: 'An agent that meets the criteria', tool: 'Experiment-over-experiment diffs per case, and failure clustering across traces.' },
-      { n: 9, title: 'Set up the prod environment', does: 'Promote the stack, repoint tools to production, identity and access controls, smoke test.', makes: 'Prod stack', tool: 'The same tracing, now pointed at production.' },
-      { n: 10, title: 'Run in production shadow mode', does: 'The agent runs on live cases without acting; SMEs grade it and the current process on the same rubric. Measures cost and latency.', makes: 'Shadow results vs human baseline', tool: 'Online scoring of live traces with the offline graders, side by side with the human result.' },
+      { n: 6, title: 'Build the agent prototype', does: 'From the SOP and ARD: system prompt, skills, tools and knowledge sources.', makes: 'Prototype', tool: 'Trace every run from the first one: prompt, tool calls, tokens, latency, cost.', skills: ['cerebrotrust-instrument'] },
+      { n: 7, title: 'Create the evals', does: 'A golden dataset from production snapshots served through mock MCP servers; code graders where answers match, model graders on SME rubrics for judgment.', makes: 'Versioned golden set + graders', tool: 'Promote traces into a versioned, locked dataset; keep a held-out split.', skills: ['cerebrotrust-compare-models', 'cerebrotrust-replay'] },
+      { n: 8, title: 'Hillclimb on the evals', does: 'Run the full set (several trials per case), SMEs read traces, cluster failures, fix the most common mode first, rerun for regressions. Set a budget and a stop rule.', makes: 'An agent that meets the criteria', tool: 'Experiment-over-experiment diffs per case, and failure clustering across traces.', skills: ['cerebrotrust-investigate', 'cerebrotrust-compare-models'] },
+      { n: 9, title: 'Set up the prod environment', does: 'Promote the stack, repoint tools to production, identity and access controls, smoke test.', makes: 'Prod stack', tool: 'The same tracing, now pointed at production.', skills: ['cerebrotrust-instrument'] },
+      { n: 10, title: 'Run in production shadow mode', does: 'The agent runs on live cases without acting; SMEs grade it and the current process on the same rubric. Measures cost and latency.', makes: 'Shadow results vs human baseline', tool: 'Online scoring of live traces with the offline graders, side by side with the human result.', skills: ['cerebrotrust-shadow'] },
     ],
   },
   {
     id: 'live', title: 'Go live',
     steps: [
-      { n: 11, title: 'Finalize go-live sign-off', does: 'Close to mechanical, because the criteria were agreed in step 5. Fails on no single decision owner, or operations not ready.', makes: 'Go / no-go', tool: 'One report: each acceptance criterion, its threshold, the shadow result.' },
+      { n: 11, title: 'Finalize go-live sign-off', does: 'Close to mechanical, because the criteria were agreed in step 5. Fails on no single decision owner, or operations not ready.', makes: 'Go / no-go', tool: 'One report: each acceptance criterion, its threshold, the shadow result.', skills: ['cerebrotrust-report'] },
     ],
   },
   {
     id: 'sustain', title: 'Sustain',
     steps: [
-      { n: 12, title: 'Plan the rollout', does: 'Phased rollout, human review that eases as trust builds, a rollback trigger, training, change management.', makes: 'Rollout plan', tool: 'The rollback trigger as an alert on a live metric, not a judgment call.' },
-      { n: 13, title: 'Maintain the agent', does: 'A named owner, sampled QA on live output, regression evals on every change including model upgrades, drift and cost-per-case alerts, instructions kept in step with the SOP.', makes: 'A maintained agent', tool: 'Regression suite in CI; a model upgrade is just another experiment against the locked set.' },
+      { n: 12, title: 'Plan the rollout', does: 'Phased rollout, human review that eases as trust builds, a rollback trigger, training, change management.', makes: 'Rollout plan', tool: 'The rollback trigger as an alert on a live metric, not a judgment call.', skills: ['cerebrotrust-rollout'] },
+      { n: 13, title: 'Maintain the agent', does: 'A named owner, sampled QA on live output, regression evals on every change including model upgrades, drift and cost-per-case alerts, instructions kept in step with the SOP.', makes: 'A maintained agent', tool: 'Regression suite in CI; a model upgrade is just another experiment against the locked set.', skills: ['cerebrotrust-rollout', 'cerebrotrust-compare-models'] },
     ],
   },
 ];
@@ -246,4 +248,16 @@ export const FDE_GOALS = [
   { k: 'Production milestones', v: 'Shadow mode, go-live sign-off, rollout. Each read against criteria agreed up front.', src: 'ideas' },
   { k: 'Business ROI', v: 'Against the baselines taken on day one: volume, cycle time, error rate, quality, cost per case.', src: 'ideas' },
   { k: 'Repeatability', v: 'Codified deployment patterns, fed back to Product and Engineering, so the next engagement starts further along.', src: 'jdFde' },
+];
+
+// ── 5. For agents: the method as pullable skills ─────────────
+// The per-step `skills` above point at Cerebrotrust's agent skills, published
+// here by scripts/export-skills.mjs (data/agent-skills.js is generated). Each
+// way to pull them is a fact about Cerebrotrust and this site, so none needs a
+// source; the step-to-skill mapping is ours. `how` is plain text, `code` is
+// rendered in <code> through escHtml.
+export const FDE_SKILL_PULL = [
+  { k: 'Any agent, over HTTP', how: 'Fetch the discovery index, pick a skill by its description, fetch its SKILL.md and check the sha256 digest.', code: 'https://glassbox.neorgon.com/.well-known/agent-skills/index.json' },
+  { k: 'Claude Code', how: 'Install the plugin: the skills, plus the MCP server that runs them against your traces.', code: '/plugin marketplace add LucianoAdonis/cerebrotrust' },
+  { k: 'Any MCP client', how: 'Register the Cerebrotrust MCP server; the skills are its prompts and its get_skill tool.', code: 'claude mcp add cerebrotrust -- python -m cerebrotrust mcp' },
 ];

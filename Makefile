@@ -27,3 +27,10 @@ kill:
 .PHONY: proctor
 proctor:
 	@node scripts/export-proctor.mjs
+
+# ── Agent skills ──────────────────────────────────────────────────────────────
+# Publish Cerebrotrust's skills/ at /.well-known/agent-skills/ (index + SKILL.md)
+# and regenerate js/data/agent-skills.js. Re-run after any skill change there.
+.PHONY: skills
+skills:
+	@node scripts/export-skills.mjs

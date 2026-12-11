@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "cerebrotrust-compare-models",
+      "type": "skill-md",
+      "description": "Use when someone asks whether to switch models, which of two or more models (or prompts, or settings) is better for their app, or whether a change made things better or worse. Builds a versioned dataset, turns the app's own rules into scorers, runs one experiment per candidate on identical rows, compares them row by row with confidence intervals, latency and cost, and states what the comparison cannot show.",
+      "url": "/.well-known/agent-skills/cerebrotrust-compare-models/SKILL.md",
+      "digest": "sha256:6c48e727b3aca5fd5a3ed3ea60b5ff39cd32ec50eab1f94b74e4000ef4676b99"
+    },
+    {
+      "name": "cerebrotrust-engagement",
+      "type": "skill-md",
+      "description": "Use at the start of any forward deployed engineering engagement on an AI agent or assistant, or whenever it is unclear what to do next: places the work in the 13-step FDE method (prioritize, discover, design, build and evaluate, deploy), says which Cerebrotrust skill and commands cover the current step, and which decision has to be written down before moving on.",
+      "url": "/.well-known/agent-skills/cerebrotrust-engagement/SKILL.md",
+      "digest": "sha256:49a6ac111660cf152709f287638deb88c0bc43f6eb9432bfec38be4298a438d2"
+    },
+    {
+      "name": "cerebrotrust-expectations",
+      "type": "skill-md",
+      "description": "Use when an AI app needs agreed success criteria: before a launch, a model switch, a pilot review, or when stakeholders disagree about whether the app is 'good enough'. Turns business outcomes into measurable checks (quality scores, safety, latency, cost, error rate, regression limits), records them in cerebrotrust.toml, measures the current baseline first, and wires `cerebro gate` into CI.",
+      "url": "/.well-known/agent-skills/cerebrotrust-expectations/SKILL.md",
+      "digest": "sha256:67a8be48dc1cf3f110b8d9658016eedf835451e2676042a4e54a958e6e4e0681"
+    },
+    {
+      "name": "cerebrotrust-instrument",
+      "type": "skill-md",
+      "description": "Use when you need traces, latency, token and cost numbers from an existing AI app you did not build (a customer's assistant, agent, RAG service or batch job), before any eval or model change. Finds where the app calls models, picks the least invasive way to record those calls (recording proxy, HTTP auto-patch, SDK wrapper, decorators, or importing existing logs), sets privacy capture, and verifies spans land in the Cerebrotrust store.",
+      "url": "/.well-known/agent-skills/cerebrotrust-instrument/SKILL.md",
+      "digest": "sha256:f72332b88dd9544dec686243f850b3d0f110c7381790fd555dcfde0f5ada806c"
+    },
+    {
+      "name": "cerebrotrust-intake",
+      "type": "skill-md",
+      "description": "Use when someone proposes building an AI agent for a workflow, when several candidate use cases compete for one team, or before any build starts: scores each candidate on the same fifteen technical, commercial and readiness questions, routes it to build, delay, redirect or backlog, starts the Agent Requirement Document, and records the current process's baseline numbers in the units the agent will later be scored in.",
+      "url": "/.well-known/agent-skills/cerebrotrust-intake/SKILL.md",
+      "digest": "sha256:baef6114829627b8134e5a687386a03e2d847a5adbda4ff92eda6783cf74d7f0"
+    },
+    {
+      "name": "cerebrotrust-investigate",
+      "type": "skill-md",
+      "description": "Use when an instrumented AI app misbehaves in production or an experiment regressed and you need to know why: finds recurring failure patterns in scored traces, reads the evidence, forms and tests a hypothesis, proposes a prompt, retrieval, scorer or dataset change, and proves it with a before/after experiment. Works through the cerebrotrust MCP tools or the CLI.",
+      "url": "/.well-known/agent-skills/cerebrotrust-investigate/SKILL.md",
+      "digest": "sha256:6621fee58d3311a87a70a44926d0ad8311e6d382aa0ce2c9bf1d24834cc32194"
+    },
+    {
+      "name": "cerebrotrust-replay",
+      "type": "skill-md",
+      "description": "Use when an agent under evaluation calls tools (MCP servers, APIs, database lookups) and the eval must not touch live systems or must be reproducible: exports recorded production tool calls from Cerebrotrust traces into a fixtures file, serves them as a mock MCP server with strict matching, and turns replay misses into the list of snapshots still to record.",
+      "url": "/.well-known/agent-skills/cerebrotrust-replay/SKILL.md",
+      "digest": "sha256:0eba166ab94dbbabb911de85e11c1a51b35ed019bd8669f525e5648beb1dbaf1"
+    },
+    {
+      "name": "cerebrotrust-report",
+      "type": "skill-md",
+      "description": "Use when results of an AI evaluation, model comparison, or production health check must be shared with people who did not run it (customer leads, engineering managers, executives): generates the Markdown/HTML report from the store, adds the evidence and decision framing, and keeps the section on what the numbers do not show. Also for recurring automated reports.",
+      "url": "/.well-known/agent-skills/cerebrotrust-report/SKILL.md",
+      "digest": "sha256:62c4a71b332c3d71b02dc93d127f110da1e3cbd38393d5e79189c429dffd182d"
+    },
+    {
+      "name": "cerebrotrust-rollout",
+      "type": "skill-md",
+      "description": "Use when an AI agent is going live or is already live and needs a rollout plan, a rollback trigger, ongoing quality monitoring, or a safe way to take a model upgrade or prompt change: turns the rollback condition into a `cerebro watch` check on live metrics, schedules it, and keeps a regression gate in CI so every change, including a new model, is an experiment against the locked set.",
+      "url": "/.well-known/agent-skills/cerebrotrust-rollout/SKILL.md",
+      "digest": "sha256:f9cf37d4f490a9938f9b8dbb2c1dbc83474356d23f25e17c23d732d75faa8e18"
+    },
+    {
+      "name": "cerebrotrust-shadow",
+      "type": "skill-md",
+      "description": "Use when an AI agent is ready to run on live cases without acting (shadow mode, parallel run, pilot) and someone needs to know whether it does as well as the current human or legacy process: captures shadow cases with what the current process actually did, scores the agent and the current process with the same scorers, compares them row by row, and reports where the agent is ahead, behind or unmeasured.",
+      "url": "/.well-known/agent-skills/cerebrotrust-shadow/SKILL.md",
+      "digest": "sha256:1c4d16e57611bd5f86b1d25dafb78ee3b7c11d243efe9003c210adc1b96835f1"
+    }
+  ]
+}
