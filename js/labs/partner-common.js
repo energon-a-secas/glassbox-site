@@ -9,6 +9,27 @@
 import { PARTNER_SOURCES } from '../data/partner.js';
 import { escHtml } from '../utils.js';
 
+// The partner track's place in the reading order, shown at the top of each
+// partner lab. One list, so a new partner lab is added here once.
+const TRACK_NAV = [
+  { href: 'overview', label: 'Foundations exam' },
+  { href: 'partner', label: 'Partner: Claude Code' },
+  { href: 'rollout', label: 'Rollout' },
+  { href: 'partner-prep', label: 'Badge prep' },
+  { href: 'tracks', label: 'Tracks &amp; badges' },
+  { href: 'fde', label: 'FDE track' },
+];
+
+export function partnerNavHtml(current) {
+  return `
+    <nav class="fde-track" aria-label="Where this sits">
+      <span class="fde-track__label">In between · Partner track</span>
+      <ol>${TRACK_NAV.map((t, i) => `
+        <li><a href="#${t.href}"${t.href === current ? ' class="is-current" aria-current="page"' : ''}><b>${i + 1}</b>${t.label}</a></li>`).join('')}
+      </ol>
+    </nav>`;
+}
+
 const SRC_ORDER = Object.keys(PARTNER_SOURCES);
 
 /** A numbered link to PARTNER_SOURCES[key]. */

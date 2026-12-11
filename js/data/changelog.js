@@ -31,6 +31,24 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-11', kind: 'added', ref: null,
+    title: 'Partner: Rollout, the 30 days after install',
+    body: 'Courses 7 and 8 of the Partner Badge path and its capstone: the admin pre-flight, five observability surfaces and the question each answers, telemetry in managed settings, a draggable adoption scorecard, then the delivery method from qualifying a use case to a clean close, and a four-call capstone walk on a new client.',
+    labs: ['rollout'],
+  },
+  {
+    date: '2026-12-11', kind: 'added', ref: null,
+    title: 'Partner: Badge prep, the rules under the assessment',
+    body: 'Twelve patterns with the words that call for them and the options that lose, a recall mode, testers for settings precedence and permission order, cheat sheets and reading heuristics. It teaches the rules; it does not reproduce the assessment’s questions or answers.',
+    labs: ['partner-prep'],
+  },
+  {
+    date: '2026-12-11', kind: 'changed', ref: null,
+    title: 'Six more course claims corrected, and the coverage map updated',
+    body: 'Partner: Claude Code now lists fifteen course claims the docs contradict, including the telemetry settings key and the Analytics API’s Claude Code coverage. Tracks & badges reads the new courses into its coverage map and adds rows for observability and customisation.',
+    labs: ['partner', 'tracks'],
+  },
+  {
     date: '2026-12-11', kind: 'added', ref: 'd6fc0e8',
     title: 'The FDE method as skills an agent can pull',
     body: 'Each step of the Method lab now links the Cerebrotrust agent skill that does its work, and a new For agents section lists all ten. Agents fetch them from /.well-known/agent-skills/index.json on this site, from the Claude Code plugin, or through the Cerebrotrust MCP server.',

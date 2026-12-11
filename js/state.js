@@ -29,6 +29,9 @@ export const LABS = [
   // In between: the partner track. What a client rollout of Claude Code
   // needs that the exam leaves out, and which credential covers what.
   { id: 'partner', key: 'p', half: 'partner', label: 'Partner: Claude Code', short: 'Claude Code', hint: 'Deployment paths, install day, isolation layers and headless runs, as client scenarios' },
+  // r(ollout), b(adge prep): courses 7 and 8, the capstone, and assessment prep.
+  { id: 'rollout', key: 'r', half: 'partner', label: 'Partner: Rollout', short: 'Rollout', hint: 'Admin before Day 1, five observability surfaces, the scorecard, and the 30-day delivery method' },
+  { id: 'partner-prep', key: 'b', half: 'partner', label: 'Partner: Badge prep', short: 'Badge prep', hint: 'The rules under the Partner Badge assessment: twelve patterns, two testers, cheat sheets' },
   { id: 'tracks', key: 't', half: 'partner', label: 'Tracks & badges', hint: 'Foundations vs Partner badge vs Professional: what each covers, and the org-wide CLAUDE.md' },
   // Beyond the exam: the FDE track, the job the exam's skills are used in.
   // Keys: e(ngineer), m(ethod), h(arness), x (e-x-pectations).
