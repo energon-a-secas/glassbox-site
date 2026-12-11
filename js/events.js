@@ -3,7 +3,8 @@ import { state, save, LABS } from './state.js';
 import { mountLab } from './render.js';
 import { setRailView, jumpToSection } from './rail.js';
 import { $ } from './utils.js';
-import { closeInspector, initTooltips } from './ui.js';
+import { closeInspector, openInspector, initTooltips } from './ui.js';
+import { neighbour, shortcutsHtml } from './chrome.js';
 
 function setLab(id) {
   if (!id || id === state.activeLab) return;
@@ -37,6 +38,12 @@ export function bindEvents() {
     if (tab) setLab(tab.dataset.lab);
   });
 
+  // Previous / next lab under every lab
+  $('labPager')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-goto]');
+    if (b) setLab(b.dataset.goto);
+  });
+
   // Exam mode toggle
   $('examToggle')?.addEventListener('click', () => setExam(!state.examMode));
 
@@ -45,13 +52,20 @@ export function bindEvents() {
     if (e.target.closest('[data-inspector-close]')) closeInspector();
   });
 
-  // Keyboard: Esc closes inspector; digits jump to a lab
+  // Keyboard: Esc closes inspector; a lab's key jumps to it; [ ] step
+  // through the labs in reading order; ? opens the shortcuts sheet
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeInspector(); return; }
     if (e.target.matches('input, textarea, select')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     // A running drill claims the digit keys to answer questions.
     if (document.body.dataset.capture === 'keys') return;
+    if (e.key === '?') { openInspector('Keyboard shortcuts', shortcutsHtml()); return; }
+    if (e.key === '[' || e.key === ']') {
+      const next = neighbour(state.activeLab, e.key === '[' ? -1 : 1);
+      if (next) setLab(next.id);
+      return;
+    }
     const lab = LABS.find((l) => l.key === e.key);
     if (lab) setLab(lab.id);
   });

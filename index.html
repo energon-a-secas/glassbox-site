@@ -10,7 +10,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="neo-mark" content="on">
   <title>Glass Box | Claude Under the Hood</title>
-  <meta name="description" content="Study labs for the Claude Certified Architect - Foundations exam: tokens and temperature from scratch, a level-by-level Agent SDK build, clickable agent runs, an answer playbook, the traps, scored practice questions, and a beyond-the-exam track on how Anthropic's forward deployed engineers work">
+  <meta name="description" content="Study labs for the Claude Certified Architect - Foundations exam: tokens and temperature from scratch, a level-by-level Agent SDK build, clickable agent runs, an answer playbook, the traps, scored practice questions, a partner track on rolling Claude Code out to clients, and a beyond-the-exam track on how Anthropic's forward deployed engineers work">
   <meta property="og:title" content="Glass Box | Claude Under the Hood">
   <meta property="og:description" content="Study labs for the Claude Certified Architect - Foundations exam: agent runs you can click through, an answer playbook, the traps, and scored practice questions">
   <meta property="og:type" content="website">
@@ -37,14 +37,14 @@
   <script defer src="js/neorgon-footer.js"></script>
   <meta name="neo-repo" content="https://github.com/energon-a-secas/glassbox-site">
   <meta name="neo-version" content="v1.0.0">
-  <meta name="neo-updated" content="updated Aug 2026">
+  <meta name="neo-updated" content="updated Dec 2026">
   <meta name="neo-category" content="ai">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Glass Box",
-    "description": "Interactive study labs for the Claude Certified Architect - Foundations exam: tokenization, next-token prediction and temperature built from scratch, a level-by-level Claude Agent SDK build (AgentDefinition, hooks, Task subagents, sessions) with an interactive config bench, agent loops in both practice and theory (hub-and-spoke, isolated context, the built-in tools), MCP servers with transports and code, Claude Code config, planning mode and the context stores a fact can live in, plus an answer playbook, a distractor-trap catalogue, and a bank of scored practice questions. Beyond the exam, a four-lab FDE track covers how Anthropic's forward deployed engineers take an agent to production: the engagement method, evals and the harness, and setting expectations with metrics.",
+    "description": "Interactive study labs for the Claude Certified Architect - Foundations exam: tokenization, next-token prediction and temperature built from scratch, a level-by-level Claude Agent SDK build (AgentDefinition, hooks, Task subagents, sessions) with an interactive config bench, agent loops in both practice and theory (hub-and-spoke, isolated context, the built-in tools), MCP servers with transports and code, Claude Code config, planning mode and the context stores a fact can live in, plus an answer playbook, a distractor-trap catalogue, and a bank of scored practice questions. Between the exam and the field, a partner track covers rolling Claude Code out to a client and compares the Foundations, Partner Badge and Professional credentials. Beyond the exam, a four-lab FDE track covers how Anthropic's forward deployed engineers take an agent to production: the engagement method, evals and the harness, and setting expectations with metrics.",
     "educationalUse": "Exam preparation",
     "teaches": "Tokenization and sampling, Claude Agent SDK, the agentic loop and hub-and-spoke orchestration, Model Context Protocol, Claude Code configuration, prompt engineering, context management",
     "url": "https://glassbox.neorgon.com/",
@@ -92,6 +92,9 @@
     </div>
   </header>
 
+  <!-- How far through the current lab (chrome.js) -->
+  <div class="read-progress" id="readProgress" aria-hidden="true" hidden></div>
+
   <!-- Shell: on wide screens the lab nav becomes a sticky side menu (see
        style.css .shell); on narrow ones it stays a horizontal rail. -->
   <div class="shell">
@@ -101,6 +104,7 @@
 
     <main id="main">
       <div class="lab-mount" id="labMount"><!-- active lab mounts here --></div>
+      <nav class="lab-pager" id="labPager" aria-label="Previous and next lab"><!-- built by chrome.js --></nav>
     </main>
   </div>
 

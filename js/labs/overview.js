@@ -8,7 +8,7 @@
 // Every count below is derived from the data modules, never hardcoded:
 // add a question or a pattern and the cards update themselves.
 
-import { LABS } from '../state.js';
+import { LABS, HALVES } from '../state.js';
 import { DOMAINS, QUESTIONS, SCENARIOS } from '../data/questions/index.js';
 import { RUN_ORDER } from '../data/runs.js';
 import { PROMPT_TECHNIQUES } from '../data/foundations.js';
@@ -26,6 +26,8 @@ import { EVAL_TERMS, EVAL_RULES } from '../data/fde-evals.js';
 import { COMPARE_CASES } from '../data/fde-expect.js';
 import { PT_SIM, PARTNER_FIXES } from '../data/partner.js';
 import { TRACK_TOPICS, TRACK_BADGES } from '../data/tracks.js';
+import { CHANGES } from '../data/changelog.js';
+import { labMarks, isRecent, fmtDay } from '../recency.js';
 import { escHtml } from '../utils.js';
 
 // Editorial card copy, keyed by lab id. Falls back to the rail hint so a
@@ -115,39 +117,59 @@ const DOMAIN_LABS = {
   d5: ['context', 'loop', 'antipatterns'],
 };
 
-const HALVES = [
-  { id: 'machinery', title: 'See how it works' },
-  { id: 'questions', title: 'Answer the questions' },
-  { id: 'partner', title: 'In between: the partner track' },
-  { id: 'field', title: 'Beyond Foundations: the FDE track' },
-];
+// A line under a section heading, where the group needs one. The partner
+// track covers courses 1-3 of the eight in the badge path; the rest land in
+// the same half as they are worked, so the note says where they will appear.
+const HALF_NOTES = {
+  partner: 'Courses 1 to 3 of the eight in the Partner Badge path so far. Later courses join this group as they are worked.',
+};
 
 const labById = Object.fromEntries(LABS.map((l) => [l.id, l]));
 
-function cardHtml(id) {
+function cardHtml(id, marks) {
   const lab = labById[id];
   const card = CARDS[id];
   if (!lab || !card) return '';
+  const m = marks[id];
+  const fresh = m ? `<span class="fresh fresh--${m.mark}" title="${m.mark === 'new' ? 'New' : 'Updated'} on ${escHtml(fmtDay(m.date))}"><span>${m.mark === 'new' ? 'New' : 'Updated'}</span></span>` : '';
   return `
     <a class="ov-card" href="#${lab.id}">
       <div class="ov-card__top">
         <span class="ov-card__key" title="Press ${lab.key}">${lab.key}</span>
         <h4>${escHtml(lab.label)}</h4>
+        ${fresh}
       </div>
       <p>${card.desc}</p>
       <span class="ov-card__fact">${card.fact}</span>
     </a>`;
 }
 
-function halfHtml(half) {
+function halfHtml(half, marks) {
   const ids = LABS.filter((l) => l.half === half.id).map((l) => l.id);
+  const note = HALF_NOTES[half.id];
   return `
     <section class="ov-sec">
       <header class="ov-sec__head">
-        <h3>${half.title}</h3>
+        <h3>${escHtml(half.title)}</h3>
+        ${note ? `<p>${escHtml(note)}</p>` : ''}
       </header>
-      <div class="ov-cards">${ids.map(cardHtml).join('')}</div>
+      <div class="ov-cards">${ids.map((id) => cardHtml(id, marks)).join('')}</div>
     </section>`;
+}
+
+/** One row under the title: the latest change, and the way to all of them.
+ *  Not a hero: it is a single line, and it disappears when nothing changed
+ *  in the recent window. */
+function newsHtml() {
+  const recent = CHANGES.filter((c) => isRecent(c.date) && c.kind !== 'site');
+  if (!recent.length) return '';
+  const latest = recent[0];
+  return `
+    <a class="ov-news" href="#changelog">
+      <span class="ov-news__tag">Updated ${escHtml(fmtDay(latest.date))}</span>
+      <span class="ov-news__text">${escHtml(latest.title)}${recent.length > 1 ? ` <span class="ov-news__more">and ${recent.length - 1} more in the last two months</span>` : ''}</span>
+      <span class="ov-news__go">What\u2019s new <span aria-hidden="true">\u2192</span></span>
+    </a>`;
 }
 
 function domainHtml(d) {
@@ -168,13 +190,16 @@ function domainHtml(d) {
 }
 
 export function mountOverview(root) {
+  const marks = labMarks();
   root.innerHTML = `
     <section class="lab lab-overview">
       <header class="lab__head">
         <h2 class="lab__title">Study labs for the Claude Certified Architect (Foundations) exam</h2>
       </header>
 
-      ${HALVES.map(halfHtml).join('')}
+      ${newsHtml()}
+
+      ${HALVES.filter((h) => h.title && h.cards !== false).map((h) => halfHtml(h, marks)).join('')}
 
       <section class="ov-sec">
         <header class="ov-sec__head">

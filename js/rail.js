@@ -15,8 +15,9 @@
 // lab's stepper: `scrollIntoView` scrolls the *page* when the strip is out of
 // sight, which threw the reader to the top on reaching a lab's last section.
 
-import { LABS, state } from './state.js';
+import { LABS, HALVES, state } from './state.js';
 import { $, el, escHtml, keepInScroller } from './utils.js';
+import { labMarks } from './recency.js';
 
 const HOUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>';
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -32,30 +33,54 @@ export function scanSections() {
   });
 }
 
-function labTab(lab) {
+function freshHtml(mark) {
+  if (!mark) return '';
+  const word = mark.mark === 'new' ? 'New' : 'Updated';
+  return `<span class="fresh fresh--${mark.mark}" title="${word} in the last two months, see What\u2019s new"><span>${word}</span></span>`;
+}
+
+function labTab(lab, mark) {
   const btn = el('button', 'lab-tab');
   btn.type = 'button';
   btn.dataset.lab = lab.id;
   const chip = lab.id === 'overview' ? HOUSE : lab.key;
-  btn.innerHTML = `<span class="lab-tab__num">${chip}</span><span class="lab-tab__label">${lab.label}</span>`;
-  btn.title = `${lab.hint} (${lab.key})`;
+  // Inside its group the short label is enough ("FDE track" > "Evals");
+  // the tooltip and the screen-reader name keep the full one.
+  const text = lab.short || lab.label;
+  btn.innerHTML = `<span class="lab-tab__num">${chip}</span><span class="lab-tab__label">${escHtml(text)}</span>${freshHtml(mark)}`;
+  btn.title = `${lab.label}: ${lab.hint} (key ${lab.key})`;
+  if (lab.short) btn.setAttribute('aria-label', lab.label + (mark ? ` (${mark.mark})` : ''));
   return btn;
 }
 
+/** The lab list, grouped by half in HALVES order: the same groups, in the
+ *  same order, as the overview's sections. A half with no heading (the
+ *  overview's own 'map') sits above the first group. */
 function renderLabList(sections) {
   const inner = $('labRailInner');
   if (!inner) return;
   inner.innerHTML = '';
-  LABS.forEach((lab) => {
-    inner.appendChild(labTab(lab));
-    if (lab.id === state.activeLab && sections.length > 1) {
-      const drill = el('button', 'rail-drill');
-      drill.type = 'button';
-      drill.dataset.railSections = '';
-      drill.innerHTML = `<span>${sections.length} sections</span>${CHEV}`;
-      drill.title = `Jump inside ${lab.label}`;
-      inner.appendChild(drill);
+  const marks = labMarks();
+  HALVES.forEach((half) => {
+    const labs = LABS.filter((l) => l.half === half.id);
+    if (!labs.length) return;
+    if (half.rail) {
+      const head = el('div', 'rail-group');
+      head.textContent = half.rail;
+      head.setAttribute('aria-hidden', 'true');
+      inner.appendChild(head);
     }
+    labs.forEach((lab) => {
+      inner.appendChild(labTab(lab, marks[lab.id]));
+      if (lab.id === state.activeLab && sections.length > 1) {
+        const drill = el('button', 'rail-drill');
+        drill.type = 'button';
+        drill.dataset.railSections = '';
+        drill.innerHTML = `<span>${sections.length} sections</span>${CHEV}`;
+        drill.title = `Jump inside ${lab.label}`;
+        inner.appendChild(drill);
+      }
+    });
   });
 }
 
@@ -72,7 +97,8 @@ function renderSubList(sections) {
   inner.appendChild(back);
 
   const head = el('div', 'rail-head');
-  head.textContent = lab ? lab.label : '';
+  const half = lab && HALVES.find((h) => h.id === lab.half);
+  head.innerHTML = `${half && half.rail ? `<small>${escHtml(half.rail)}</small>` : ''}${lab ? escHtml(lab.label) : ''}`;
   inner.appendChild(head);
 
   sections.forEach((s) => {
@@ -156,7 +182,7 @@ export function syncRail(s) {
     b.classList.toggle('is-active', on);
     b.setAttribute('aria-current', on ? 'page' : 'false');
   });
-  // 13 tabs overflow the strip below ~1300px; keep the active one inside
+  // 20 tabs overflow the strip at every width; keep the active one inside
   // the fade mask (the rail's scroller only, never the page).
   keepInScroller(document.querySelector('.lab-tab.is-active'));
 }
@@ -170,13 +196,24 @@ export function refreshRail(s) {
   stopTracking = null;
   sections = scanSections();
   const sub = s.railView !== 'labs' && sections.length > 1;
-  document.body.dataset.railView = sub ? 'lab' : 'labs';
+  const view = sub ? 'lab' : 'labs';
+  const swapped = document.body.dataset.railView && document.body.dataset.railView !== view;
+  document.body.dataset.railView = view;
   if (sub) {
     renderSubList(sections);
     stopTracking = trackSections(sections);
   } else {
     renderLabList(sections);
     syncRail(s);
+  }
+  // Climbing in or out of a lab's sections slides the list in from the side
+  // it came from, so the two views read as one menu going a level deeper.
+  // A plain lab switch inside the same view does not animate.
+  const inner = $('labRailInner');
+  if (inner && swapped) {
+    inner.classList.remove('rail-in', 'rail-out');
+    void inner.offsetWidth; // restart the animation
+    inner.classList.add(sub ? 'rail-in' : 'rail-out');
   }
 }
 
@@ -186,7 +223,24 @@ export function setRailView(view) {
   refreshRail(state);
 }
 
+/** Scroll to a section, then mark where it landed: a smooth scroll over a
+ *  long lab leaves the eye behind, and the brief ring says "here". The class
+ *  goes on after the scroll settles (scrollend where supported, a timeout
+ *  where not) and comes off when its animation ends. */
 export function jumpToSection(id) {
   const node = document.getElementById(id);
-  if (node) window.scrollTo({ top: sectionTarget(node), behavior: 'smooth' });
+  if (!node) return;
+  window.scrollTo({ top: sectionTarget(node), behavior: 'smooth' });
+  let done = false;
+  const mark = () => {
+    if (done) return;
+    done = true;
+    window.removeEventListener('scrollend', mark);
+    node.classList.remove('is-landed');
+    void node.offsetWidth;
+    node.classList.add('is-landed');
+    node.addEventListener('animationend', () => node.classList.remove('is-landed'), { once: true });
+  };
+  window.addEventListener('scrollend', mark, { once: true });
+  setTimeout(mark, 900);
 }
