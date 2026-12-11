@@ -1,0 +1,183 @@
+// ── Changelog: what changed on the site, newest first ────────
+// Hand-authored from the git history (`git log --no-merges`), rewritten for
+// a reader rather than a maintainer: one entry per change someone using the
+// site would notice. Pure kit syncs that change nothing visible here are
+// folded into one "site" entry per batch, or left out.
+//
+// Fields (all plain text, rendered through escHtml; no raw field):
+//   date   'YYYY-MM-DD', the commit date
+//   kind   'added' | 'changed' | 'fixed' | 'site'
+//   title  one line
+//   body   one or two sentences
+//   labs   LABS ids the change lands in (chips on the page, and the
+//          "New" / "Updated" marks on the rail and the overview cards)
+//   ref    short commit hash, linked to GitHub; null for this branch's work
+//
+// Adding a reader-visible change? Add its entry at the top in the same PR.
+// The rail marks a lab "New" for an `added` entry and "Updated" for a
+// `changed` one dated within RECENT_DAYS of today; fixes and site entries
+// never mark a lab, because a badge for every typo would mean nothing.
+
+export const RECENT_DAYS = 60;
+
+export const REPO_URL = 'https://github.com/energon-a-secas/glassbox-site';
+
+export const CHANGE_KINDS = [
+  { id: 'added', label: 'Added' },
+  { id: 'changed', label: 'Changed' },
+  { id: 'fixed', label: 'Fixed' },
+  { id: 'site', label: 'Site' },
+];
+
+export const CHANGES = [
+  {
+    date: '2026-12-11', kind: 'added', ref: '37cc4df',
+    title: 'A changelog for the whole site',
+    body: 'Every change a reader would notice since launch on 5 Aug 2026, newest first, with the labs each one landed in. Labs changed in the last two months carry a New or Updated mark in the side menu and on the overview.',
+    labs: ['changelog'],
+  },
+  {
+    date: '2026-12-11', kind: 'changed', ref: '37cc4df',
+    title: 'Navigation: grouped menu, next and previous lab, shortcuts sheet',
+    body: 'The lab menu is grouped by track, the same groups the overview uses. Every lab ends with links to the previous and next lab, [ and ] step between them, ? lists every shortcut, a thin bar under the header shows how far through the lab you are, and a jump to a section briefly marks where it landed.',
+    labs: [],
+  },
+  {
+    date: '2026-12-10', kind: 'added', ref: '7529619',
+    title: 'The partner track, between the exam and the FDE track',
+    body: 'Partner: Claude Code works the first three courses of the Claude Partner Badge: Claude Code path as client scenarios: deployment paths, install day, isolation layers and a headless flag bench, closing on nine course claims the current docs contradict.',
+    labs: ['partner'],
+  },
+  {
+    date: '2026-12-10', kind: 'added', ref: '7529619',
+    title: 'Tracks & badges: three credentials side by side',
+    body: 'Architect: Foundations, the Partner Badge and Architect: Professional compared on what each covers and what earns it, with a coverage map of Foundations blind spots and an explorer for the org-wide (managed policy) CLAUDE.md.',
+    labs: ['tracks'],
+  },
+  {
+    date: '2026-12-10', kind: 'added', ref: 'ef72706',
+    title: 'The FDE track: four labs beyond the exam',
+    body: 'How Anthropic’s forward deployed engineers take an agent to production: the role and its ladder, the thirteen-step method with its gates and fit check, evals with a live pass@k against pass^k curve, and metrics with a model comparison where the better average hides a critical regression.',
+    labs: ['fde', 'fde-method', 'fde-evals', 'fde-expect'],
+  },
+  {
+    date: '2026-12-10', kind: 'fixed', ref: 'ef72706',
+    title: 'A second visit to a lab no longer doubles every click',
+    body: 'Each visit to a lab used to add another copy of its click handling, so on a return visit an anti-pattern card flipped twice and stayed put, and a drill answer registered twice.',
+    labs: ['antipatterns', 'drill'],
+  },
+  {
+    date: '2026-11-14', kind: 'changed', ref: '386c177',
+    title: 'The overview opens on the lab cards',
+    body: 'The hero, slogan, stat tiles and hand-typed counts are gone. One title row names the exam, and every count on a card is computed from the content it counts.',
+    labs: ['overview'],
+  },
+  {
+    date: '2026-11-12', kind: 'site', ref: '24c05b5',
+    title: 'Header and footer: phone menu, focus rings, type floor',
+    body: 'Icon-only controls in the phone menu gained labels, focus rings follow the header colour, the footer keeps text at 12px or larger, and back to top rides above the footer instead of over it.',
+    labs: [],
+  },
+  {
+    date: '2026-10-16', kind: 'fixed', ref: '39b1a31',
+    title: 'Reduced motion turns transitions off instead of shortening them',
+    body: 'With the system setting on, every property of every element used to transition for a fraction of a millisecond, which made layout settle one level per frame. Transitions are now simply off.',
+    labs: [],
+  },
+  {
+    date: '2026-10-01', kind: 'fixed', ref: 'd5e02fc',
+    title: 'Back to top no longer covers the drill’s Next button on phones',
+    body: 'The button hides while something pressable sits under it and comes back once the corner is clear.',
+    labs: ['drill'],
+  },
+  {
+    date: '2026-09-26', kind: 'site', ref: 'dd63ea5',
+    title: 'Internal notes stop being published as pages',
+    body: 'The repository’s Markdown files (notes for maintainers, not study material) were being served as live, indexable pages. They are excluded from the published site now, and the analytics script is pinned to a checked hash.',
+    labs: [],
+  },
+  {
+    date: '2026-09-21', kind: 'fixed', ref: '1a1c772',
+    title: 'Keyboard users can reach the header’s ⋯ menu',
+    body: 'Tab now enters the open panel and leaves it at either end, and a greyed-out item no longer swallows the first focus.',
+    labs: [],
+  },
+  {
+    date: '2026-09-05', kind: 'fixed', ref: 'd445717',
+    title: 'The site installs as an app and opens on the home page',
+    body: 'An installed copy used to open on whichever page it was installed from, including the 404 page.',
+    labs: [],
+  },
+  {
+    date: '2026-08-30', kind: 'site', ref: '7c67721',
+    title: 'New favicon and header mark',
+    body: 'A hexagon icon set replaces the old shared favicon, and the logo and title became one link home.',
+    labs: [],
+  },
+  {
+    date: '2026-08-29', kind: 'changed', ref: '1fe6923',
+    title: 'MCP: STDIO walkthrough copy-edited',
+    body: 'Clearer sentences in the three-stream walkthrough and its code comments. The content and the verdicts are unchanged.',
+    labs: ['mcp'],
+  },
+  {
+    date: '2026-08-21', kind: 'site', ref: 'f633973',
+    title: 'Analytics: Google Analytics and Plausible tags removed',
+    body: 'Page counts come from GoatCounter and Cloudflare’s beacon instead, under a tightened content security policy.',
+    labs: [],
+  },
+  {
+    date: '2026-08-18', kind: 'added', ref: '365a764',
+    title: 'MCP: what the STDIO transport actually is',
+    body: 'The three POSIX streams with the spec’s obligations on each, the one-message-per-line rule, one reply written three ways (two of them fatal), and how the host shuts a server down.',
+    labs: ['mcp'],
+  },
+  {
+    date: '2026-08-18', kind: 'fixed', ref: '5ad6d4c',
+    title: 'Toasts are announced to screen readers, and a real 404 page',
+    body: 'Confirmation toasts such as “Copied” were silent to assistive technology. A mistyped address now lands on the site’s own 404 page instead of the host’s generic one.',
+    labs: [],
+  },
+  {
+    date: '2026-08-16', kind: 'added', ref: 'fd36386',
+    title: 'Foundations lab, and sections you can jump to',
+    body: 'A new first lab on tokens, next-token prediction and temperature. Long labs now list their sections in the side menu, highlighted as you read.',
+    labs: ['foundations'],
+  },
+  {
+    date: '2026-08-16', kind: 'added', ref: 'fd36386',
+    title: 'Theory halves for the Loop, SDK, MCP and Context labs',
+    body: 'Agent Loop gained the concept ledger, hub and spoke and the built-in toolset. Agent SDK gained custom tools, TypeScript variants, a sessions demo and the config bench. MCP gained the server lifecycle, transports and server code in two languages. Context gained the eight places a fact can live.',
+    labs: ['loop', 'sdk', 'mcp', 'context'],
+  },
+  {
+    date: '2026-08-13', kind: 'added', ref: '70a8c8d',
+    title: 'Drill remembers your runs; Traps gains its checklist',
+    body: 'The drill keeps a log of finished runs and opens on a “Since last time” card with per-domain accuracy and a button for your weakest domain. Traps split into lures, near-miss pairs and the checks to run before answering.',
+    labs: ['drill', 'traps'],
+  },
+  {
+    date: '2026-08-11', kind: 'added', ref: '87fb618',
+    title: 'Take the question bank with you',
+    body: 'The whole bank exports to Proctor’s format, and the overview embeds it for study mode, a timed simulator and PDF export.',
+    labs: ['overview', 'drill'],
+  },
+  {
+    date: '2026-08-06', kind: 'added', ref: '6bbedd5',
+    title: 'Lexicon: the exam’s verbs, decoded',
+    body: 'The operational verbs in three families, each with its stem tell and its trap, a ten-second test, and near-synonym pairs split by the one difference that decides the question.',
+    labs: ['vocab'],
+  },
+  {
+    date: '2026-08-06', kind: 'changed', ref: 'f902730',
+    title: 'Config Explorer shows when Claude reads each file',
+    body: 'Every file carries a read-order chip (session start, on edit, on command, if asked), and selecting a level replays the session-start reads in order.',
+    labs: ['config'],
+  },
+  {
+    date: '2026-08-05', kind: 'added', ref: '729d151',
+    title: 'Glass Box launches',
+    body: 'Interactive study labs for the Claude Certified Architect: Foundations exam: agent runs to click through, MCP, Claude Code config, plan vs direct, an answer playbook, anti-patterns and a scored drill.',
+    labs: [],
+  },
+];

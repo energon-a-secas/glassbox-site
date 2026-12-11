@@ -1,6 +1,7 @@
 // ── Shell render + lab router ────────────────────────────────
 import { $ } from './utils.js';
 import { refreshRail } from './rail.js';
+import { renderPager, updateProgress } from './chrome.js';
 
 import { mountLoop } from './labs/loop.js';
 import { mountSdk } from './labs/sdk.js';
@@ -21,6 +22,7 @@ import { mountFde } from './labs/fde.js';
 import { mountFdeMethod } from './labs/fde-method.js';
 import { mountFdeEvals } from './labs/fde-evals.js';
 import { mountFdeExpect } from './labs/fde-expect.js';
+import { mountChangelog } from './labs/changelog.js';
 
 const LAB_MOUNT = {
   overview: mountOverview,
@@ -42,6 +44,7 @@ const LAB_MOUNT = {
   'fde-method': mountFdeMethod,
   'fde-evals': mountFdeEvals,
   'fde-expect': mountFdeExpect,
+  changelog: mountChangelog,
 };
 
 /** Mount the active lab into #labMount.
@@ -66,6 +69,8 @@ export function mountLab(s) {
   const ret = (LAB_MOUNT[s.activeLab] || (() => {}))(mount);
   unmount = typeof ret === 'function' ? ret : null;
   refreshRail(s);
+  renderPager(s);
+  updateProgress();
 }
 
 export function render(s) {

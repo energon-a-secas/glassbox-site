@@ -24,18 +24,36 @@ export const LABS = [
   { id: 'patterns', key: '6', half: 'questions', label: 'Playbook', hint: 'The decision patterns that settle most questions' },
   { id: 'vocab', key: 'v', half: 'questions', label: 'Lexicon', hint: 'The exam’s verbs decoded: synthesize ≠ aggregate ≠ consolidate' },
   { id: 'traps', key: '7', half: 'questions', label: 'Traps', hint: 'Distractor lures and near-miss stems, side by side' },
-  { id: 'antipatterns', key: '8', half: 'questions', label: 'Anti-patterns', hint: 'The traps the exam loves to test' },
+  { id: 'antipatterns', key: '8', half: 'questions', label: 'Anti-patterns', hint: 'Named failure modes to spot in stems and in your own configs' },
   { id: 'drill', key: '9', half: 'questions', label: 'Drill', hint: 'Answer the question bank and score yourself' },
   // In between: the partner track. What a client rollout of Claude Code
   // needs that the exam leaves out, and which credential covers what.
-  { id: 'partner', key: 'p', half: 'partner', label: 'Partner: Claude Code', hint: 'Deployment paths, install day, isolation layers and headless runs, as client scenarios' },
+  { id: 'partner', key: 'p', half: 'partner', label: 'Partner: Claude Code', short: 'Claude Code', hint: 'Deployment paths, install day, isolation layers and headless runs, as client scenarios' },
   { id: 'tracks', key: 't', half: 'partner', label: 'Tracks & badges', hint: 'Foundations vs Partner badge vs Professional: what each covers, and the org-wide CLAUDE.md' },
   // Beyond the exam: the FDE track, the job the exam's skills are used in.
   // Keys: e(ngineer), m(ethod), h(arness), x (e-x-pectations).
-  { id: 'fde', key: 'e', half: 'field', label: 'FDE: Role', hint: 'Who forward deployed engineers are, what they are measured on, and how the exam carries over' },
-  { id: 'fde-method', key: 'm', half: 'field', label: 'FDE: Method', hint: 'Idea to production in thirteen steps, three gates and a fit check' },
-  { id: 'fde-evals', key: 'h', half: 'field', label: 'FDE: Evals', hint: 'Eval anatomy, graders, hillclimbing, pass@k vs pass^k' },
-  { id: 'fde-expect', key: 'x', half: 'field', label: 'FDE: Metrics', hint: 'Success criteria, where numbers come from, comparing two models' },
+  { id: 'fde', key: 'e', half: 'field', label: 'FDE: Role', short: 'Role', hint: 'Who forward deployed engineers are, what they are measured on, and how the exam carries over' },
+  { id: 'fde-method', key: 'm', half: 'field', label: 'FDE: Method', short: 'Method', hint: 'Idea to production in thirteen steps, three gates and a fit check' },
+  { id: 'fde-evals', key: 'h', half: 'field', label: 'FDE: Evals', short: 'Evals', hint: 'Eval anatomy, graders, hillclimbing, pass@k vs pass^k' },
+  { id: 'fde-expect', key: 'x', half: 'field', label: 'FDE: Metrics', short: 'Metrics', hint: 'Success criteria, where numbers come from, comparing two models' },
+  // About the site itself, not a lab that trains anything: 'n' for new.
+  { id: 'changelog', key: 'n', half: 'site', label: 'What\u2019s new', hint: 'Every change to the site since launch, newest first' },
+];
+
+// The groups, in rail and overview order. `title` heads the overview
+// section, `rail` heads the group in the lab menu, where the strip and the
+// 240px column have no room for the long form. `short` on a LABS entry is
+// the label inside its group (the group heading already says "FDE"), and
+// falls back to `label` everywhere else. `cards: false` keeps a group off
+// the overview's card grid. A new partner lab only needs `half: 'partner'`:
+// the menu group, the overview section and the pager pick it up.
+export const HALVES = [
+  { id: 'map', title: '', rail: '' },
+  { id: 'machinery', title: 'See how it works', rail: 'How it works' },
+  { id: 'questions', title: 'Answer the questions', rail: 'Answer the questions' },
+  { id: 'partner', title: 'In between: the partner track', rail: 'Partner track' },
+  { id: 'field', title: 'Beyond Foundations: the FDE track', rail: 'FDE track' },
+  { id: 'site', title: 'About the site', rail: 'Site', cards: false },
 ];
 
 export const state = {
