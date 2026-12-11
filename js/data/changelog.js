@@ -31,13 +31,13 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
-    date: '2026-12-11', kind: 'added', ref: null,
+    date: '2026-12-11', kind: 'added', ref: '37cc4df',
     title: 'A changelog for the whole site',
     body: 'Every change a reader would notice since launch on 5 Aug 2026, newest first, with the labs each one landed in. Labs changed in the last two months carry a New or Updated mark in the side menu and on the overview.',
     labs: ['changelog'],
   },
   {
-    date: '2026-12-11', kind: 'changed', ref: null,
+    date: '2026-12-11', kind: 'changed', ref: '37cc4df',
     title: 'Navigation: grouped menu, next and previous lab, shortcuts sheet',
     body: 'The lab menu is grouped by track, the same groups the overview uses. Every lab ends with links to the previous and next lab, [ and ] step between them, ? lists every shortcut, a thin bar under the header shows how far through the lab you are, and a jump to a section briefly marks where it landed.',
     labs: [],
