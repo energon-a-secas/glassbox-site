@@ -170,7 +170,7 @@ export function mountRollout(root) {
       ${telemetryHtml()}
       ${scoreHtml()}
       ${deliveryHtml()}
-      ${psourcesHtml(['course', 'settings', 'serverManaged', 'managed', 'monitoring', 'analytics', 'compliance', 'gateway'], 'The course is partner-only; its scenarios are reworded here, and the capstone walk is a new client.')}
+      ${psourcesHtml(['course', 'settings', 'serverManaged', 'managed', 'monitoring', 'analytics', 'compliance', 'gateway', 'gatewayProto'], 'The course is partner-only; its scenarios are reworded here, and the capstone walk is a new client.')}
     </section>`;
 
   root.addEventListener('click', (e) => {

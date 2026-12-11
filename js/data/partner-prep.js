@@ -24,7 +24,7 @@ export const PREP_PATTERNS = [
   {
     id: 'P1', group: 'scope', name: 'Unblock now, with a path to best practice',
     rule: 'When the ideal setup is not ready and the date is close, pick the supported option that ships now and carries a dated plan to reach the ideal.',
-    tells: ['“going live in two weeks”', '“X is configured, Y is not ready yet”'],
+    tells: ['a near date in the stem', 'one piece is in place and another is not ready yet'],
     lures: ['Hold everything until the ideal is in place', 'A manual workaround with no exit plan', 'A control from a different layer that does not solve this problem'],
     example: 'Identity half-ready close to go-live: a supported interim (just-in-time accounts) now, the full mechanism on a dated plan.',
     src: 'course', lab: 'rollout',

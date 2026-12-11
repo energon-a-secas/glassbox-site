@@ -25,6 +25,7 @@ import { FDE_PHASES, FDE_GATES, FDE_BRIDGE, FDE_LADDER } from '../data/fde.js';
 import { EVAL_TERMS, EVAL_RULES } from '../data/fde-evals.js';
 import { COMPARE_CASES } from '../data/fde-expect.js';
 import { PT_SIM, PARTNER_FIXES } from '../data/partner.js';
+import { PG_SCOPE_SORT, PG_MECH_SORT, PG_OP_SORT, PG_WALK } from '../data/partner-govern.js';
 import { PR_SURFACES, PR_SCORE } from '../data/partner-rollout.js';
 import { PD_FAILS, PD_CAPSTONE } from '../data/partner-delivery.js';
 import { PREP_PATTERNS, PREP_SHEETS } from '../data/partner-prep.js';
@@ -92,6 +93,10 @@ const CARDS = {
     desc: 'The 30 days after install: the admin pre-flight, which of five observability surfaces answers which question, an adoption scorecard you can drag, and the delivery method from qualifying the use case to a clean close.',
     fact: `${PR_SURFACES.length} surfaces · ${PR_SCORE.length}-metric scorecard · ${PD_FAILS.length} failure modes · ${PD_CAPSTONE.steps.length}-call capstone walk`,
   },
+  governance: {
+    desc: 'Configuration, Extensibility and Security and Governance as calls you make: where a setting lives, which mechanism a need takes, allow / ask / deny per operation, the Day 0 managed-settings block, and a four-call governance walk.',
+    fact: `${PG_SCOPE_SORT.items.length + PG_MECH_SORT.items.length + PG_OP_SORT.items.length} items to sort · ${PG_WALK.length}-call walk`,
+  },
   'partner-prep': {
     desc: 'The rules under the Partner Badge assessment, taught as patterns with their tells and lures, plus testers for settings precedence and permission order. No questions or answer key, on purpose.',
     fact: `${PREP_PATTERNS.length} patterns · ${PREP_SHEETS.length} cheat sheets`,
@@ -129,10 +134,9 @@ const DOMAIN_LABS = {
 };
 
 // A line under a section heading, where the group needs one. The partner
-// track covers the badge-path courses supplied so far; update the note when
-// the rest (Configuration, Extensibility, Security and Governance) land.
+// track names which badge-path material is in; update it if a course changes.
 const HALF_NOTES = {
-  partner: 'Five of the eight Partner Badge courses and the capstone so far: 1 to 3, 7 and 8. Configuration, Extensibility and Security and Governance join this group as they are worked.',
+  partner: 'All eight Partner Badge courses and the capstone. One gap in the copy we worked from: the Extensibility lesson on skills was missing, so skills come from the docs.',
 };
 
 const labById = Object.fromEntries(LABS.map((l) => [l.id, l]));

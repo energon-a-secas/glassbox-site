@@ -31,6 +31,18 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-11', kind: 'added', ref: null,
+    title: 'Partner: Governance, configure, extend and lock it down',
+    body: 'Courses 4 to 6 of the Partner Badge path (Configuration and Customization, Extensibility, Security and Governance) and the network lessons of Deployment Architecture: three sorters (where a setting lives, which mechanism a need takes, allow / ask / deny), the Day 0 managed-settings block, skill descriptions as triggers, MCP governance, identity and data controls, proxy vs gateway, and a four-call walk on a new client.',
+    labs: ['governance'],
+  },
+  {
+    date: '2026-12-11', kind: 'changed', ref: null,
+    title: 'All eight partner courses are now in the coverage map',
+    body: 'Tracks & badges no longer marks any partner cell as implied by a course title: MCP, customisation and the org-wide CLAUDE.md are now read from the courses, and a data-controls row is new. The Partner lab gains eight corrections where the newer courses disagree with today’s docs (HIPAA and ZDR, proxy variables, the MCP allowlist, plugin.json, SSE). One earlier correction was wrong and is gone: Claude Code does send session headers to a gateway, and Rollout now says so.',
+    labs: ['tracks', 'partner', 'rollout'],
+  },
+  {
     date: '2026-12-11', kind: 'added', ref: '93a404e',
     title: 'Partner: Rollout, the 30 days after install',
     body: 'Courses 7 and 8 of the Partner Badge path and its capstone: the admin pre-flight, five observability surfaces and the question each answers, telemetry in managed settings, a draggable adoption scorecard, then the delivery method from qualifying a use case to a clean close, and a four-call capstone walk on a new client.',

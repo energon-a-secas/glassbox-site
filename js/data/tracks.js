@@ -10,8 +10,10 @@
 //   EXAM_BRIEF.outOfScope (referenced by index, so the quote stays single-
 //   sourced in data/exam-brief.js).
 // - Partner coverage: `basis: 'seen'` means it is in one of the courses
-//   read for the partner labs (1 to 3, 7, 8 and the capstone); `basis: 'title'` means it is only
-//   implied by the title of a course we have not read. Rendered differently.
+//   read for the partner labs (all eight and the capstone, since Dec 2026);
+//   `basis: 'title'` means it is only implied by the title of a course we
+//   have not read. No row uses it today; the renderer keeps the distinction
+//   for any course that changes.
 // - Professional coverage: always ours, inferred from its one-line scope
 //   ("integration architecture, governance, and evaluation").
 //
@@ -68,30 +70,30 @@ export const TRACK_TOPICS = [
   {
     id: 'mcp', topic: 'Tools and MCP: tools, resources, prompts',
     f: { lvl: 'core', note: 'Domain 2: tool design and MCP integration.' },
-    p: { lvl: 'part', basis: 'title', note: 'Expected in Extensibility, which was not read here. Badge prep covers the one rule the assessment leans on: access is only what the server defines.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Extensibility: scopes, a laptop-only network, user-added vs org-deployed servers, the Day 0 allowlist and a weekly approval slot. Access is only what the server defines.' },
     pro: { lvl: 'core', note: 'Integration architecture is mostly this.' },
-    labs: ['mcp'],
+    labs: ['mcp', 'governance'],
   },
   {
     id: 'claudemd', topic: 'CLAUDE.md: project, user and directory scope, .claude/rules',
     f: { lvl: 'core', note: 'Domain 3. The guide’s hierarchy is user, project and directory level.' },
-    p: { lvl: 'core', basis: 'seen', note: 'The capstone’s first exercise: four fields (architecture constraints, test framework, conventions, off-limits paths). Delivery Methodology makes keeping it current the champion’s job.' },
+    p: { lvl: 'core', basis: 'seen', note: 'The capstone’s first exercise: four fields (architecture constraints, test framework, conventions, off-limits paths). Configuration and Customization: files concatenate, stay under 200 lines, prune what would not cause a mistake. Delivery Methodology makes keeping it current the champion’s job.' },
     pro: { lvl: 'part', note: 'As a governance mechanism, not a how-to.' },
-    labs: ['config'],
+    labs: ['config', 'governance'],
   },
   {
     id: 'orgmd', topic: 'Org-wide CLAUDE.md (managed policy scope)', gap: true,
     f: { lvl: 'none', note: 'Not in the guide material this site is built from: the Config Explorer covers user, project and directory scope only.' },
-    p: { lvl: 'part', basis: 'seen', note: 'Delivery Methodology hands over an “enterprise-level” CLAUDE.md but never says where it lives or how it loads. The managed-policy path is confirmed from the docs below instead.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Security and Governance: the claudeMd key in managed settings and how to write org instructions (policy, not preferences, each with its reason). The OS paths and the exclusion rule are confirmed from the docs below.' },
     pro: { lvl: 'core', note: 'Fleet-wide guidance is a governance control.' },
-    labs: ['tracks'],
+    labs: ['tracks', 'governance'],
   },
   {
     id: 'managed', topic: 'Managed settings: managed-settings.json, MDM, server-managed', gap: true,
     f: { lvl: 'none', note: 'The guide teaches settings and permissions at project and user level; the managed tier above them is not in it.' },
-    p: { lvl: 'core', basis: 'seen', note: 'Installation and Environments: deny rules shipped in managed settings cannot be overridden locally. Deployment Architecture: pin model IDs there before rollout. Administration and Measurement: ship telemetry and sign-in locks there before the first install.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Installation and Environments: deny rules shipped in managed settings cannot be overridden locally. Deployment Architecture: pin model IDs there before rollout. Administration and Measurement: ship telemetry and sign-in locks there before the first install. Security and Governance: the Day 0 controls and what comes after.' },
     pro: { lvl: 'core', note: 'The enforcement half of governance.' },
-    labs: ['partner'],
+    labs: ['partner', 'governance'],
   },
   {
     id: 'path', topic: 'Deployment path: Enterprise, Bedrock, Google Cloud, Foundry, API', gap: true,
@@ -103,21 +105,21 @@ export const TRACK_TOPICS = [
   {
     id: 'auth', topic: 'Authentication, plans and seat types', gap: true,
     f: { lvl: 'out', outIdx: 1, note: 'Named out of scope.' },
-    p: { lvl: 'core', basis: 'seen', note: 'Browser sign-in vs API key vs cloud IAM; seat types; Administration and Measurement adds roles, SSO, SCIM vs JIT and spend limits.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Browser sign-in vs API key vs cloud IAM; seat types; Administration and Measurement adds roles and spend limits; Security and Governance adds SSO, domain capture, SCIM vs JIT, IP allowlisting and custom roles.' },
     pro: { lvl: 'part', note: 'Identity and provisioning (SSO, SCIM) as controls.' },
-    labs: ['partner'],
+    labs: ['partner', 'governance'],
   },
   {
     id: 'net', topic: 'Network: egress allowlist, proxy, custom CA, mTLS', gap: true,
     f: { lvl: 'none', note: 'Not in the guide.' },
-    p: { lvl: 'core', basis: 'seen', note: 'Installation and Environments: the hosts to open, HTTPS_PROXY, NODE_EXTRA_CA_CERTS, client certificates.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Installation and Environments: the hosts to open, HTTPS_PROXY, NODE_EXTRA_CA_CERTS, client certificates. Deployment Architecture: when a proxy is enough and when it takes a gateway.' },
     pro: { lvl: 'part', note: 'Gateway and network topology.' },
-    labs: ['partner'],
+    labs: ['partner', 'governance'],
   },
   {
     id: 'isolate', topic: 'Isolation: Bash sandbox vs sandbox runtime vs container', gap: true,
     f: { lvl: 'part', note: 'Permissions and hooks as enforcement are in; containers are named out of scope for MCP hosting.' },
-    p: { lvl: 'core', basis: 'seen', note: 'Installation and Environments: which surface each layer actually restricts, for the security questionnaire.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Installation and Environments: which surface each layer actually restricts, for the security questionnaire. Security and Governance: allow / ask / deny per operation and the sandbox’s file and network fences.' },
     pro: { lvl: 'core', note: 'Security architecture.' },
     labs: ['partner'],
   },
@@ -173,9 +175,16 @@ export const TRACK_TOPICS = [
   {
     id: 'custom', topic: 'Customisation: commands, skills, plugins, hooks, subagents',
     f: { lvl: 'part', note: 'Commands, skills and hooks appear as Claude Code configuration; plugins as a distribution unit do not.' },
-    p: { lvl: 'core', basis: 'title', note: 'Configuration and Customization and Extensibility, not read here; the assessment leans on them, so Badge prep covers them from the docs.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Configuration and Customization: scopes, commands, output styles. Extensibility: skill descriptions, hook events, subagents, and plugins as the unit an organisation ships.' },
     pro: { lvl: 'part', note: 'Distribution and governance of shared configuration.' },
-    labs: ['config', 'partner-prep'],
+    labs: ['config', 'governance', 'partner-prep'],
+  },
+  {
+    id: 'data', topic: 'Data controls: training, retention, ZDR, HIPAA', gap: true,
+    f: { lvl: 'out', outIdx: 1, note: 'Account management is named out of scope, and data terms with it.' },
+    p: { lvl: 'core', basis: 'seen', note: 'Security and Governance: the three data controls, the HIPAA path, the certification stack and who owns what. Deployment Architecture: what changes on a cloud path.' },
+    pro: { lvl: 'core', note: 'The question every enterprise security review opens with.' },
+    labs: ['governance'],
   },
 ];
 

@@ -1,10 +1,10 @@
 // ── Partner track: Claude Code delivery ──────────────────────
 // The material between the Foundations exam and the FDE track: how a
 // consultant scopes, installs and deploys Claude Code for a client. The
-// backbone is the first three courses of Anthropic's partner learning path
-// for the "Claude Partner Badge: Claude Code" (Product Foundations,
-// Installation and Environments, Deployment Architecture), reworked into
-// Glass Box's own scenarios. Nothing here is the course's wording.
+// backbone is Anthropic's partner learning path for the "Claude Partner
+// Badge: Claude Code" (this file: Product Foundations, Installation and
+// Environments, Deployment Architecture), reworked into Glass Box's own
+// scenarios. Nothing here is the course's wording.
 //
 // The course is partner-only and dated in places, so every fact that can
 // go stale was checked against code.claude.com in December 2026. Where the
@@ -18,7 +18,7 @@
 
 export const PARTNER_SOURCES = {
   course: {
-    label: 'Anthropic Partner Academy: Claude Partner Badge: Claude Code learning path (Product Foundations, Installation and Environments, Deployment Architecture, Administration and Measurement, Delivery Methodology, and the capstone)',
+    label: 'Anthropic Partner Academy: Claude Partner Badge: Claude Code learning path: all eight courses (Product Foundations, Installation and Environments, Deployment Architecture, Configuration and Customization, Extensibility, Security and Governance, Administration and Measurement, Delivery Methodology) and the capstone',
     url: 'https://anthropic-partners.skilljar.com/path/partner-badge-claude-code',
     date: 'read Dec 2026 · partner-only',
   },
@@ -145,6 +145,31 @@ export const PARTNER_SOURCES = {
   network: {
     label: 'Claude Code docs: Enterprise network configuration',
     url: 'https://code.claude.com/docs/en/network-config',
+    date: 'read Dec 2026',
+  },
+  gatewayProto: {
+    label: 'Claude Code docs: LLM gateway protocol (headers Claude Code sends)',
+    url: 'https://code.claude.com/docs/en/llm-gateway-protocol',
+    date: 'read Dec 2026',
+  },
+  zdr: {
+    label: 'Claude Code docs: Zero data retention',
+    url: 'https://code.claude.com/docs/en/zero-data-retention',
+    date: 'read Dec 2026',
+  },
+  managedMcp: {
+    label: 'Claude Code docs: Managed MCP configuration',
+    url: 'https://code.claude.com/docs/en/managed-mcp',
+    date: 'read Dec 2026',
+  },
+  mcp: {
+    label: 'Claude Code docs: Connect Claude Code to tools via MCP',
+    url: 'https://code.claude.com/docs/en/mcp',
+    date: 'read Dec 2026',
+  },
+  pluginsRef: {
+    label: 'Claude Code docs: Plugin manifest reference',
+    url: 'https://code.claude.com/docs/en/plugins/manifest-reference',
     date: 'read Dec 2026',
   },
 };
@@ -405,12 +430,6 @@ export const PARTNER_FIXES = [
     src: 'analytics',
   },
   {
-    topic: 'Gateway chargeback',
-    course: 'Labels team traffic with “session headers” at the gateway.',
-    now: 'The docs describe usage tracking by developer or team through a per-developer gateway credential, plus budgets. Session headers are not described; ask the gateway vendor before promising them.',
-    src: 'gateway',
-  },
-  {
     topic: 'Custom command structure',
     course: 'Treats YAML frontmatter as required for a working command.',
     now: 'A plain Markdown file in .claude/commands/ works; frontmatter is optional (a description is recommended). Skills are now the preferred form.',
@@ -420,6 +439,54 @@ export const PARTNER_FIXES = [
     topic: 'Output style names',
     course: 'Has the team pick a “concise vs. verbose output mode”.',
     now: 'The styles are Default, Explanatory, Learning and the newer built-ins (Proactive, Concise), set with outputStyle. There is no verbose style; --verbose is a logging flag.',
+    src: 'outputStyles',
+  },
+  {
+    topic: 'HIPAA and ZDR',
+    course: 'Says a BAA covers Claude Code only once ZDR is active, so healthcare clients need both.',
+    now: 'An Enterprise organisation with the HIPAA configuration brings the Claude Code CLI and the Desktop Code tab under its BAA without ZDR. Organisations without that configuration still need ZDR for coverage.',
+    src: 'zdr',
+  },
+  {
+    topic: 'What ZDR requires',
+    course: 'Calls ZDR a contract-level agreement that requires a BAA.',
+    now: 'ZDR is enabled by Anthropic for qualified accounts and switches some features off. It does not need a BAA; a BAA is the HIPAA instrument.',
+    src: 'zdr',
+  },
+  {
+    topic: 'Proxy variables',
+    course: 'Says the proxy variables cannot be set in Claude Code’s settings files.',
+    now: 'They can: HTTPS_PROXY, NO_PROXY and the certificate variables all go in the env block of settings.json, which is how managed settings push them to a fleet.',
+    src: 'network',
+  },
+  {
+    topic: 'Certificate store',
+    course: 'Gives the system store as CLAUDE_CODE_CERT_STORE’s default.',
+    now: 'The default is bundled,system: the bundled roots and the operating system’s store together.',
+    src: 'network',
+  },
+  {
+    topic: 'allowManagedMcpServersOnly',
+    course: 'Says it blocks every user-added server whatever the allowlist says.',
+    now: 'It makes the managed allowedMcpServers the only allowlist that counts. Users can still add servers; the ones that match the list load. To deploy a fixed set, use managed-mcp.json or managedMcpServers.',
+    src: 'managedMcp',
+  },
+  {
+    topic: 'plugin.json fields',
+    course: 'Lists name, version and description as the three required fields.',
+    now: 'name is the only required key, and the manifest itself is optional. A missing version or description is a validator warning, not an error.',
+    src: 'pluginsRef',
+  },
+  {
+    topic: 'Remote MCP transport',
+    course: 'Connects remote servers with --transport sse.',
+    now: 'SSE is deprecated. Use --transport http for remote servers.',
+    src: 'mcp',
+  },
+  {
+    topic: 'Switching output style',
+    course: 'Says a style change mid-session does nothing until /clear or a new session.',
+    now: 'Since v2.1.251 the new style applies from the next message. There are also four built-ins besides Default (Proactive, Concise, Explanatory, Learning).',
     src: 'outputStyles',
   },
   {

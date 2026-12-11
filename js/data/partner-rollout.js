@@ -165,7 +165,7 @@ export const PR_OTEL_NOTES = [
 // a dashboard someone reads at month-end.
 export const PR_LABEL_ROUTES = [
   { id: 'otel', label: 'OTel resource attributes', text: 'A label on every metric, set once per team in managed settings (per-group configurations on Enterprise, or one file per device group). Query cost.usage by the label.', src: 'monitoring' },
-  { id: 'gateway', label: 'An LLM gateway', text: 'Every developer gets their own gateway credential, and the gateway tracks usage and enforces budgets by developer or team. The course calls this “session headers”; the docs describe it as per-developer keys.', src: 'gateway' },
+  { id: 'gateway', label: 'An LLM gateway', text: 'Every developer or team gets its own gateway credential, so the gateway tracks usage and enforces budgets by person or team. Claude Code also sends session headers (x-claude-code-session-id, plus agent ids for subagents), so a gateway that logs them can attribute spend per session and per subagent.', src: 'gatewayProto' },
 ];
 
 // ── 5. The scorecard ─────────────────────────────────────────

@@ -152,7 +152,7 @@ function factsHtml() {
   return `
     <div class="lab-sub" data-section="Customisation facts">
       <h3>Customisation: commands, skills, CLAUDE.md, plugins, subagents, CI</h3>
-      <p class="lab__lead">The Configuration, Extensibility and Security courses were not part of the material read for this site, so these come from the docs. ${pchip('skills')} ${pchip('pluginsOrg')}</p>
+      <p class="lab__lead">What the Configuration and Extensibility courses lean on, stated as the docs state it today (where the course disagrees, the docs win). The <a href="#governance">Governance lab</a> works the same material as exercises. ${pchip('skills')} ${pchip('pluginsOrg')}</p>
       <dl class="pt-dl pt-dl--wide">${PREP_FACTS.map((f) => `<div><dt>${escHtml(f.k)}</dt><dd>${escHtml(f.v)} ${pchip(f.src)}</dd></div>`).join('')}</dl>
     </div>`;
 }

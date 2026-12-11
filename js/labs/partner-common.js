@@ -14,6 +14,7 @@ import { escHtml } from '../utils.js';
 const TRACK_NAV = [
   { href: 'overview', label: 'Foundations exam' },
   { href: 'partner', label: 'Partner: Claude Code' },
+  { href: 'governance', label: 'Governance' },
   { href: 'rollout', label: 'Rollout' },
   { href: 'partner-prep', label: 'Badge prep' },
   { href: 'tracks', label: 'Tracks &amp; badges' },
