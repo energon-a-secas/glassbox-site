@@ -69,7 +69,7 @@
       "type": "skill-md",
       "description": "Use when an AI agent is ready to run on live cases without acting (shadow mode, parallel run, pilot) and someone needs to know whether it does as well as the current human or legacy process: captures shadow cases with what the current process actually did, scores the agent and the current process with the same scorers, compares them row by row, and reports where the agent is ahead, behind or unmeasured.",
       "url": "/.well-known/agent-skills/cerebrotrust-shadow/SKILL.md",
-      "digest": "sha256:6d8586d4ccdcde838fc41d382a4a09b24dc3874d90b1be5b3e54095786f13a1d"
+      "digest": "sha256:1c4d16e57611bd5f86b1d25dafb78ee3b7c11d243efe9003c210adc1b96835f1"
     }
   ]
 }
