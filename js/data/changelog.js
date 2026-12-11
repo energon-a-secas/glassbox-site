@@ -31,7 +31,7 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
-    date: '2026-12-11', kind: 'fixed', ref: null,
+    date: '2026-12-11', kind: 'fixed', ref: 'e7be8d9',
     title: 'No more empty band above the footer, and steadier spacing',
     body: 'On a wide screen the lab menu made every page at least a screen tall, so short labs such as the Drill ended in a band of empty page before the footer. The menu now follows the lab’s own height. Sections get more room above them than blocks inside a section, the doubled rule under each lab title is gone, two lists lost a second bullet, and the previous / next cards sit clear of the lab and line up with it on phones.',
     labs: [],
