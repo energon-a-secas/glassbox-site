@@ -20,7 +20,7 @@
       "type": "skill-md",
       "description": "Use when an AI app needs agreed success criteria: before a launch, a model switch, a pilot review, or when stakeholders disagree about whether the app is 'good enough'. Turns business outcomes into measurable checks (quality scores, safety, latency, cost, error rate, regression limits), records them in cerebrotrust.toml, measures the current baseline first, and wires `cerebro gate` into CI.",
       "url": "/.well-known/agent-skills/cerebrotrust-expectations/SKILL.md",
-      "digest": "sha256:f13f7c53a911bf7002421070bccdebd4e0c4bc37be7e1e0f921aac93fa35a6a0"
+      "digest": "sha256:33a9e03b33b4ff2b31c69c7f9565ee6daea86dba13eac8a68909f69f7dd061b0"
     },
     {
       "name": "cerebrotrust-instrument",
@@ -34,7 +34,7 @@
       "type": "skill-md",
       "description": "Use when someone proposes building an AI agent for a workflow, when several candidate use cases compete for one team, or before any build starts: scores each candidate on the same fifteen technical, commercial and readiness questions, routes it to build, delay, redirect or backlog, starts the Agent Requirement Document, and records the current process's baseline numbers in the units the agent will later be scored in.",
       "url": "/.well-known/agent-skills/cerebrotrust-intake/SKILL.md",
-      "digest": "sha256:baef6114829627b8134e5a687386a03e2d847a5adbda4ff92eda6783cf74d7f0"
+      "digest": "sha256:4a17491ba19fb0a5094900d90c3e1018cad804906b0fd2434cc9ed0a3cb3ee2f"
     },
     {
       "name": "cerebrotrust-investigate",

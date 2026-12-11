@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-11', kind: 'site', ref: null,
+    title: 'Agent skills: intake and expectations refreshed',
+    body: 'The skills served at /.well-known/agent-skills now match Cerebrotrust: the intake skill runs the fifteen questions as a form (cerebro intake) and loads the current process as a baseline experiment, and the expectations skill posts the gate result on the pull request.',
+    labs: [],
+  },
+  {
     date: '2026-12-11', kind: 'fixed', ref: 'e7be8d9',
     title: 'No more empty band above the footer, and steadier spacing',
     body: 'On a wide screen the lab menu made every page at least a screen tall, so short labs such as the Drill ended in a band of empty page before the footer. The menu now follows the lab’s own height. Sections get more room above them than blocks inside a section, the doubled rule under each lab title is gone, two lists lost a second bullet, and the previous / next cards sit clear of the lab and line up with it on phones.',
