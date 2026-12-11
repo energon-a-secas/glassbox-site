@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-11', kind: 'site', ref: '4446e54',
+    title: 'Each group of labs has its own colour, and text is easier to read',
+    body: 'How it works is teal, Answer the questions gold, the partner track violet and the FDE track blue, in the menu, on the overview cards and chips, along each lab’s title rule and reading bar, and on the previous / next cards. Body text in cards and tables went from 14px to 15px, and the small labels that fell under the contrast floor (red tags on red tints, clay numbers on dark chips) now pass it.',
+    labs: [],
+  },
+  {
     date: '2026-12-11', kind: 'changed', ref: '78e373e',
     title: 'Code samples and agent runs use the current models',
     body: 'Every model id on the site moves from the 4.x names to Opus 5.5, Sonnet 5.5 and Haiku 5.5, as the models overview lists them today. Because current models think by default, the first SDK sample now picks the text block by type instead of reading content[0]. The tool_choice tip adds that Opus 5.5, Sonnet 5.5 and Fable 5.1 and 5.2 reject forced tool use: the exam still tests it, the newest models do not accept it.',

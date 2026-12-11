@@ -30,7 +30,7 @@ function pagerLink(lab, dir) {
   const word = dir === 'prev' ? 'Previous' : 'Next';
   const key = dir === 'prev' ? '[' : ']';
   return `
-    <button type="button" class="lab-pager__link lab-pager__link--${dir}" data-goto="${lab.id}" title="${word} lab (${key})">
+    <button type="button" class="lab-pager__link lab-pager__link--${dir}" data-goto="${lab.id}" data-half="${lab.half}" title="${word} lab (${key})">
       <span class="lab-pager__dir"><span aria-hidden="true">${arrow}</span> ${word} <span class="lab-pager__half">· ${escHtml(halfTitle(lab))}</span></span>
       <span class="lab-pager__title">${escHtml(lab.label)}</span>
       <span class="lab-pager__hint">${escHtml(lab.hint)}</span>
