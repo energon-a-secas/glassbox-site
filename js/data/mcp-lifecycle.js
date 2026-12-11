@@ -176,7 +176,7 @@ export const MCP_LIFE = {
           label: 'host → model',
           lang: 'py',
           code: `client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-5",
     system=SYSTEM_PROMPT,
     tools=[
         {"name": "mcp__postgres__explain_query",

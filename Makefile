@@ -34,3 +34,11 @@ proctor:
 .PHONY: skills
 skills:
 	@node scripts/export-skills.mjs
+
+# ── Architecture diagram ──────────────────────────────────────────────────────
+# Re-render docs/architecture.svg after editing docs/architecture.mmd.
+# Needs Chrome/Chromium for mermaid-cli (set PUPPETEER_EXECUTABLE_PATH if it
+# cannot find one).
+.PHONY: diagram
+diagram:
+	@npx -y @mermaid-js/mermaid-cli -i docs/architecture.mmd -o docs/architecture.svg -b transparent

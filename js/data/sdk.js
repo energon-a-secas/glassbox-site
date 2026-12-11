@@ -24,14 +24,16 @@ export const SDK_LEVELS = [
 client = anthropic.Anthropic()
 
 resp = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     system="You are a customer support agent.",
     messages=[
         {"role": "user", "content": "Where is order 1234?"},
     ],
 )
-print(resp.content[0].text)`,
+# content is a list of blocks, and a thinking block
+# can come first: pick the text block by its type
+print(next(b.text for b in resp.content if b.type == "text"))`,
     keys: [
       { key: 'model', why: 'Which model runs the turn. opus / sonnet / haiku.' },
       { key: 'max_tokens', why: 'Cap on the response. If it truncates, stop_reason comes back as "max_tokens".' },
@@ -79,7 +81,7 @@ messages = [{"role": "user", "content": "Where is order 1234?"}]
 
 while True:
     resp = client.messages.create(
-        model="claude-sonnet-4-6", max_tokens=1024,
+        model="claude-sonnet-5-5", max_tokens=1024,
         system=SYSTEM, tools=TOOLS,
         tool_choice={"type": "auto"},
         messages=messages,
