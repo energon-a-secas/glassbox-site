@@ -1,5 +1,6 @@
 // ── Shell render + lab router ────────────────────────────────
 import { $ } from './utils.js';
+import { LABS } from './state.js';
 import { refreshRail } from './rail.js';
 import { renderPager, updateProgress } from './chrome.js';
 
@@ -71,6 +72,8 @@ export function mountLab(s) {
   const mount = old.cloneNode(false);
   old.replaceWith(mount);
   document.body.dataset.lab = s.activeLab;
+  // The lab's group (state.js HALVES) picks its category colour in CSS.
+  document.body.dataset.half = (LABS.find((l) => l.id === s.activeLab) || {}).half || '';
   document.body.dataset.capture = ''; // labs opt back in on mount (drill does)
   const ret = (LAB_MOUNT[s.activeLab] || (() => {}))(mount);
   unmount = typeof ret === 'function' ? ret : null;

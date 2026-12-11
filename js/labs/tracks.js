@@ -92,7 +92,7 @@ function matrixHtml() {
           <div><dt>Foundations</dt><dd>${fNote}</dd></div>
           <div><dt>Partner badge ${t.p.basis === 'title' ? '<span class="fde-muted">(from a course title)</span>' : ''}</dt><dd>${escHtml(t.p.note)} ${t.p.basis === 'seen' ? pchip('course') : ''}</dd></div>
           <div><dt>Professional ${pours()}</dt><dd>${escHtml(t.pro.note)}</dd></div>
-          <div><dt>In Glass Box</dt><dd>${t.labs.map((id) => LAB[id] ? `<a class="ov-chip" href="#${id}"><b>${LAB[id].key}</b>${escHtml(LAB[id].label)}</a>` : '').join(' ')}</dd></div>
+          <div><dt>In Glass Box</dt><dd>${t.labs.map((id) => LAB[id] ? `<a class="ov-chip" href="#${id}" data-half="${LAB[id].half}"><b>${LAB[id].key}</b>${escHtml(LAB[id].label)}</a>` : '').join(' ')}</dd></div>
         </dl>
       </div>
     </div>`;

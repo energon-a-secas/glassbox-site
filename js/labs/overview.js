@@ -148,7 +148,7 @@ function cardHtml(id, marks) {
   const m = marks[id];
   const fresh = m ? `<span class="fresh fresh--${m.mark}" title="${m.mark === 'new' ? 'New' : 'Updated'} on ${escHtml(fmtDay(m.date))}"><span>${m.mark === 'new' ? 'New' : 'Updated'}</span></span>` : '';
   return `
-    <a class="ov-card" href="#${lab.id}">
+    <a class="ov-card" href="#${lab.id}" data-half="${lab.half}">
       <div class="ov-card__top">
         <span class="ov-card__key" title="Press ${lab.key}">${lab.key}</span>
         <h4>${escHtml(lab.label)}</h4>
@@ -163,7 +163,7 @@ function halfHtml(half, marks) {
   const ids = LABS.filter((l) => l.half === half.id).map((l) => l.id);
   const note = HALF_NOTES[half.id];
   return `
-    <section class="ov-sec">
+    <section class="ov-sec" data-half="${half.id}">
       <header class="ov-sec__head">
         <h3>${escHtml(half.title)}</h3>
         ${note ? `<p>${escHtml(note)}</p>` : ''}
@@ -191,7 +191,7 @@ function domainHtml(d) {
   const maxPct = Math.max(...DOMAINS.map((x) => x.pct));
   const chips = (DOMAIN_LABS[d.id] || []).map((id) => {
     const lab = labById[id];
-    return lab ? `<a class="ov-chip" href="#${lab.id}"><b>${lab.key}</b>${escHtml(lab.label)}</a>` : '';
+    return lab ? `<a class="ov-chip" href="#${lab.id}" data-half="${lab.half}"><b>${lab.key}</b>${escHtml(lab.label)}</a>` : '';
   }).join('');
   return `
     <div class="ov-domain">
