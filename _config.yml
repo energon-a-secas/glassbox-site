@@ -21,3 +21,15 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+
+# Agent skills (scripts/export-skills.mjs): serve /.well-known/agent-skills/,
+# including each SKILL.md, as the exact bytes agents verify against the index
+# digest. Jekyll skips dot folders and the *.md excluded above unless they are
+# named here. Each generated SKILL.md carries its own front matter header and
+# wraps the real file in {% raw %}; with md not a Markdown extension, Jekyll
+# strips that header and copies the rest unconverted. No other page here is
+# Markdown (all of it is excluded), so this changes nothing else.
+include:
+  - .well-known
+  - SKILL.md
+markdown_ext: "markdown,mkdown,mkdn,mkd"

@@ -3,16 +3,23 @@
 // three decision gates drawn on it), the Step 1 fit check that routes a use
 // case, and the documents the method produces: ARD, acceptance criteria,
 // golden-set rules. Step and fit state live at module scope so they survive
-// a tab switch.
+// a tab switch. The closing section lists the agent skills each step maps to,
+// and how an agent pulls them.
 
 import {
   FDE_FIT, FDE_FIT_GROUPS, FDE_ROUTES, FDE_PHASES, FDE_GATES, FDE_ARD, FDE_ACCEPTANCE, FDE_GOLDEN,
+  FDE_SKILL_PULL,
 } from '../data/fde.js';
+import { AGENT_SKILLS, SKILLS_REPO, SKILLS_COMMIT } from '../data/agent-skills.js';
 import { escHtml } from '../utils.js';
 import { chip, ours, fdeHead, sourcesHtml } from './fde-common.js';
 
 const STEPS = FDE_PHASES.flatMap((p) => p.steps.map((s) => ({ ...s, phase: p.title })));
 const GATE_AT = Object.fromEntries(FDE_GATES.map((g) => [g.at, g]));
+const SKILL = Object.fromEntries(AGENT_SKILLS.map((k) => [k.name, k]));
+const skillLink = (name) => (SKILL[name]
+  ? `<a class="chip fde-skill" href="${escHtml(SKILL[name].url)}" target="_blank" rel="noopener" title="${escHtml(SKILL[name].description)}">${escHtml(name.replace(/^cerebrotrust-/, ''))}</a>`
+  : '');
 const fit = Object.fromEntries(FDE_FIT.map((f) => [f.id, true]));
 let step = 1;
 
@@ -49,6 +56,7 @@ function trackHtml() {
         <dl class="fde-mstep__meta">
           <div><dt>Produces</dt><dd>${escHtml(s.makes)}</dd></div>
           <div class="is-ours"><dt>What the tooling must do ${ours('The source names no tooling; this column is our brief for eval and observability tools built for FDEs')}</dt><dd>${escHtml(s.tool)}</dd></div>
+          ${(s.skills || []).some((n) => SKILL[n]) ? `<div class="is-ours"><dt>Agent skill</dt><dd>${s.skills.map(skillLink).join(' ')}</dd></div>` : ''}
         </dl>
       </div>
     </div>`;
@@ -114,6 +122,21 @@ function docsHtml() {
     </div>`;
 }
 
+function skillsHtml() {
+  const stepsFor = (name) => STEPS.filter((s) => (s.skills || []).includes(name)).map((s) => s.n);
+  return `
+    <div class="lab-sub" data-section="For agents">
+      <h3>For agents: the method as skills they can pull</h3>
+      <p class="lab__lead">Each step’s tooling line is a <a href="${escHtml(SKILLS_REPO)}" target="_blank" rel="noopener">Cerebrotrust</a> skill: a <code>SKILL.md</code> an agent reads before doing that step’s work. Which skill serves which step is ${ours()}</p>
+      <dl class="fde-terms">${FDE_SKILL_PULL.map((p) => `<div><dt>${escHtml(p.k)}</dt><dd>${escHtml(p.how)}<br><code>${escHtml(p.code)}</code></dd></div>`).join('')}</dl>
+      <ul class="fde-list">${[...AGENT_SKILLS].sort((a, b) => (stepsFor(a.name)[0] || 0) - (stepsFor(b.name)[0] || 0)).map((k) => {
+        const n = stepsFor(k.name);
+        return `<li>${skillLink(k.name)} <span class="fde-muted">${n.length ? `Step${n.length > 1 ? 's' : ''} ${n.join(', ')}. ` : 'Every step. '}${escHtml(k.description)}</span></li>`;
+      }).join('')}</ul>
+      <p class="fde-muted">Published from Cerebrotrust${SKILLS_COMMIT ? ` at ${escHtml(SKILLS_COMMIT)}` : ''}.</p>
+    </div>`;
+}
+
 export function mountFdeMethod(root) {
   root.innerHTML = `
     <section class="lab lab-fde">
@@ -121,6 +144,7 @@ export function mountFdeMethod(root) {
       ${trackHtml()}
       ${fitHtml()}
       ${docsHtml()}
+      ${skillsHtml()}
       ${sourcesHtml(['ideas'])}
     </section>`;
 
