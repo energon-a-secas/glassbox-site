@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-16', kind: 'site', ref: '7b11956',
+    title: 'Palette: a clay header, and Answer the questions turns magenta',
+    body: 'The header bar is now the clay of the buttons beneath it instead of a separate rust orange with an amber trim. Answer the questions changes from gold to magenta: the gold was the same colour as amber “careful” marks, so in Traps and the Drill the group colour and the verdict colour could not be told apart, and every amber “Updated” mark in the menu looked like it belonged to that group. On the overview the cards run four to a row (three and two for the five-lab groups) so titles stop breaking beside their marks, and their facts are set in the reading font. Agent Loop’s Part 1 / Part 2 labels take the path colour.',
+    labs: ['overview', 'loop', 'traps', 'drill'],
+  },
+  {
     date: '2026-12-16', kind: 'added', ref: 'b830a99',
     title: 'Metrics: what to measure at inference',
     body: 'The FDE Metrics lab now covers what every model call reports and costs. Nine families (latency, tokens, cost, cache, capacity, errors and retries, stop reasons, agent shape, quality on live traffic) each name what to record, where it comes from, the trap, the OpenTelemetry name and what Braintrust charts. One refund-agent call is opened up field by field, and a calculator adds up what a four-call task costs by model, with caching, US-only inference and the Batch API. A “Diagnose a v0” section takes a working but wasteful invoice pipeline through its six sins (an extra serial call, the largest model for everything, an uncached static policy, verbose output, no streaming, a sequential backlog) with the cost and wait meters running as each is fixed. A Triage section follows: routers, cascades, business rules before scores and a person as the last tier, the five numbers a triage layer is measured on, and a threshold to move over twenty invoices. The stop_reason glossary entry also lists the values the current API returns beyond the guide.',
