@@ -22,7 +22,7 @@ export const TIPS = {
   },
   stop_reason: {
     term: 'stop_reason',
-    body: 'The field that controls the loop. <code>"tool_use"</code> means run a tool and continue; <code>"end_turn"</code> means the task is done. It is the <em>only</em> reliable completion signal. Other values: <code>"max_tokens"</code> (the response truncated) and <code>"stop_sequence"</code> (a custom stop string was hit).',
+    body: 'The field that controls the loop. <code>"tool_use"</code> means run a tool and continue; <code>"end_turn"</code> means the task is done. It is the <em>only</em> reliable completion signal. Other values: <code>"max_tokens"</code> (the response truncated) and <code>"stop_sequence"</code> (a custom stop string was hit). Beyond the guide, the current API also returns <code>"refusal"</code> (Claude declined; retry on a fallback model), <code>"pause_turn"</code> (a server-tool loop hit its limit; send the content back to continue) and <code>"model_context_window_exceeded"</code> (treat the reply as truncated).',
   },
   tool_use: {
     term: 'tool_use',
@@ -189,6 +189,14 @@ export const TIPS = {
   prompt_caching: {
     term: 'Prompt caching',
     body: 'Reuses a processed prefix across calls. Five numbers decide whether it pays: a minimum prefix that depends on the model (<strong>512</strong> tokens on the current lineup, <strong>1,024</strong> to <strong>4,096</strong> on the 4.x models; banks still quote 1,024, and 2,048 for Haiku), at most <strong>4</strong> <code>cache_control</code> breakpoints, a write at <strong>1.25×</strong> base input (2× for the one-hour TTL), a read at <strong>0.1×</strong> (0.05× on Opus 5.5 and Sonnet 5.5). Matching is exact-prefix, so one changed token near the top invalidates everything after it.',
+  },
+  ttft: {
+    term: 'Time to first token (TTFT)',
+    body: 'How long from sending the request until the first token of the reply arrives. It is what a user watching a stream feels, so it matters most with streaming. Timed by your client: the response does not carry it. Its partners are output tokens per second and time to last token.',
+  },
+  itpm: {
+    term: 'ITPM (input tokens per minute)',
+    body: 'One of three rate limits on the Messages API, next to requests (RPM) and output tokens (OTPM) per minute. Only uncached input counts: <code>input_tokens</code> and cache writes do, cache reads do not, which is why caching raises effective throughput.',
   },
   model_tiers: {
     term: 'Model tiers',

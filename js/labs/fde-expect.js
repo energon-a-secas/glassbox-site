@@ -1,6 +1,9 @@
 // ── FDE track 4/4: Expectations and metrics ──────────────────
 // Setting expectations before the build (success criteria), where each
-// number is measured across the engagement (four stages), and a model
+// number is measured across the engagement (four stages), what every model
+// call reports and what a task costs (the fde-inference partial), a v0 to
+// diagnose and tune with the meter running (fde-tuning), triage across
+// model tiers (fde-triage), and a model
 // comparison to run the recipe on: twelve hand-authored cases where the
 // aggregate says "upgrade" and the per-case view says "not yet".
 
@@ -10,6 +13,9 @@ import {
 } from '../data/fde-expect.js';
 import { escHtml } from '../utils.js';
 import { chip, ours, sourcedLi, fdeHead, sourcesHtml } from './fde-common.js';
+import { inferenceHtml, inferenceClick } from './fde-inference.js';
+import { tuneHtml, tuneClick } from './fde-tuning.js';
+import { triageHtml, triageClick, triageInput } from './fde-triage.js';
 
 let view = 'aggregate';
 let critWeight = 1;
@@ -146,12 +152,15 @@ function recipeHtml() {
 export function mountFdeExpect(root) {
   root.innerHTML = `
     <section class="lab lab-fde">
-      ${fdeHead('fde-expect', 'FDE track: expectations and metrics', 'A customer trusts an agent when the numbers were agreed before anyone saw a result. This lab covers how those numbers are set, where each one is measured, and how to read them when a new model arrives promising to be better.')}
+      ${fdeHead('fde-expect', 'FDE track: expectations and metrics', 'A customer trusts an agent when the numbers were agreed before anyone saw a result. This lab covers how those numbers are set, where each one is measured, what every model call reports and costs, and how to read them when a new model arrives promising to be better.')}
       ${criteriaHtml()}
       ${stagesHtml()}
+      ${inferenceHtml()}
+      ${tuneHtml()}
+      ${triageHtml()}
       ${compareHtml()}
       ${recipeHtml()}
-      ${sourcesHtml(['success', 'ideas', 'evals', 'webinar'])}
+      ${sourcesHtml(['success', 'ideas', 'evals', 'webinar', 'latency', 'ratelimits', 'apierrors', 'stops', 'pricing', 'batch', 'thinking', 'releases', 'agents', 'frugal', 'routellm', 'otel', 'btmonitor'])}
     </section>`;
 
   const redraw = (focusSel) => {
@@ -159,6 +168,7 @@ export function mountFdeExpect(root) {
     if (focusSel) root.querySelector(focusSel)?.focus();
   };
   root.addEventListener('click', (e) => {
+    if (inferenceClick(e, root) || tuneClick(e, root) || triageClick(e, root)) return;
     const b = e.target.closest('[data-cmp-view]');
     if (!b) return;
     view = b.dataset.cmpView;
@@ -167,10 +177,12 @@ export function mountFdeExpect(root) {
   // A range rebuilt mid-drag loses the pointer, so the weight redraws on
   // `change` (release / keyboard step) and only relabels on `input`.
   root.addEventListener('input', (e) => {
+    if (triageInput(e, root, false)) return;
     const r = e.target.closest('[data-cmp-weight]');
     if (r) r.previousElementSibling.textContent = `×${r.value}`;
   });
   root.addEventListener('change', (e) => {
+    if (triageInput(e, root, true)) return;
     const r = e.target.closest('[data-cmp-weight]');
     if (!r) return;
     critWeight = Number(r.value);

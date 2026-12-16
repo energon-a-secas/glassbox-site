@@ -96,6 +96,73 @@ export const FDE_SOURCES = {
     url: 'https://docs.harborframework.com/tasks/overview',
     kind: 'framework', date: 'docs, Dec 2026',
   },
+  // Inference: what one call reports and what it costs (Metrics lab).
+  // Appended last so every earlier chip keeps its number.
+  latency: {
+    label: 'Reducing latency (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  ratelimits: {
+    label: 'Rate limits (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/api/rate-limits',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  apierrors: {
+    label: 'Claude API errors (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/api/errors',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  stops: {
+    label: 'Stop reasons and fallback (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  pricing: {
+    label: 'Pricing (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/about-claude/pricing',
+    kind: 'anthropic', date: 'docs, read 16 Dec 2026',
+  },
+  batch: {
+    label: 'Batch processing (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/build-with-claude/batch-processing',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  thinking: {
+    label: 'Thinking (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/build-with-claude/thinking',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  releases: {
+    label: 'Claude Platform release notes',
+    url: 'https://platform.claude.com/docs/en/release-notes/overview',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  agents: {
+    label: 'Building effective agents: the routing workflow (Anthropic Engineering)',
+    url: 'https://www.anthropic.com/engineering/building-effective-agents',
+    kind: 'anthropic', date: '19 Dec 2024',
+  },
+  frugal: {
+    label: 'FrugalGPT: LLM cascades (Chen, Zaharia, Zou; arXiv 2305.05176)',
+    url: 'https://arxiv.org/abs/2305.05176',
+    kind: 'secondary', date: '2023, TMLR 2024',
+  },
+  routellm: {
+    label: 'RouteLLM: learning to route between a strong and a weak model (arXiv 2406.18665)',
+    url: 'https://arxiv.org/abs/2406.18665',
+    kind: 'secondary', date: '2024, ICLR 2025',
+  },
+  otel: {
+    label: 'OpenTelemetry: semantic conventions for generative AI metrics (Development status)',
+    url: 'https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md',
+    kind: 'framework', date: 'spec, Dec 2026',
+  },
+  btmonitor: {
+    label: 'Braintrust: Monitor production (dashboards and alerts)',
+    url: 'https://docs.braintrust.dev/deploy/monitor',
+    kind: 'framework', date: 'docs, Dec 2026',
+  },
 };
 
 // ── 1. The role ──────────────────────────────────────────────

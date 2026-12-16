@@ -39,7 +39,7 @@ export const LABS = [
   { id: 'fde', key: 'e', half: 'field', label: 'FDE: Role', short: 'Role', hint: 'Who forward deployed engineers are, what they are measured on, and how the exam carries over' },
   { id: 'fde-method', key: 'm', half: 'field', label: 'FDE: Method', short: 'Method', hint: 'Idea to production in thirteen steps, three gates and a fit check' },
   { id: 'fde-evals', key: 'h', half: 'field', label: 'FDE: Evals', short: 'Evals', hint: 'Eval anatomy, graders, hillclimbing, pass@k vs pass^k' },
-  { id: 'fde-expect', key: 'x', half: 'field', label: 'FDE: Metrics', short: 'Metrics', hint: 'Success criteria, where numbers come from, comparing two models' },
+  { id: 'fde-expect', key: 'x', half: 'field', label: 'FDE: Metrics', short: 'Metrics', hint: 'Success criteria, where numbers come from, what each call costs, comparing two models' },
   // About the site itself, not a lab that trains anything: 'n' for new.
   { id: 'changelog', key: 'n', half: 'site', label: 'What\u2019s new', hint: 'Every change to the site since launch, newest first' },
 ];

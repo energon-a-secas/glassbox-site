@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-16', kind: 'added', ref: 'b830a99',
+    title: 'Metrics: what to measure at inference',
+    body: 'The FDE Metrics lab now covers what every model call reports and costs. Nine families (latency, tokens, cost, cache, capacity, errors and retries, stop reasons, agent shape, quality on live traffic) each name what to record, where it comes from, the trap, the OpenTelemetry name and what Braintrust charts. One refund-agent call is opened up field by field, and a calculator adds up what a four-call task costs by model, with caching, US-only inference and the Batch API. A “Diagnose a v0” section takes a working but wasteful invoice pipeline through its six sins (an extra serial call, the largest model for everything, an uncached static policy, verbose output, no streaming, a sequential backlog) with the cost and wait meters running as each is fixed. A Triage section follows: routers, cascades, business rules before scores and a person as the last tier, the five numbers a triage layer is measured on, and a threshold to move over twenty invoices. The stop_reason glossary entry also lists the values the current API returns beyond the guide.',
+    labs: ['fde-expect'],
+  },
+  {
     date: '2026-12-16', kind: 'changed', ref: '0d423f6',
     title: 'Focus on one path',
     body: 'Each path (How it works, Answer the questions, the partner track, the FDE track) now has a Focus button, beside its name in the menu and its heading on the overview. Focusing one hides the other paths from the menu, the overview and the previous / next links, and is remembered on your next visit; "All paths" brings them back. Opening a lab from another path by its key or a link shows everything again.',
