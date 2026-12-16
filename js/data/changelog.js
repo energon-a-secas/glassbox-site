@@ -31,7 +31,7 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
-    date: '2026-12-16', kind: 'site', ref: null,
+    date: '2026-12-16', kind: 'site', ref: '7b11956',
     title: 'Palette: a clay header, and Answer the questions turns magenta',
     body: 'The header bar is now the clay of the buttons beneath it instead of a separate rust orange with an amber trim. Answer the questions changes from gold to magenta: the gold was the same colour as amber “careful” marks, so in Traps and the Drill the group colour and the verdict colour could not be told apart, and every amber “Updated” mark in the menu looked like it belonged to that group. On the overview the cards run four to a row (three and two for the five-lab groups) so titles stop breaking beside their marks, and their facts are set in the reading font. Agent Loop’s Part 1 / Part 2 labels take the path colour.',
     labs: ['overview', 'loop', 'traps', 'drill'],
