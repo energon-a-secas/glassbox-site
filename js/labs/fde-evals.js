@@ -12,6 +12,7 @@ import {
 import { escHtml } from '../utils.js';
 import { chip, sourcedLi, fdeHead, sourcesHtml } from './fde-common.js';
 import { gradersHtml, graderClick } from './fde-graders.js';
+import { pitfallsHtml, pitfallClick } from './fde-pitfalls.js';
 
 const TERM = Object.fromEntries(EVAL_TERMS.map((t) => [t.term, t.def]));
 let node = 'transcript';
@@ -156,12 +157,13 @@ export function mountFdeEvals(root) {
       ${kindsHtml()}
       ${hillclimbHtml()}
       ${passHtml()}
+      ${pitfallsHtml()}
       ${rulesHtml()}
-      ${sourcesHtml(['evals', 'ideas', 'success', 'inspect', 'promptfoo', 'braintrust', 'harbor'])}
+      ${sourcesHtml(['evals', 'ideas', 'success', 'noise', 'stats', 'inspect', 'promptfoo', 'braintrust', 'harbor'])}
     </section>`;
 
   root.addEventListener('click', (e) => {
-    if (graderClick(e, root)) return;
+    if (graderClick(e, root) || pitfallClick(e, root)) return;
     const b = e.target.closest('[data-node]');
     if (!b) return;
     node = b.dataset.node;

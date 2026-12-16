@@ -6,15 +6,15 @@
 // stage lives at module scope so it survives the rebuild and a remount.
 
 import {
-  RUN_META, RUN_GRADERS, RUN_TASKS, RUN_STAGES, RUN_CAUSES, RUN_JUDGE, RUN_JUDGE_SETUP, RUN_LESSONS,
+  RUN_META, RUN_HIDDEN, RUN_GRADERS, RUN_TASKS, RUN_STAGES, RUN_CAUSES, RUN_JUDGE, RUN_JUDGE_SETUP, RUN_LESSONS,
 } from '../data/fde-run.js';
 import { escHtml } from '../utils.js';
 import { chip, ours } from './fde-common.js';
 
 let stage = 0;
 const G = Object.fromEntries(RUN_GRADERS.map((g) => [g.id, g]));
-const total = (i) => RUN_TASKS.reduce((s, t) => s + t.runs[i], 0);
-const max = RUN_TASKS.length * RUN_META.trials;
+const total = (i) => RUN_TASKS.reduce((s, t) => s + t.runs[i], 0) + RUN_HIDDEN.runs[i];
+const max = (RUN_TASKS.length + RUN_HIDDEN.tasks) * RUN_META.trials;
 const runBadge = () => `<span class="fde-sim fde-sim--run" title="Measured on our own run of the lab, not a sourced claim">Our run · ${escHtml(RUN_META.date)} · live API</span>`;
 const kindTag = (kind) => `<span class="fde-gb__kind fde-gb__kind--${kind.toLowerCase()}">${escHtml(kind)}</span>`;
 
@@ -45,6 +45,7 @@ function tasksHtml() {
         </div>
       </div>
       <p class="fde-run__note">${escHtml(s.note)}</p>
+      <p class="fde-muted">One more task, the lab’s own worked example (a plain price lookup), passed ${RUN_META.trials} of ${RUN_META.trials} at every stage. It is not shown here; the percentages include it.</p>
       <div class="fde-gb__scroll">
         <table class="fde-table fde-run__table">
           <thead><tr><th>Customer asks · right answer</th><th>${RUN_META.trials} trials</th><th>Graders</th></tr></thead>

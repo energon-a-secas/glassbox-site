@@ -4138,7 +4138,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fde-task__rule { display: block; color: var(--text-secondary); font-size: var(--text-xs); margin-top: 2px; }
 .fde-pin { display: flex; flex-direction: column; gap: var(--space-3); }
 .fde-pin__decl { display: block; font-family: var(--mono); font-size: var(--text-xs); color: var(--text-secondary); padding: 8px 12px; border-radius: var(--radius-sm); background: var(--well); border: 1px solid var(--border-subtle); overflow-x: auto; white-space: pre; }
-.fde-pin__table { min-width: 640px; }
+.fde-pin__table { min-width: 560px; }
 .fde-pin__table td:first-child { width: 34%; }
 .fde-pin__table td:nth-child(2), .fde-pin__table td:nth-child(3) { white-space: nowrap; }
 .fde-pin__table td b { display: block; font-weight: 600; }
@@ -4153,6 +4153,31 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fde-ex details { margin-top: 2px; }
 .fde-ex summary { cursor: pointer; font-size: var(--text-xs); font-weight: 700; color: var(--accent-bright); text-transform: uppercase; letter-spacing: .05em; padding: 4px 0; }
 .fde-ex summary:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; border-radius: 4px; }
+/* Evaluating the evals: each pitfall is one row, the eval on the left and
+   its unit-test twin on the right; the symptom picker lights one row. */
+.fde-pit__ask { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+.fde-pit__chips .chip { text-align: left; white-space: normal; line-height: 1.4; }
+.fde-pit__route { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--clay-soft); border: 1px solid var(--clay-line); max-width: var(--measure); }
+.fde-pit__route p { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--text-primary); line-height: 1.55; }
+.fde-pit__jump { justify-self: start; font: inherit; font-size: var(--text-sm); font-weight: 650; color: var(--accent-bright); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.fde-pit__jump:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; border-radius: 4px; }
+.fde-pit__head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4); padding: 0 var(--space-4) 6px; font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+.fde-pit__head span { display: flex; align-items: center; gap: 8px; }
+.fde-pit__list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.fde-pit { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-3) var(--space-4); padding: var(--space-4); border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border-subtle); transition: background .2s, border-color .2s; }
+.fde-pit.is-on { background: var(--cat-soft, var(--clay-soft)); border-color: var(--cat-line, var(--clay-line)); }
+.fde-pit h4 { display: flex; align-items: baseline; gap: 10px; font-size: var(--text-base); font-weight: 650; color: var(--text-primary); margin-bottom: 6px; }
+.fde-pit__n { font-family: var(--mono); font-size: var(--text-xs); color: var(--text-muted); }
+.fde-pit p { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; }
+.fde-pit__twin { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--well); border: 1px dashed var(--border); }
+.fde-pit__twin b { font-family: var(--mono); font-size: var(--text-xs); font-weight: 600; color: var(--text-primary); line-height: 1.5; }
+.fde-pit__twinlabel { display: none; font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+.fde-pit__see .fde-list { margin-top: 6px; gap: 4px; }
+.fde-pit__fix { align-self: start; color: var(--text-primary) !important; }
+.fde-pit__limits { margin-top: var(--space-4); }
+.fde-pit__limits dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.fde-pit__limits dt { font-size: var(--text-sm); font-weight: 650; color: var(--text-primary); margin-bottom: 4px; }
+.fde-pit__limits dd { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; margin: 0; }
 .fde-ex__a { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
 .fde-ex__a dt { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
 .fde-ex__a dd { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.5; }
@@ -4283,6 +4308,9 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 }
 @media (max-width: 860px) {
   .fde-gcode__item, .fde-gbugs, .fde-gb__tally, .fde-glayer, .fde-run__lessons, .fde-task { grid-template-columns: minmax(0, 1fr); }
+  .fde-pit, .fde-pit__limits dl { grid-template-columns: minmax(0, 1fr); }
+  .fde-pit__head { display: none; }
+  .fde-pit__twinlabel { display: block; }
   .fde-run__kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fde-gb__line { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .fde-cols, .fde-fit, .fde-graders, .fde-terms, .fde-layers, .fde-cmp, .fde-loop, .fde-mstep__meta, .fde-pass__ctrl { grid-template-columns: minmax(0, 1fr); }

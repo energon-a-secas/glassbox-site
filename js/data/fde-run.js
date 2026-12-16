@@ -25,16 +25,15 @@ export const RUN_GRADERS = [
   { id: 'judge', kind: 'Model', name: 'llm_judge', v: 'A second model checks one plain-language criterion.' },
 ];
 
+// The lab's own worked example (a plain lookup) passed every trial at
+// every stage. It is not shown, but it counts in the stage totals, so the
+// percentages match the run as measured.
+export const RUN_HIDDEN = { tasks: 1, runs: [5, 5, 5] };
+
 // Deterministic tasks. `checks` lists [grader id, what it checks].
 // `runs` holds passes out of RUN_META.trials at each stage, in the order
 // of RUN_STAGES. `seen` is what the baseline transcripts showed.
 export const RUN_TASKS = [
-  {
-    id: 'price_jeans', q: 'How much do jeans cost?', expect: '$49.99',
-    checks: [['contains', '49.99'], ['tool', 'get_product("jeans")']],
-    why: 'The worked example: a plain lookup.',
-    runs: [5, 5, 5], seen: 'Exact catalog name. Works.',
-  },
   {
     id: 'price_tshirt', q: 'Price of a t-shirt?', expect: '$24.99',
     checks: [['numeric', '24.99 ± 0.01'], ['tool', 'get_product("t-shirt")']],
