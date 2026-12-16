@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-16', kind: 'fixed', ref: 'a9cf544',
+    title: 'Agent graph, side menu and code samples no longer break',
+    body: 'Agent Loop nodes wrap into rows instead of piling on top of each other, and stack on a phone. On a short lab the side menu fades and scrolls where it is cut off instead of silently ending, and a phone strip opens at its start. Code samples in Context and Agent Loop lost their striped per-line boxes, apostrophes in samples no longer show as "&#39;", the Foundations "pays off next" labels no longer spill over their text, and the Partner lab lists all fifteen sources it cites.',
+    labs: ['loop', 'context', 'foundations', 'partner'],
+  },
+  {
     date: '2026-12-11', kind: 'site', ref: null,
     title: 'Agent skills: intake and expectations refreshed',
     body: 'The skills served at /.well-known/agent-skills now match Cerebrotrust: the intake skill runs the fifteen questions as a form (cerebro intake) and loads the current process as a baseline experiment, and the expectations skill posts the gate result on the pull request.',

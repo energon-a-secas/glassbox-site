@@ -43,9 +43,16 @@ export function keepInScroller(node) {
   if (!node || !box) return;
   const b = node.getBoundingClientRect();
   const c = box.getBoundingClientRect();
+  // Already in full view, clear of the 16px edge fades: leave the scroller
+  // where it is. Centring regardless scrolled the strip on first paint, so a
+  // phone opened every lab with "All labs" and the lab's name cut in half
+  // off the left edge to centre a first section that was already visible.
+  const EDGE = 16;
   if (box.scrollWidth > box.clientWidth + 1) {
+    if (b.left >= c.left + EDGE && b.right <= c.right - EDGE) return;
     box.scrollLeft += (b.left - c.left) - (c.width - b.width) / 2;
   } else if (box.scrollHeight > box.clientHeight + 1) {
+    if (b.top >= c.top + 48 && b.bottom <= c.bottom - 48) return; // the column's fade is 48px
     box.scrollTop += (b.top - c.top) - (c.height - b.height) / 2;
   }
 }
@@ -86,8 +93,12 @@ function hlRegex(lang) {
   if (lang === 'py' || lang === 'bash') alts.push('(?<com>#[^\\n]*)');
   else if (lang === 'md' || lang === 'yaml') alts.push('(?<com>(?<=^|\\n)#[^\\n]*)');
   else alts.push('(?<com>\\/\\/[^\\n]*)');
-  alts.push('(?<str>&quot;(?:[^&\\n]|&(?:amp|lt|gt);)*&quot;)');
-  if (lang === 'py' || lang === 'bash' || lang === 'js') alts.push("(?<sstr>'[^'\\n]*')");
+  alts.push('(?<str>&quot;(?:[^&\\n]|&(?:amp|lt|gt|#39);)*&quot;)');
+  // escHtml turns ' into &#39;, so a single-quoted string is matched in
+  // that form; a bare-quote pattern never fired.
+  if (lang === 'py' || lang === 'bash' || lang === 'js') alts.push('(?<sstr>&#39;(?:(?!&#39;)[^\\n])*&#39;)');
+  // Any other entity, kept whole so `#` and digits inside it never match.
+  alts.push('(?<ent>&#?\\w+;)');
   if (lang === 'py') alts.push('(?<dec>@\\w+)');
   alts.push(`(?<kw>\\b(?:${HL_KEYWORDS[lang] || 'true|false|null'})\\b)`);
   // Numbers read as data everywhere except prose-shaped langs.
@@ -101,7 +112,12 @@ export function highlightCode(code, lang) {
   return escHtml(code).replace(hlRegex(lang), (...args) => {
     const groups = args[args.length - 1];
     for (const g in groups) {
-      if (groups[g] !== undefined) return `<span class="${HL_CLASSES[g]}">${args[0]}</span>`;
+      if (groups[g] === undefined) continue;
+      // An entity escHtml wrote (&#39; for an apostrophe) passes through
+      // whole: matched bare, its `#` read as a comment and its digits as a
+      // number, and the reader saw a literal "&#39;" in the sample.
+      if (g === 'ent') return args[0];
+      return `<span class="${HL_CLASSES[g]}">${args[0]}</span>`;
     }
     return args[0];
   });

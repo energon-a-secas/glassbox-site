@@ -8,6 +8,7 @@
 
 import { CHUNKER_SEED, CHUNKER_NOTE, CHUNK_KINDS, CHUNK_STATS, CHUNK_HOVER_HINT, TOKEN_FACTS, PREDICTION, TECHNIQUE_TASK, PROMPT_TECHNIQUES, FOUNDATIONS_NEXT } from '../data/foundations.js';
 import { escHtml, highlightCode } from '../utils.js';
+import { LABS } from '../state.js';
 
 // ── Token chunker ────────────────────────────────────────────
 // NOT a tokenizer, an imitation of BPE's shape: ordinary words stay whole,
@@ -252,7 +253,7 @@ export function mountFoundations(root) {
       <section class="lab-sub" data-section="Where this pays off">
         <h3>Where this pays off next</h3>
         <div class="fnd-next">
-          ${FOUNDATIONS_NEXT.map((n) => `<a class="ov-chip" href="#${n.hash}"><b>${escHtml(n.label)}</b>${escHtml(n.why)}</a>`).join('')}
+          ${FOUNDATIONS_NEXT.map((n) => `<a class="ov-chip" href="#${n.hash}" data-half="${LABS.find((l) => l.id === n.hash)?.half || ''}"><b>${escHtml(n.label)}</b>${escHtml(n.why)}</a>`).join('')}
         </div>
       </section>
     </section>`;
