@@ -12,7 +12,7 @@
  *  text primary:       #f2f0ec (soft ivory)
  *  text secondary:     #d7d4cd
  *  text muted:         rgba(ink,.60)
- *  header:             ember skin (kit), gradient end re-pointed at --bg
+ *  header:             custom skin (kit contract): deep clay into --bg
  *
  *  Typography scale (rem)
  *  --text-2xs: 0.6875 --text-xs: 0.8125  --text-sm: 0.9375  --text-base: 1
@@ -99,9 +99,17 @@
      stay off verdicts: green, rose and amber keep meaning right / wrong /
      careful, so no group takes them, and clay stays the brand and the
      default for the overview and the site group. All four clear 7:1 on
-     --bg, so they can carry small labels as well as fills. */
+     --bg, so they can carry small labels as well as fills.
+     --cat-ask was gold #e2b454 until Dec 2026: OKLCH h 83 against amber's
+     h 80 (ΔE .04), so in Traps and the Drill, the labs densest with
+     verdicts, the group colour and "careful" were the same colour, and
+     every amber "Updated" mark in the menu read as part of that group.
+     Magenta (oklch .74 .15 340) came out of a search over the wheel for
+     the colour farthest from every hue already in use: ΔE .11 from the
+     light rose of "Why it loses", .14 from rose, .11 from the partner
+     violet (violet to the FDE blue is .10), .22 from amber. */
   --cat-how: #4fc2b0;
-  --cat-ask: #e2b454;
+  --cat-ask: #e882c8;
   --cat-partner: #b39ff7;
   --cat-fde: #73b4ec;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -259,15 +267,35 @@ main#main {
  * .header-actions, or .header-home here. Auth styles (.auth-*) stay
  * site-owned below.
  *
- * One sanctioned exception: skin token overrides. Ember's --header-bg-end
- * assumes the fleet navy page (#040714); on this charcoal page that
- * end-stop reads as a cold seam. Re-point it at --bg so the gradient
- * dissolves into the page. The kit's skin rule is (0,3,1) and this sheet
- * loads BEFORE the kit, so the selector needs (0,3,2) to win. The
- * html:not([data-theme]) guard keeps visitor themes ahead of the skin.
+ * One sanctioned exception: the kit's `custom` skin, whose tokens the
+ * site supplies. The selector is copied exactly from the kit's contract
+ * (neorgon-header.css, "custom: a site-authored skin"): the theme guard
+ * lets a visitor theme win, and the second line hands the same tokens to
+ * the footer pieces. The bar used the kit's ember skin until Dec 2026:
+ * rust #9a3412 at OKLCH chroma .14 with an amber #fbbf24 accent, the
+ * loudest colour on every page, and an orange that was neither the clay
+ * brand nor any category. This skin is the clay hue (h 40) taken deep and
+ * quiet, with clay's bright step as the accent, so the brand colour on
+ * the buttons below is the same colour as the bar above them.
  */
-html:not([data-theme]) body .header-bar[data-header-skin="ember"] {
+html:not([data-theme]) .header-bar[data-header-skin="custom"],
+html:not([data-theme]) :is(.neo-footer, .neo-top, .neo-modal, .neo-beacon-link) {
+  --header-focus: oklch(0.95 0.03 50);
+  --header-bg-start: #984929;
+  --header-bg-mid: #2f201b;
   --header-bg-end: var(--bg);
+  --header-glass: rgba(53, 33, 25, .55);
+  --header-accent: var(--accent-bright);
+  --header-text: #f6efe9;
+  --header-text-dim: rgba(246, 239, 233, .8);
+  --header-icon-color: rgba(240, 205, 186, .86);
+  --header-border: rgba(230, 165, 131, .2);
+  --header-border-strong: rgba(230, 165, 131, .36);
+  --header-control-border: rgba(240, 205, 186, .45);
+  --header-menu-bg: #201714;
+  --header-menu-hover: rgba(230, 165, 131, .14);
+  --header-edge-from: rgba(230, 165, 131, .18);
+  --header-edge-to: rgba(230, 165, 131, .3);
 }
 nav {
   display: flex;
@@ -1389,7 +1417,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .loop-part--theory { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 2px solid var(--clay-line); }
 .loop-part__head h3 { font-size: var(--text-xl); font-weight: 700; }
 .loop-part__head p { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.6; color: var(--text-muted); max-width: var(--measure-lead); }
-.loop-part__tag { display: block; font-size: var(--text-2xs); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--clay); margin-bottom: 6px; }
+.loop-part__tag { display: block; font-size: var(--text-2xs); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--cat); margin-bottom: 6px; }
 .loop-part code, .led__panel code, .kit-use code { font-family: var(--mono); font-size: .84em; background: rgba(var(--ink),.08); padding: 1px 4px; border-radius: 4px; color: var(--text-primary); }
 
 .loop-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
@@ -1401,7 +1429,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   transition: border-color .2s, background .2s;
 }
 .loop-parts__link:hover { border-color: var(--clay); background: var(--clay-soft); }
-.loop-parts__n { font-size: var(--text-2xs); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--clay); }
+.loop-parts__n { font-size: var(--text-2xs); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--cat); }
 .loop-parts__t { font-size: var(--text-base); font-weight: 650; color: var(--text-primary); }
 .loop-parts__d { font-size: var(--text-xs); color: var(--text-muted); line-height: 1.45; }
 
@@ -3427,9 +3455,15 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .ov-sec__head h3 { font-size: var(--text-lg); font-weight: 700; letter-spacing: .01em; }
 .ov-sec__head p { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.55; margin-top: 4px; }
 
-/* 210px floor: five machinery cards fit one row inside the 1180px
-   container (5×210 + 4×12 = 1098), four question cards stretch wider. */
-.ov-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-3); }
+/* 250px floor: four cards a row in the ~1150px content column. It was
+   210px (five a row), which left each card ~220px wide: a title beside
+   its "Updated" mark broke onto two lines ("Agent / Loop") and every
+   description stood as a seven-line tower. */
+.ov-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space-3); }
+/* Five cards (two of the four groups) would land four plus a lone orphan:
+   a 300px floor makes that three plus two, which also gives the partner
+   titles room beside their "New" mark. */
+.ov-cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .ov-card {
   display: flex; flex-direction: column; gap: var(--space-2);
   background: var(--panel); border: 1px solid var(--border);
@@ -3455,7 +3489,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .ov-card:hover .ov-card__key { background: var(--clay); color: #1a0e08; }
 .ov-card > p { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; flex: 1; }
 .ov-card__fact {
-  font-family: var(--mono); font-size: var(--text-xs); color: var(--text-muted);
+  font-size: var(--text-xs); color: var(--text-muted); font-variant-numeric: tabular-nums;
   border-top: 1px solid var(--border-subtle); padding-top: var(--space-2);
 }
 

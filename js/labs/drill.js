@@ -131,7 +131,7 @@ function renderSetup() {
         <span class="switch__label">Explain after each answer</span>
       </label>
       ${resumable ? `<button class="btn btn--secondary" id="drillResume">Resume · question ${D.i + 1} of ${D.set.length}</button>` : ''}
-      <button class="btn btn--primary" id="drillStart"${n ? '' : ' disabled'}>Start drill · <span id="drillCount">${n}</span> question${n === 1 ? '' : 's'}</button>
+      <button class="btn btn--primary" id="drillStart"${n ? '' : ' disabled'}><span>Start drill · <span id="drillCount">${n}</span> question${n === 1 ? '' : 's'}</span></button>
     </div>`;
 }
 
