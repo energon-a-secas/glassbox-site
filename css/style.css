@@ -871,6 +871,22 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
     overflow-x: hidden; overflow-y: auto;
     -webkit-mask-image: none; mask-image: none;
   }
+  /* A visible way down when the list is longer than the column: a thin
+     themed scrollbar, and a fade on whichever end has more (data-more,
+     set by js/rail.js markOverflow). */
+  .lab-rail__inner { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+  .lab-rail__inner[data-more="end"] {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  }
+  .lab-rail__inner[data-more="start"] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px);
+    mask-image: linear-gradient(to bottom, transparent, #000 48px);
+  }
+  .lab-rail__inner[data-more="both"] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  }
   .lab-tab { width: 100%; min-height: 40px; }
   .lab-tab .lab-tab__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   main#main { min-width: 0; }
@@ -1256,7 +1272,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 
 .gnode {
   position: absolute; transform: translate(-50%, -50%);
-  min-width: 148px; max-width: 190px;
+  min-width: 148px; max-width: 210px; /* "reviewer:structure" whole */
   display: flex; align-items: center; gap: 8px;
   padding: 12px 14px; border-radius: var(--radius);
   background: var(--panel); border: 1px solid var(--border-strong);
@@ -3503,6 +3519,9 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .loop-stage { grid-template-columns: 1fr; }
+  /* Two nodes to a row on a phone canvas; js/labs/loop.js sizes the
+     slots from these measured widths. */
+  .gnode { min-width: 0; max-width: calc(50% - 18px); padding: 10px 12px; }
   .mcp-grid, .plan-grid, .err-grid, .flag__cols { grid-template-columns: 1fr; }
   .cw-grid, .cw-issues { grid-template-columns: 1fr; }
   .cw-chat { height: 320px; }
@@ -3798,6 +3817,14 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fnd-tech__exam { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--violet-soft); border: 1px solid var(--violet-line); }
 .fnd-tech__exam span { font-weight: 700; text-transform: uppercase; font-size: var(--text-xs); letter-spacing: .07em; color: var(--violet-text); margin-right: 6px; }
 .fnd-next { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* These chips carry a lab NAME where .ov-chip carries a one-character key,
+   so the 17px key disc has to become a pill: as a disc, "Agent Loop" ran
+   out of it and over the sentence beside it. */
+.fnd-next .ov-chip { border-radius: var(--radius); padding: 6px 12px 6px 6px; line-height: 1.45; }
+.fnd-next .ov-chip b {
+  width: auto; height: auto; flex-shrink: 0; padding: 2px 8px; border-radius: 999px;
+  font-family: inherit; font-weight: 700; white-space: nowrap;
+}
 @media (prefers-reduced-motion: reduce) { .fnd-gen__caret { animation: none; } }
 
 /* ── FDE track (fde, fde-method, fde-evals, fde-expect) ────────
@@ -3812,6 +3839,13 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   color: var(--accent-bright); text-decoration: none; white-space: nowrap; vertical-align: 1px;
 }
 .fde-src:hover { text-decoration: underline; }
+/* On touch, the tiny inline marks (source numbers, a knob's level badge)
+   get an invisible hit area: drawn at 12-14px tall, a thumb missed them.
+   The mark itself does not move or grow. */
+@media (pointer: coarse) {
+  .fde-src, .cfg-lvl { position: relative; }
+  .fde-src::after, .cfg-lvl::after { content: ""; position: absolute; inset: -10px -6px; }
+}
 .fde-ours { margin-right: 4px; vertical-align: 1px; }
 .fde-muted { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.55; }
 .fde-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
@@ -4811,3 +4845,14 @@ body[data-half] .fde-track a.is-current b { background: var(--cat); color: #1210
    visible before the click. */
 .lab-pager__link[data-half] .lab-pager__half { color: var(--cat); }
 .lab-pager__link[data-half]:hover { border-color: var(--cat-line); }
+
+/* ── Code blocks inside prose containers ──────────────────────
+ * Several containers style their inline code as a tinted chip
+ * (`.store code`, `.loop-part code`, ...). Those selectors also reached the
+ * <code> inside a .code-block's <pre>, so a sample in Context and Agent
+ * Loop rendered as a stack of per-line tinted boxes at 0.84em. A block is
+ * never a chip: this puts it back to the plain .code-block look. */
+.code-block pre code {
+  background: none; padding: 0; border: 0; border-radius: 0;
+  font-size: var(--text-code); color: var(--text-secondary);
+}

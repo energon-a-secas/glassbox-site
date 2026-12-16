@@ -148,7 +148,7 @@ export function mountPartner(root) {
       ${isolationHtml()}
       ${benchHtml()}
       ${fixesHtml()}
-      ${psourcesHtml(['course', 'featAvail', 'memory', 'managed', 'cli', 'envVars'], 'The course is partner-only; its scenarios are reworded here and its clients renamed.')}
+      ${psourcesHtml([...new Set(['course', 'featAvail', 'memory', 'managed', 'cli', 'envVars', ...PARTNER_FIXES.map((f) => f.src)])], 'The course is partner-only; its scenarios are reworded here and its clients renamed.')}
     </section>`;
 
   root.addEventListener('click', (e) => {
