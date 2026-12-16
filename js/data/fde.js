@@ -65,6 +65,27 @@ export const FDE_SOURCES = {
     url: 'https://www.zenml.io/llmops-database/forward-deployed-engineering-for-agentic-ai-platforms',
     kind: 'secondary', date: '2026',
   },
+  // Eval frameworks, cited only for how they write a task down.
+  inspect: {
+    label: 'Inspect (UK AI Security Institute): Tasks and Scorers',
+    url: 'https://inspect.aisi.org.uk/tasks.html',
+    kind: 'framework', date: 'docs, Dec 2026',
+  },
+  promptfoo: {
+    label: 'promptfoo: Assertions and metrics',
+    url: 'https://www.promptfoo.dev/docs/configuration/expected-outputs/',
+    kind: 'framework', date: 'docs, Dec 2026',
+  },
+  braintrust: {
+    label: 'Braintrust: Run evaluations in code',
+    url: 'https://docs.braintrust.dev/evaluate/run-in-code',
+    kind: 'framework', date: 'docs, Dec 2026',
+  },
+  harbor: {
+    label: 'Harbor: Tasks (the format Terminal-Bench 2.0 ships in)',
+    url: 'https://docs.harborframework.com/tasks/overview',
+    kind: 'framework', date: 'docs, Dec 2026',
+  },
 };
 
 // ── 1. The role ──────────────────────────────────────────────

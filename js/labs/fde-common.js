@@ -55,10 +55,10 @@ export function sourcesHtml(keys) {
   return `
     <div class="lab-sub" data-section="Sources">
       <h3>Sources</h3>
-      <p class="lab__lead">Researched December 2026. Anthropic’s own pages unless marked secondary; closed or removed postings were read from archived copies. ${ours()} marks a claim we assembled from these rather than one they make.</p>
+      <p class="lab__lead">Researched December 2026. Anthropic’s own pages unless marked secondary or framework docs; closed or removed postings were read from archived copies. ${ours()} marks a claim we assembled from these rather than one they make.</p>
       <ol class="fde-sources">${list.map((k) => {
         const s = FDE_SOURCES[k];
-        return `<li value="${SRC_ORDER.indexOf(k) + 1}"><a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.label)}</a> <span class="fde-muted">${escHtml(s.date)}${s.kind === 'secondary' ? ' · secondary' : ''}</span></li>`;
+        return `<li value="${SRC_ORDER.indexOf(k) + 1}"><a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escHtml(s.label)}</a> <span class="fde-muted">${escHtml(s.date)}${s.kind === 'secondary' ? ' · secondary' : s.kind === 'framework' ? ' · framework docs' : ''}</span></li>`;
       }).join('')}</ol>
     </div>`;
 }

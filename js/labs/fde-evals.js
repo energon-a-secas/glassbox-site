@@ -157,7 +157,7 @@ export function mountFdeEvals(root) {
       ${hillclimbHtml()}
       ${passHtml()}
       ${rulesHtml()}
-      ${sourcesHtml(['evals', 'ideas', 'success'])}
+      ${sourcesHtml(['evals', 'ideas', 'success', 'inspect', 'promptfoo', 'braintrust', 'harbor'])}
     </section>`;
 
   root.addEventListener('click', (e) => {

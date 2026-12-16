@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-16', kind: 'changed', ref: '393104f',
+    title: 'Evals: how to write an eval task down',
+    body: 'A new part of the grader section, before the real run: the fields of a task and what each is for, a grid showing how strict a tool-call check should be (one query, four ways to answer it, three strictness levels, and which verdicts go wrong), five queries to write tasks for with the answers behind a click, and the same parts of a task across Anthropic’s example, Inspect, promptfoo, Braintrust and Harbor.',
+    labs: ['fde-evals'],
+  },
+  {
     date: '2026-12-16', kind: 'changed', ref: '7f59983',
     title: 'Evals: graders, with worked examples',
     body: 'The grader section now starts with the difference between an eval and a grader, gives code, model and human graders their own rules, and follows four invoice extractions through a code format gate, a model judge and a human spot check. Then one refund task runs through seven trials, each breaking a different grader: pick binary, weighted or hybrid scoring and open a trial to see what each grader saw. A real run follows: a shopping agent graded by code checks and an LLM judge on the live API, from 31% to 100% across three stages, with what the failing transcripts showed and what fixed them. Then the three kinds written as code, which grader to use for which check, and published cases where the grader was the bug.',
