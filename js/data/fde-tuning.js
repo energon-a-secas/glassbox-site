@@ -49,7 +49,7 @@ export const TUNE_SINS = [
     id: 'model', kind: 'lever', name: 'The largest model for every invoice',
     v0: 'Opus 5.5 reads every invoice, including the clean ones with a matching PO from a known vendor.',
     cost: 'Most invoices are routine and a cheaper, faster tier reads them as well. Haiku 5.5 lists at $0.10 / $0.50 per million tokens against Opus 5.5’s $4 / $20.',
-    fix: 'Route the routine 85% to Haiku 5.5 and keep Opus 5.5 for the flagged rest, after the eval shows Haiku holds accuracy on the routine slice.',
+    fix: 'Route the routine 85% to Haiku 5.5 and keep Opus 5.5 for the flagged rest, after the eval shows Haiku holds accuracy on the routine slice. The 85% is an assumption here; Triage, below, is how you measure it.',
     moves: ['cost', 'wait', 'backlog'], src: 'pricing',
   },
   {

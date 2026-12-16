@@ -4370,6 +4370,22 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fde-tune__rows dt { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); padding-top: 3px; }
 .fde-tune__rows dd { color: var(--text-secondary); min-width: 0; }
 
+/* Triage (labs/fde-triage.js) */
+.fde-tri__ctrl { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.fde-tri__meters div.is-bad { border-color: var(--rose-line); background: var(--rose-soft, rgba(244,63,94,.08)); }
+.fde-tri__meters div.is-bad b { color: var(--rose); }
+.fde-tri__table { min-width: 640px; }
+.fde-tri__table td { vertical-align: middle; }
+.fde-tri__table td:nth-child(2) { white-space: nowrap; }
+.fde-tri__table tr.is-broke td { background: var(--rose-soft, rgba(244,63,94,.08)); }
+.fde-tri__score { display: inline-block; width: 70px; height: 6px; border-radius: 999px; background: var(--surface-1); overflow: hidden; vertical-align: middle; margin-right: 8px; }
+.fde-tri__score i { display: block; height: 100%; background: var(--clay-line); }
+.fde-tri__num { font-family: var(--mono); font-size: var(--text-xs); color: var(--text-secondary); }
+.fde-tri__rule { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 7px; border-radius: 999px; border: 1px dashed var(--border); color: var(--text-muted); white-space: nowrap; }
+.fde-tri__rule.is-on { border-style: solid; border-color: var(--clay-line); color: var(--accent-bright); }
+.fde-tri__over { font-size: var(--text-xs); color: var(--text-muted); white-space: nowrap; }
+.fde-tri__line td { padding: 4px 8px !important; font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--clay) !important; border-top: 2px solid var(--clay); border-bottom: 0; }
+
 @media (max-width: 1100px) {
   .fde-goals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fde-gbugs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4385,6 +4401,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   .fde-gb__line { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .fde-cols, .fde-fit, .fde-graders, .fde-terms, .fde-layers, .fde-cmp, .fde-loop, .fde-mstep__meta, .fde-pass__ctrl, .fde-inf__call { grid-template-columns: minmax(0, 1fr); }
   .fde-inf__tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fde-tri__concepts { grid-template-columns: minmax(0, 1fr); }
   .fde-inf__row, .fde-tune__rows > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .fde-goals, .fde-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fde-stage::after { display: none; }

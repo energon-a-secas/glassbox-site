@@ -138,6 +138,21 @@ export const FDE_SOURCES = {
     url: 'https://platform.claude.com/docs/en/release-notes/overview',
     kind: 'anthropic', date: 'docs, Dec 2026',
   },
+  agents: {
+    label: 'Building effective agents: the routing workflow (Anthropic Engineering)',
+    url: 'https://www.anthropic.com/engineering/building-effective-agents',
+    kind: 'anthropic', date: '19 Dec 2024',
+  },
+  frugal: {
+    label: 'FrugalGPT: LLM cascades (Chen, Zaharia, Zou; arXiv 2305.05176)',
+    url: 'https://arxiv.org/abs/2305.05176',
+    kind: 'secondary', date: '2023, TMLR 2024',
+  },
+  routellm: {
+    label: 'RouteLLM: learning to route between a strong and a weak model (arXiv 2406.18665)',
+    url: 'https://arxiv.org/abs/2406.18665',
+    kind: 'secondary', date: '2024, ICLR 2025',
+  },
   otel: {
     label: 'OpenTelemetry: semantic conventions for generative AI metrics (Development status)',
     url: 'https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md',
