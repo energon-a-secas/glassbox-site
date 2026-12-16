@@ -31,7 +31,7 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
-    date: '2026-12-16', kind: 'changed', ref: null,
+    date: '2026-12-16', kind: 'changed', ref: '0d423f6',
     title: 'Focus on one path',
     body: 'Each path (How it works, Answer the questions, the partner track, the FDE track) now has a Focus button, beside its name in the menu and its heading on the overview. Focusing one hides the other paths from the menu, the overview and the previous / next links, and is remembered on your next visit; "All paths" brings them back. Opening a lab from another path by its key or a link shows everything again.',
     labs: ['overview'],
