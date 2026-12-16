@@ -18,6 +18,7 @@ import {
 import { escHtml, highlightCode } from '../utils.js';
 import { chip, ours, sourcedLi } from './fde-common.js';
 import { runHtml, runClick } from './fde-run.js';
+import { tasksHtml, taskClick } from './fde-tasks.js';
 
 let mode = 'binary';
 let naive = false;
@@ -267,12 +268,12 @@ function bugsHtml() {
 }
 
 export function gradersHtml() {
-  return evalVsGraderHtml() + kindsHtml() + layersHtml() + benchHtml() + runHtml() + codeHtml() + picksHtml() + bugsHtml();
+  return evalVsGraderHtml() + kindsHtml() + layersHtml() + benchHtml() + tasksHtml() + runHtml() + codeHtml() + picksHtml() + bugsHtml();
 }
 
 /** Delegated click handler for the bench. Returns true if it consumed the event. */
 export function graderClick(e, root) {
-  if (runClick(e, root)) return true;
+  if (runClick(e, root) || taskClick(e, root)) return true;
   const l = e.target.closest('[data-layer]');
   if (l && root.contains(l)) {
     layerId = l.dataset.layer;

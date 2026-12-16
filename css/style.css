@@ -4128,6 +4128,42 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fde-run__lessons dt { font-weight: 650; color: var(--text-primary); font-size: var(--text-sm); }
 .fde-run__lessons dd { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; }
 
+/* Defining a task (fde-tasks.js) */
+.fde-task { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-4); align-items: start; }
+.fde-task__code { min-width: 0; }
+.fde-task__fields { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.fde-task__fields div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-3); }
+.fde-task__fields dt code { font-family: var(--mono); font-size: var(--text-sm); color: var(--accent-bright); }
+.fde-task__fields dd { font-size: var(--text-sm); color: var(--text-primary); line-height: 1.55; }
+.fde-task__rule { display: block; color: var(--text-secondary); font-size: var(--text-xs); margin-top: 2px; }
+.fde-pin { display: flex; flex-direction: column; gap: var(--space-3); }
+.fde-pin__decl { display: block; font-family: var(--mono); font-size: var(--text-xs); color: var(--text-secondary); padding: 8px 12px; border-radius: var(--radius-sm); background: var(--well); border: 1px solid var(--border-subtle); overflow-x: auto; white-space: pre; }
+.fde-pin__table { min-width: 640px; }
+.fde-pin__table td:first-child { width: 34%; }
+.fde-pin__table td:nth-child(2), .fde-pin__table td:nth-child(3) { white-space: nowrap; }
+.fde-pin__table td b { display: block; font-weight: 600; }
+.fde-pin__table td .fde-muted { display: block; font-size: var(--text-xs); margin-top: 2px; }
+.fde-pin__table tr.is-wrong td { background: var(--amber-soft); }
+.fde-pin__ok { color: var(--text-muted); font-size: var(--text-sm); }
+.fde-pin__bad { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--amber-line); color: var(--amber); white-space: nowrap; }
+.fde-ex { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-2); align-items: start; counter-reset: ex; }
+.fde-ex__item { counter-increment: ex; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: var(--space-3) var(--space-4); background: var(--panel); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.fde-ex__q { font-weight: 650; color: var(--text-primary); font-size: var(--text-sm); }
+.fde-ex__q::before { content: counter(ex) ". "; color: var(--accent-bright); font-family: var(--mono); }
+.fde-ex details { margin-top: 2px; }
+.fde-ex summary { cursor: pointer; font-size: var(--text-xs); font-weight: 700; color: var(--accent-bright); text-transform: uppercase; letter-spacing: .05em; padding: 4px 0; }
+.fde-ex summary:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; border-radius: 4px; }
+.fde-ex__a { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+.fde-ex__a dt { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+.fde-ex__a dd { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.5; }
+.fde-ex__a dd code { font-family: var(--mono); color: var(--text-primary); }
+.fde-ex__a ul { padding-left: 1.1em; display: flex; flex-direction: column; gap: 2px; }
+.fde-fw { min-width: 760px; }
+.fde-fw td:first-child { font-weight: 600; white-space: nowrap; }
+.fde-fw th { white-space: nowrap; }
+.fde-fw td { font-size: var(--text-xs); }
+.fde-fw td .fde-muted { font-size: var(--text-2xs); }
+
 /* Graders in code, the lookup, grader bugs */
 .fde-gcode { display: flex; flex-direction: column; gap: var(--space-5); }
 .fde-gcode__item { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
@@ -4246,7 +4282,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   .fde-docs { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
-  .fde-gcode__item, .fde-gbugs, .fde-gb__tally, .fde-glayer, .fde-run__lessons { grid-template-columns: minmax(0, 1fr); }
+  .fde-gcode__item, .fde-gbugs, .fde-gb__tally, .fde-glayer, .fde-run__lessons, .fde-task { grid-template-columns: minmax(0, 1fr); }
   .fde-run__kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fde-gb__line { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .fde-cols, .fde-fit, .fde-graders, .fde-terms, .fde-layers, .fde-cmp, .fde-loop, .fde-mstep__meta, .fde-pass__ctrl { grid-template-columns: minmax(0, 1fr); }
