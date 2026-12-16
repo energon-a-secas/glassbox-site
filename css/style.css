@@ -4345,6 +4345,31 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fde-inf__tally i { font-style: normal; font-size: var(--text-xs); color: var(--text-muted); }
 .fde-inf__notes { display: flex; flex-direction: column; gap: 6px; padding-left: 1.1em; font-size: var(--text-sm); color: var(--amber); line-height: 1.55; max-width: var(--measure); }
 
+/* Diagnose a v0 (labs/fde-tuning.js) */
+.fde-tune__dash { display: flex; flex-direction: column; gap: var(--space-2); }
+@media (min-width: 1024px) {
+  /* The meter stays in view while the sins below are switched. */
+  .fde-tune__dash { position: sticky; top: calc(var(--header-h, 68px) + var(--space-2)); z-index: 5; padding: var(--space-2) 0; background: var(--bg); }
+}
+.fde-tune__ctrl { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.fde-tune__ctrl .chip:not([disabled]):first-child { border-color: var(--clay); }
+.fde-tune__sins { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.fde-tune__sin { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--panel); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.fde-tune__sin.is-delete { border-style: dashed; border-color: var(--clay-line); }
+.fde-tune__sin.is-fixed { background: var(--surface-1); }
+.fde-tune__sin.is-fixed .fde-tune__rows { opacity: .62; }
+.fde-tune__top { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.fde-tune__top b { font-size: var(--text-base); font-weight: 650; color: var(--text-primary); flex: 1 1 260px; min-width: 0; }
+.fde-tune__top .chip { margin-left: auto; }
+.fde-tune__top .chip.is-next { border-color: var(--clay); }
+.fde-tune__n { font-family: var(--mono); font-size: var(--text-xs); color: var(--text-muted); width: 1.4em; }
+.fde-tune__kind { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
+.fde-tune__sin.is-delete .fde-tune__kind { border-color: var(--clay-line); color: var(--accent-bright); background: var(--clay-soft); }
+.fde-tune__rows { display: flex; flex-direction: column; gap: 6px; }
+.fde-tune__rows > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-3); font-size: var(--text-sm); line-height: 1.55; }
+.fde-tune__rows dt { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); padding-top: 3px; }
+.fde-tune__rows dd { color: var(--text-secondary); min-width: 0; }
+
 @media (max-width: 1100px) {
   .fde-goals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fde-gbugs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4360,7 +4385,7 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   .fde-gb__line { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .fde-cols, .fde-fit, .fde-graders, .fde-terms, .fde-layers, .fde-cmp, .fde-loop, .fde-mstep__meta, .fde-pass__ctrl, .fde-inf__call { grid-template-columns: minmax(0, 1fr); }
   .fde-inf__tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fde-inf__row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .fde-inf__row, .fde-tune__rows > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .fde-goals, .fde-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fde-stage::after { display: none; }
   .fde-bridge__row { grid-template-columns: minmax(0, 1fr); }

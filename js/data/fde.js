@@ -123,6 +123,11 @@ export const FDE_SOURCES = {
     url: 'https://platform.claude.com/docs/en/about-claude/pricing',
     kind: 'anthropic', date: 'docs, read 16 Dec 2026',
   },
+  batch: {
+    label: 'Batch processing (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/build-with-claude/batch-processing',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
   thinking: {
     label: 'Thinking (Claude docs)',
     url: 'https://platform.claude.com/docs/en/build-with-claude/thinking',

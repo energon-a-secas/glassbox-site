@@ -1,7 +1,8 @@
 // ── FDE track 4/4: Expectations and metrics ──────────────────
 // Setting expectations before the build (success criteria), where each
 // number is measured across the engagement (four stages), what every model
-// call reports and what a task costs (the fde-inference partial), and a model
+// call reports and what a task costs (the fde-inference partial), a v0 to
+// diagnose and tune with the meter running (fde-tuning), and a model
 // comparison to run the recipe on: twelve hand-authored cases where the
 // aggregate says "upgrade" and the per-case view says "not yet".
 
@@ -12,6 +13,7 @@ import {
 import { escHtml } from '../utils.js';
 import { chip, ours, sourcedLi, fdeHead, sourcesHtml } from './fde-common.js';
 import { inferenceHtml, inferenceClick } from './fde-inference.js';
+import { tuneHtml, tuneClick } from './fde-tuning.js';
 
 let view = 'aggregate';
 let critWeight = 1;
@@ -152,9 +154,10 @@ export function mountFdeExpect(root) {
       ${criteriaHtml()}
       ${stagesHtml()}
       ${inferenceHtml()}
+      ${tuneHtml()}
       ${compareHtml()}
       ${recipeHtml()}
-      ${sourcesHtml(['success', 'ideas', 'evals', 'webinar', 'latency', 'ratelimits', 'apierrors', 'stops', 'pricing', 'thinking', 'releases', 'otel', 'btmonitor'])}
+      ${sourcesHtml(['success', 'ideas', 'evals', 'webinar', 'latency', 'ratelimits', 'apierrors', 'stops', 'pricing', 'batch', 'thinking', 'releases', 'otel', 'btmonitor'])}
     </section>`;
 
   const redraw = (focusSel) => {
@@ -162,7 +165,7 @@ export function mountFdeExpect(root) {
     if (focusSel) root.querySelector(focusSel)?.focus();
   };
   root.addEventListener('click', (e) => {
-    if (inferenceClick(e, root)) return;
+    if (inferenceClick(e, root) || tuneClick(e, root)) return;
     const b = e.target.closest('[data-cmp-view]');
     if (!b) return;
     view = b.dataset.cmpView;
