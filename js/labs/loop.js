@@ -48,23 +48,50 @@ function sceneAt(upto) {
 }
 
 // ── Layout ───────────────────────────────────────────────────
+// Positions are node CENTRES (.gnode is translate(-50%,-50%)), so every
+// slot is sized from the widest node actually on the canvas. The first
+// layout used fixed fractions of the width, which put four 150-190px
+// children on top of each other at any width and pushed the first one
+// past the canvas edge on a phone; on a phone "You" also sat under the
+// coordinator. Now: children wrap into as many rows as the width needs,
+// split evenly (2+2, not 3+1), and the user stacks above the coordinator
+// when the two cannot sit side by side.
+const NODE_GAP = 12;
 function layout() {
   const canvas = document.getElementById('loopCanvas');
   if (!canvas) return;
   const W = canvas.clientWidth, H = canvas.clientHeight;
   const cid = coordId(), uid = userId(), kids = childIds();
+  const widths = [...canvas.querySelectorAll('.gnode')].map((n) => n.offsetWidth).filter(Boolean);
+  const NW = widths.length ? Math.max(...widths) : Math.min(210, W / 2 - NODE_GAP);
+  const edge = NODE_GAP;
   const place = (id, cx, cy) => {
     const p = S.pos[id];
     if (!p || !p.manual) S.pos[id] = { cx, cy, manual: p && p.manual };
   };
-  place(cid, W * 0.5, H * 0.24);
-  if (uid) place(uid, Math.max(90, W * 0.13), H * 0.24);
+  const sideBySide = W >= NW * 2 + NODE_GAP * 4 + edge * 2;
+  if (sideBySide) {
+    const ux = Math.max(NW / 2 + edge, W * 0.13);
+    place(cid, Math.max(W * 0.5, ux + NW + NODE_GAP * 4), H * 0.24);
+    if (uid) place(uid, ux, H * 0.24);
+  } else {
+    if (uid) place(uid, W * 0.5, H * 0.12);
+    place(cid, W * 0.5, uid ? H * 0.34 : H * 0.2);
+  }
   const n = kids.length;
-  const pad = Math.min(140, W * 0.14);
+  if (!n) return;
+  const fit = Math.max(1, Math.floor((W - edge * 2 + NODE_GAP) / (NW + NODE_GAP)));
+  const rows = Math.ceil(n / fit);
+  const perRow = Math.ceil(n / rows);
   kids.forEach((id, i) => {
-    const t = n === 1 ? 0.5 : i / (n - 1);
-    const x = pad + t * (W - pad * 2);
-    place(id, x, H * 0.74);
+    const row = Math.floor(i / perRow);
+    const inRow = Math.min(perRow, n - row * perRow);
+    const col = i - row * perRow;
+    // Even slots across the usable width; a lone node sits in the middle.
+    const slot = (W - edge * 2) / inRow;
+    const x = edge + slot * (col + 0.5);
+    const y = rows === 1 ? H * 0.74 : H * (0.62 + (0.26 * row) / (rows - 1));
+    place(id, x, y);
   });
 }
 
@@ -254,6 +281,9 @@ function paint() {
   // timer must not paint into a stage that is no longer in the DOM.
   if (!document.getElementById('loopCanvas')) return;
   const scene = sceneAt(S.step);
+  // Create any new node first so layout() can measure its real width,
+  // then place and paint.
+  renderNodes(scene);
   layout();
   renderNodes(scene);
   drawEdges(scene);

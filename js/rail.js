@@ -193,6 +193,37 @@ export function syncRail(s) {
 let stopTracking = null;
 let sections = [];
 
+// ── Overflow cue (the ≥1024px column) ────────────────────────
+// The column caps itself at the smaller of the screen and the lab, so on a
+// short lab (Drill setup, Config, Plan vs Direct) the list is cut off at
+// the pager with nothing saying it scrolls: the FDE track and What's new
+// simply looked absent. data-more names the ends with content past them
+// ('start' / 'end' / 'both'); the stylesheet fades that end and shows a
+// thin scrollbar. The strip below 1024px scrolls sideways and keeps its
+// own fixed edge fade, so this only ever reports the vertical axis.
+function markOverflow() {
+  const inner = $('labRailInner');
+  if (!inner) return;
+  const room = inner.scrollHeight - inner.clientHeight;
+  const vertical = inner.scrollWidth <= inner.clientWidth + 1;
+  let more = '';
+  if (vertical && room > 1) {
+    const top = inner.scrollTop > 1;
+    const bottom = inner.scrollTop < room - 1;
+    more = top && bottom ? 'both' : top ? 'start' : bottom ? 'end' : '';
+  }
+  if (more) inner.dataset.more = more; else delete inner.dataset.more;
+}
+let overflowWired = false;
+function wireOverflow() {
+  const inner = $('labRailInner');
+  if (!inner || overflowWired) return;
+  overflowWired = true;
+  inner.addEventListener('scroll', markOverflow, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(markOverflow).observe(inner);
+  window.addEventListener('resize', markOverflow, { passive: true });
+}
+
 /** Rebuild the rail for the lab that was just mounted. */
 export function refreshRail(s) {
   if (typeof stopTracking === 'function') stopTracking();
@@ -202,6 +233,12 @@ export function refreshRail(s) {
   const view = sub ? 'lab' : 'labs';
   const swapped = document.body.dataset.railView && document.body.dataset.railView !== view;
   document.body.dataset.railView = view;
+  // A fresh list starts at its own beginning. The scroller node outlives
+  // the list, so without this a section list inherited the lab list's
+  // offset (scrolled out to, say, Partner) and opened with "All labs" and
+  // the lab's name cut off the left edge of the phone strip.
+  const box = $('labRailInner');
+  if (box) { box.scrollLeft = 0; box.scrollTop = 0; }
   if (sub) {
     renderSubList(sections);
     stopTracking = trackSections(sections);
@@ -212,6 +249,8 @@ export function refreshRail(s) {
   // Climbing in or out of a lab's sections slides the list in from the side
   // it came from, so the two views read as one menu going a level deeper.
   // A plain lab switch inside the same view does not animate.
+  wireOverflow();
+  markOverflow();
   const inner = $('labRailInner');
   if (inner && swapped) {
     inner.classList.remove('rail-in', 'rail-out');
