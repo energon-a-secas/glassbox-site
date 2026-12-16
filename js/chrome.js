@@ -8,15 +8,19 @@
 // each half. A lab added to a half (a new partner course, say) slots into
 // the pager, the shortcuts sheet and the rail without touching this file.
 
-import { LABS, HALVES } from './state.js';
+import { LABS, HALVES, state } from './state.js';
 import { $, escHtml } from './utils.js';
+import { halfVisible } from './focus.js';
 
 export const ORDER = HALVES.flatMap((h) => LABS.filter((l) => l.half === h.id));
 
-/** The lab `step` places away from `id` in reading order, or null. */
-export function neighbour(id, step) {
-  const i = ORDER.findIndex((l) => l.id === id);
-  return i < 0 ? null : ORDER[i + step] || null;
+/** The lab `step` places away from `id` in reading order, or null. With a
+ *  path focused (js/focus.js) the order skips the hidden paths, so the
+ *  pager and [ / ] stay inside what the rail shows. */
+export function neighbour(id, step, s = state) {
+  const order = ORDER.filter((l) => halfVisible(l.half, s));
+  const i = order.findIndex((l) => l.id === id);
+  return i < 0 ? null : order[i + step] || null;
 }
 
 function halfTitle(lab) {
@@ -40,7 +44,7 @@ function pagerLink(lab, dir) {
 export function renderPager(s) {
   const nav = $('labPager');
   if (!nav) return;
-  nav.innerHTML = pagerLink(neighbour(s.activeLab, -1), 'prev') + pagerLink(neighbour(s.activeLab, 1), 'next');
+  nav.innerHTML = pagerLink(neighbour(s.activeLab, -1, s), 'prev') + pagerLink(neighbour(s.activeLab, 1, s), 'next');
 }
 
 // ── Reading progress ─────────────────────────────────────────

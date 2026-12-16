@@ -4955,3 +4955,56 @@ body[data-half] .fde-track a.is-current b { background: var(--cat); color: #1210
   background: none; padding: 0; border: 0; border-radius: 0;
   font-size: var(--text-code); color: var(--text-secondary);
 }
+
+/* ── Focus one path (js/focus.js) ─────────────────────────────
+ * A path's heading carries a quiet "Focus" control: in the menu next to
+ * the group name, on the overview next to the section title. Focusing a
+ * path hides the others; the one left shows "All paths" pressed in its own
+ * hue, so the way back sits exactly where the reader clicked. The button
+ * drops the heading's small caps: it is an action, not a label. */
+.rail-group__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rail-focus, .ov-focus {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm);
+  color: var(--text-muted); cursor: pointer;
+  font-family: inherit; text-transform: none; letter-spacing: 0; white-space: nowrap;
+  transition: background-color var(--dur), color var(--dur), border-color var(--dur);
+}
+.rail-focus svg, .ov-focus svg { width: 13px; height: 13px; flex-shrink: 0; }
+.rail-focus:hover, .ov-focus:hover { color: var(--text-primary); background: var(--cat-soft); border-color: var(--cat-line); }
+.rail-focus:hover svg, .ov-focus:hover svg { color: var(--cat); }
+.rail-focus[aria-pressed="true"], .ov-focus[aria-pressed="true"] {
+  color: var(--text-primary); background: var(--cat-soft); border-color: var(--cat-line);
+}
+.rail-focus[aria-pressed="true"] svg, .ov-focus[aria-pressed="true"] svg { color: var(--cat); }
+
+.rail-focus {
+  min-height: 30px; padding: 0 var(--space-2);
+  font-size: var(--text-2xs); font-weight: 650;
+}
+/* The strip: name, then the control, inside the group's divider. */
+.rail-group { gap: 6px; }
+@media (min-width: 1024px) {
+  .rail-focus { margin-left: auto; min-height: 26px; }
+  /* 240px leaves no room for "Focus" beside "Answer the questions": at rest
+     the column shows the target alone (the button keeps its accessible name
+     and its title), and the word comes back on the pressed "All paths". */
+  .rail-focus[aria-pressed="false"] { width: 24px; padding: 0; justify-content: center; }
+  /* The button brings its own box: the heading gives up its right padding
+     so the longest name still fits in full beside it. */
+  .rail-group:has(.rail-focus) { padding-right: 0; }
+  /* Focused, the heading is the only path left: the name keeps its full
+     line and "All paths" drops under it, lined up with the name. */
+  .rail-group.is-focused { flex-wrap: wrap; row-gap: var(--space-2); }
+  .rail-group.is-focused .rail-group__name { flex: 1 1 calc(100% - 14px); }
+  .rail-group.is-focused .rail-focus { margin-left: 14px; }
+  .rail-focus[aria-pressed="false"] span { display: none; }
+}
+
+.ov-sec__title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.ov-focus {
+  min-height: 32px; padding: 0 var(--space-3);
+  border-color: var(--border-subtle);
+  font-size: var(--text-xs); font-weight: 650;
+}
+.ov-sec__head .ov-focus__note { color: var(--text-secondary); }

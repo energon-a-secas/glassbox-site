@@ -67,6 +67,9 @@ export const state = {
   // it has more than one, 'labs' is the reader having climbed back out. Never
   // persisted, so a new visit starts on the lab list.
   railView: 'auto',
+  // One path shown, the others hidden (js/focus.js): a HALVES id, or null
+  // for every path. Persisted, so a returning reader stays in their path.
+  focus: null,
 };
 
 function labFromHash() {
@@ -81,10 +84,16 @@ export function loadSaved(s) {
   } catch { /* ignore corrupted data */ }
   const h = labFromHash();
   if (h) s.activeLab = h;
+  // A saved focus that hides the lab being opened (a shared #link into
+  // another path) is dropped: the open lab must be in the menu. Same rule
+  // as js/focus.js, inlined because focus.js imports this module.
+  const paths = HALVES.filter((x) => x.title && x.cards !== false).map((x) => x.id);
+  const half = (LABS.find((l) => l.id === s.activeLab) || {}).half;
+  if (!paths.includes(s.focus) || (paths.includes(half) && half !== s.focus)) s.focus = null;
 }
 
 export function save(s) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ examMode: s.examMode, activeLab: s.activeLab }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ examMode: s.examMode, activeLab: s.activeLab, focus: s.focus || null }));
   } catch { /* quota or private mode */ }
 }

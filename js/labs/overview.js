@@ -8,7 +8,7 @@
 // Every count below is derived from the data modules, never hardcoded:
 // add a question or a pattern and the cards update themselves.
 
-import { LABS, HALVES } from '../state.js';
+import { LABS, HALVES, state } from '../state.js';
 import { DOMAINS, QUESTIONS, SCENARIOS } from '../data/questions/index.js';
 import { RUN_ORDER } from '../data/runs.js';
 import { PROMPT_TECHNIQUES } from '../data/foundations.js';
@@ -33,6 +33,7 @@ import { TRACK_TOPICS, TRACK_BADGES } from '../data/tracks.js';
 import { CHANGES } from '../data/changelog.js';
 import { labMarks, isRecent, fmtDay } from '../recency.js';
 import { escHtml } from '../utils.js';
+import { PATHS, focusOf, halfVisible, FOCUS_ICON, ALL_ICON } from '../focus.js';
 
 // Editorial card copy, keyed by lab id. Falls back to the rail hint so a
 // new lab never renders an empty card.
@@ -159,13 +160,28 @@ function cardHtml(id, marks) {
     </a>`;
 }
 
-function halfHtml(half, marks) {
+/** The focus control in a path's heading: focus this path, or, on the one
+ *  path left showing, bring the others back. Handled in events.js. */
+function focusBtn(half, focus) {
+  if (!PATHS.some((p) => p.id === half.id)) return '';
+  const on = focus === half.id;
+  return on
+    ? `<button type="button" class="ov-focus is-on" data-focus="" aria-pressed="true">${ALL_ICON}<span>Show all ${PATHS.length} paths</span></button>`
+    : `<button type="button" class="ov-focus" data-focus="${half.id}" aria-pressed="false" aria-label="Focus on ${escHtml(half.rail)}: hide the other paths">${FOCUS_ICON}<span>Focus on this path</span></button>`;
+}
+
+function halfHtml(half, marks, focus) {
   const ids = LABS.filter((l) => l.half === half.id).map((l) => l.id);
   const note = HALF_NOTES[half.id];
+  const hidden = focus === half.id ? PATHS.length - 1 : 0;
   return `
-    <section class="ov-sec" data-half="${half.id}">
+    <section class="ov-sec${focus === half.id ? ' is-focused' : ''}" data-half="${half.id}">
       <header class="ov-sec__head">
-        <h3>${escHtml(half.title)}</h3>
+        <div class="ov-sec__title">
+          <h3>${escHtml(half.title)}</h3>
+          ${focusBtn(half, focus)}
+        </div>
+        ${hidden ? `<p class="ov-focus__note">The other ${hidden} paths are hidden here, in the menu and in the previous / next links.</p>` : ''}
         ${note ? `<p>${escHtml(note)}</p>` : ''}
       </header>
       <div class="ov-cards">${ids.map((id) => cardHtml(id, marks)).join('')}</div>
@@ -206,6 +222,10 @@ function domainHtml(d) {
 
 export function mountOverview(root) {
   const marks = labMarks();
+  const focus = focusOf(state);
+  // The domain map and the bank are the exam's: they stay with the two exam
+  // paths and go when the reader focuses the partner or FDE track.
+  const examShown = !focus || focus === 'machinery' || focus === 'questions';
   root.innerHTML = `
     <section class="lab lab-overview">
       <header class="lab__head">
@@ -214,9 +234,9 @@ export function mountOverview(root) {
 
       ${newsHtml()}
 
-      ${HALVES.filter((h) => h.title && h.cards !== false).map((h) => halfHtml(h, marks)).join('')}
+      ${HALVES.filter((h) => h.title && h.cards !== false && halfVisible(h.id, state)).map((h) => halfHtml(h, marks, focus)).join('')}
 
-      <section class="ov-sec">
+      ${examShown ? `<section class="ov-sec">
         <header class="ov-sec__head">
           <h3>Where the points are</h3>
           <p>Bars are the official weights relative to the biggest; chips are the labs that train each one.</p>
@@ -235,6 +255,6 @@ export function mountOverview(root) {
         <iframe class="ov-proctor" loading="lazy"
           src="https://proctor.neorgon.com/?embed=1&mode=study&src=${encodeURIComponent('https://glassbox.neorgon.com/proctor-drill.json')}"
           title="Glass Box drill bank in Proctor, study mode"></iframe>
-      </section>
+      </section>` : ''}
     </section>`;
 }

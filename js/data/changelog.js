@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-16', kind: 'changed', ref: null,
+    title: 'Focus on one path',
+    body: 'Each path (How it works, Answer the questions, the partner track, the FDE track) now has a Focus button, beside its name in the menu and its heading on the overview. Focusing one hides the other paths from the menu, the overview and the previous / next links, and is remembered on your next visit; "All paths" brings them back. Opening a lab from another path by its key or a link shows everything again.',
+    labs: ['overview'],
+  },
+  {
     date: '2026-12-16', kind: 'changed', ref: '3d1999a',
     title: 'Evals: evaluating the evals, and a reworked task section',
     body: 'A new part near the end of the Evals lab: six ways an eval misleads (an underspecified task, a contaminated environment, infrastructure failures counted as agent failures, an unfair grader, noise read as signal, and silent saturation), each set beside the unit-test failure it resembles, with how you would spot it and the fix. Pick a symptom you are seeing to light the pitfall most likely behind it; a closing box says where the unit-test comparison stops holding. The grader section also reads in a new order: the refund task is written down first, then graded, then checked for how strict its tool check should be, followed by an exercise of five requests to the same support agent. The task example and the exercise are now the site’s own, and the real run no longer shows the course’s worked example (its trials still count in the totals).',

@@ -18,6 +18,7 @@
 import { LABS, HALVES, state } from './state.js';
 import { $, el, escHtml, keepInScroller } from './utils.js';
 import { labMarks } from './recency.js';
+import { PATHS, focusOf, halfVisible, FOCUS_ICON, ALL_ICON } from './focus.js';
 
 const HOUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>';
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -54,6 +55,27 @@ function labTab(lab, mark) {
   return btn;
 }
 
+/** A group heading. The name is aria-hidden (each tab names its own lab);
+ *  a path's heading also carries the focus button: "Focus" while every
+ *  path shows, "All paths" on the one path left once it is focused. */
+function groupHead(half, focus) {
+  const head = el('div', 'rail-group');
+  head.dataset.half = half.id;
+  head.innerHTML = `<span class="rail-group__name" aria-hidden="true">${escHtml(half.rail)}</span>`;
+  if (!PATHS.some((p) => p.id === half.id)) return head;
+  const on = focus === half.id;
+  const btn = el('button', 'rail-focus');
+  btn.type = 'button';
+  btn.dataset.focus = on ? '' : half.id;
+  btn.setAttribute('aria-pressed', String(on));
+  btn.setAttribute('aria-label', on ? `Show all ${PATHS.length} paths again` : `Focus on ${half.rail}: hide the other paths`);
+  btn.title = on ? `Showing only ${half.rail}. Show all ${PATHS.length} paths` : `Show only ${half.rail}`;
+  btn.innerHTML = on ? `${ALL_ICON}<span>All paths</span>` : `${FOCUS_ICON}<span>Focus</span>`;
+  head.appendChild(btn);
+  if (on) head.classList.add('is-focused');
+  return head;
+}
+
 /** The lab list, grouped by half in HALVES order: the same groups, in the
  *  same order, as the overview's sections. A half with no heading (the
  *  overview's own 'map') sits above the first group. */
@@ -62,16 +84,11 @@ function renderLabList(sections) {
   if (!inner) return;
   inner.innerHTML = '';
   const marks = labMarks();
+  const focus = focusOf(state);
   HALVES.forEach((half) => {
     const labs = LABS.filter((l) => l.half === half.id);
-    if (!labs.length) return;
-    if (half.rail) {
-      const head = el('div', 'rail-group');
-      head.textContent = half.rail;
-      head.dataset.half = half.id;
-      head.setAttribute('aria-hidden', 'true');
-      inner.appendChild(head);
-    }
+    if (!labs.length || !halfVisible(half.id, state)) return;
+    if (half.rail) inner.appendChild(groupHead(half, focus));
     labs.forEach((lab) => {
       inner.appendChild(labTab(lab, marks[lab.id]));
       if (lab.id === state.activeLab && sections.length > 1) {
