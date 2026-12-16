@@ -4094,6 +4094,40 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
 .fde-glayer__state.is-fail { color: var(--rose); }
 .fde-glayer__state.is-skip { color: var(--text-muted); font-weight: 600; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .05em; }
 
+/* A measured run (fde-run.js). "Our run" is provenance, so it takes clay,
+   not the amber of the simulation badge. */
+.fde-sim.fde-sim--run { border-color: var(--clay-line); color: var(--accent-bright); }
+.lab__lead code, .fde-run__kinds code, .fde-run__checks code { font-family: var(--mono); font-size: .9em; color: var(--text-primary); }
+.fde-run__kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.fde-run__kinds div { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-1); border: 1px solid var(--border-subtle); }
+.fde-run__kinds span:last-child { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.5; }
+.fde-run__tasks { display: flex; flex-direction: column; gap: var(--space-3); }
+.fde-run__note { font-size: var(--text-sm); color: var(--text-primary); line-height: 1.6; max-width: var(--measure); padding: 10px 12px; border-radius: var(--radius-sm); background: var(--clay-soft); border: 1px solid var(--clay-line); }
+.fde-run__table { min-width: 720px; }
+.fde-run__table td:first-child { width: 26%; }
+.fde-run__table td:first-child b { display: block; font-weight: 600; }
+.fde-run__table td .fde-muted { display: block; font-size: var(--text-xs); margin-top: 2px; }
+.fde-run__checks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fde-run__checks li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--text-secondary); }
+.fde-run__res { width: 26%; }
+.fde-run__res b { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text-primary); margin-left: 8px; }
+.fde-run__dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.fde-run__dots i { width: 10px; height: 10px; border-radius: 50%; }
+.fde-run__dots i.is-pass { background: var(--green); }
+.fde-run__dots i.is-fail { background: transparent; border: 1.5px solid var(--rose); }
+.fde-run__seen { display: block; margin-top: 6px; font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.5; }
+.fde-run__table tr.is-red td { background: var(--rose-soft); }
+.fde-run__h { font-size: var(--text-base); font-weight: 650; color: var(--text-primary); margin-top: var(--space-3); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fde-run__causes { min-width: 640px; }
+.fde-run__causes td:first-child { font-weight: 600; width: 24%; }
+.fde-run__judge { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2); }
+.fde-run__judge .fde-card { padding: var(--space-3); }
+.fde-run__judge .fde-list { font-size: var(--text-xs); }
+.fde-run__lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); }
+.fde-run__lessons div { min-width: 0; }
+.fde-run__lessons dt { font-weight: 650; color: var(--text-primary); font-size: var(--text-sm); }
+.fde-run__lessons dd { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.55; }
+
 /* Graders in code, the lookup, grader bugs */
 .fde-gcode { display: flex; flex-direction: column; gap: var(--space-5); }
 .fde-gcode__item { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
@@ -4212,7 +4246,8 @@ body.exam-mode [data-tip] { text-decoration-color: var(--clay); text-decoration-
   .fde-docs { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
-  .fde-gcode__item, .fde-gbugs, .fde-gb__tally, .fde-glayer { grid-template-columns: minmax(0, 1fr); }
+  .fde-gcode__item, .fde-gbugs, .fde-gb__tally, .fde-glayer, .fde-run__lessons { grid-template-columns: minmax(0, 1fr); }
+  .fde-run__kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fde-gb__line { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .fde-cols, .fde-fit, .fde-graders, .fde-terms, .fde-layers, .fde-cmp, .fde-loop, .fde-mstep__meta, .fde-pass__ctrl { grid-template-columns: minmax(0, 1fr); }
   .fde-goals, .fde-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }

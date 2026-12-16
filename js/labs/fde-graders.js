@@ -1,6 +1,7 @@
 // ── FDE track: graders, worked (a partial, not a lab) ────────
 // Everything the Evals lab says about graders: eval vs grader, the three
-// kinds with their rules, a format-gate-then-judge walk, then a
+// kinds with their rules, a format-gate-then-judge walk, a measured run
+// (fde-run.js), then a
 // bench where one support task is graded by the source's own stack across
 // seven hand-authored trials (pick a scoring mode, add a naive string
 // check, open a trial), then the three kinds written as code, a lookup by
@@ -16,6 +17,7 @@ import {
 } from '../data/fde-graders.js';
 import { escHtml, highlightCode } from '../utils.js';
 import { chip, ours, sourcedLi } from './fde-common.js';
+import { runHtml, runClick } from './fde-run.js';
 
 let mode = 'binary';
 let naive = false;
@@ -265,11 +267,12 @@ function bugsHtml() {
 }
 
 export function gradersHtml() {
-  return evalVsGraderHtml() + kindsHtml() + layersHtml() + benchHtml() + codeHtml() + picksHtml() + bugsHtml();
+  return evalVsGraderHtml() + kindsHtml() + layersHtml() + benchHtml() + runHtml() + codeHtml() + picksHtml() + bugsHtml();
 }
 
 /** Delegated click handler for the bench. Returns true if it consumed the event. */
 export function graderClick(e, root) {
+  if (runClick(e, root)) return true;
   const l = e.target.closest('[data-layer]');
   if (l && root.contains(l)) {
     layerId = l.dataset.layer;
