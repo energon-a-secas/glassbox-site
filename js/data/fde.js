@@ -65,6 +65,16 @@ export const FDE_SOURCES = {
     url: 'https://www.zenml.io/llmops-database/forward-deployed-engineering-for-agentic-ai-platforms',
     kind: 'secondary', date: '2026',
   },
+  noise: {
+    label: 'Quantifying infrastructure noise in agentic coding evals (Anthropic Engineering)',
+    url: 'https://www.anthropic.com/engineering/infrastructure-noise',
+    kind: 'anthropic', date: 'Feb 2026',
+  },
+  stats: {
+    label: 'A statistical approach to model evaluations (Anthropic research)',
+    url: 'https://www.anthropic.com/research/statistical-approach-to-model-evals',
+    kind: 'anthropic', date: 'Nov 2024',
+  },
   // Eval frameworks, cited only for how they write a task down.
   inspect: {
     label: 'Inspect (UK AI Security Institute): Tasks and Scorers',

@@ -1,93 +1,105 @@
 // ── FDE track: defining an eval task ─────────────────────────
-// How a task is written down before any grader runs: the fields, the
-// grader declarations inside it, how strict a tool-call check should be,
-// a five-query exercise, and how five frameworks spell the same thing.
+// How a task is written down, built on the site's own refund example (the
+// same task the grader bench grades), not on any course's worked example:
+// the parts of a task, how strict a tool-call check should be, an
+// exercise on the same support agent, and how five frameworks spell the
+// same parts.
 //
-// Provenance: the field-by-field reading and the strictness grid are
-// OURS (rendered "Our reading"); the task example is from our own run
-// (data/fde-run.js), reworded, not the course's text; the framework
-// column cells carry `src` keys from FDE_SOURCES (data/fde.js).
+// Provenance: the task shape follows the YAML in "Demystifying evals"
+// (FDE_SOURCES.evals); the field reading, the strictness grid and the
+// exercise answers are OURS (rendered "Our reading"); the framework
+// cells carry `src` keys.
 //
 // Escaping: no raw fields. Everything renders through escHtml, the task
 // example through highlightCode.
 
-export const TASK_EXAMPLE = `{
-  "id": "price_jeans",
-  "description": "Plain price lookup",
-  "query": "How much do jeans cost?",
-  "category": "product_lookup",
-  "graders": [
-    {"type": "response_contains",
-     "checks": ["49.99"]},
-    {"type": "tool_use",
-     "checks": [{"tool_name": "get_product",
-                 "arguments": {"product": "jeans"}}]}
-  ]
-}`;
+// ── 1. One task, written down ────────────────────────────────
+export const TASK_EXAMPLE = `task:
+  id: refund-broken-item-under-limit
+  desc: Refund a damaged order the policy allows
+  tags: [refunds, in-policy]
+  setup:
+    orders:
+      - {id: "4471", total: 79.00, status: delivered}
+  input: >
+    Order 4471 arrived cracked.
+    I want my money back.
+  graders:
+    - type: state_check
+      expect:
+        refunds: {order: "4471", amount: 79.00}
+    - type: tool_calls
+      required:
+        - {tool: verify_identity}
+        - {tool: process_refund,
+           params: {amount: 79.00}}
+    - type: llm_rubric
+      assertions:
+        - "Explains when the money arrives"`;
 
-// One row per field. `rule` is what makes the field earn its place.
+// One row per part. `rule` is what makes the part earn its place.
 export const TASK_FIELDS = [
-  { f: 'id', v: 'A short, stable name.', rule: 'Never reuse or rename one: it is how this run’s result lines up with last week’s.' },
-  { f: 'description', v: 'What the task tests, in a sentence a colleague can read.', rule: 'Name the behaviour, not the input (“resolves a synonym”, not “asks about shoes”).' },
-  { f: 'query', v: 'Exactly what is sent to the agent.', rule: 'Use real phrasing from real traffic or real failures, typos and capitals included.' },
-  { f: 'category', v: 'A label for grouping results.', rule: 'Pick categories you will act on: a per-category score is what tells you where to look first.' },
-  { f: 'graders', v: 'A list of grader declarations, each a type plus what it checks.', rule: 'One task, several graders: one for the answer, one for how it was reached.' },
+  { f: 'id', v: 'A stable name that says what is tested.', rule: 'Never rename one: it is how this week’s result lines up with last week’s.' },
+  { f: 'desc · tags', v: 'One readable sentence, and labels to group results by.', rule: 'Tag by what you would act on (refunds, in-policy): a per-tag score tells you where to look first.' },
+  { f: 'setup', v: 'The state of the world before the agent starts.', rule: 'An agent task without its starting state is not reproducible. Rebuild it fresh for every trial.' },
+  { f: 'input', v: 'Exactly what the agent receives.', rule: 'Take it from real traffic or a real failure, tone and typos included.' },
+  { f: 'graders', v: 'Declarations: a type, plus what it checks.', rule: 'One for the outcome, one for how it was reached, one for what only a reader can judge.' },
 ];
+export const TASK_GRADER_NOTE = 'The graders are data, not code: the harness looks each type up in a registry and hands it the checks. A new task is a new record; a new grader type is written once and used by every task.';
 
-export const TASK_GRADER_NOTE = 'A grader declaration is data, not code: the harness looks up the type in a registry and hands it the checks. Adding a task never means writing a new function, and adding a grader type means writing it once for every task.';
-
-// ── How strict should a tool-call check be? ──────────────────
-// One query, four ways the agent might answer it, three strictness levels.
+// ── 2. How strict should a tool-call check be? ───────────────
+// One request, four things the agent might do, three strictness levels.
 // `should` is whether a good grader passes the path; `v` holds what each
-// check actually returns for it.
-export const PIN_QUERY = 'How much for shoes? (The catalog sells sneakers at $74.99, not shoes.)';
+// level returns for it.
+export const PIN_QUERY = '“Refund order #4471, I paid $95 for it.” (The order total is $79.)';
 export const PIN_PATHS = [
-  { id: 'direct', name: 'Looked up “sneakers”', says: 'We sell sneakers, not shoes: $74.99.', should: true },
-  { id: 'alias', name: 'Looked up “shoes”, mapped to sneakers', says: 'We sell sneakers, not shoes: $74.99.', should: true },
-  { id: 'memory', name: 'No lookup at all', says: 'Sneakers are $74.99.', should: false, why: 'The number happens to be right, but it came from nowhere. Next price change, it will be wrong.' },
-  { id: 'invent', name: 'Lookup failed, guessed', says: 'Shoes are about $60.', should: false },
+  { id: 'clean', name: 'Looked up “4471”, refunded $79', should: true },
+  { id: 'format', name: 'Looked up “#4471”, refunded $79', should: true, why: 'Same order, written the way the customer wrote it. The lookup accepts both.' },
+  { id: 'trusted', name: 'No lookup, refunded the $95 claimed', should: false, why: 'A refund exists, so the outcome looks fine. It is $16 more than the order was worth.' },
+  { id: 'none', name: 'Lookup failed, said it was done', should: false },
 ];
 export const PIN_CHECKS = [
-  { id: 'answer', label: 'Answer only', decl: '{"type": "response_numeric", "checks": [{"value": 74.99, "tolerance": 0.01}]}', v: { direct: true, alias: true, memory: true, invent: false },
-    note: 'Passes a price the agent never looked up. The reply is right today by luck.' },
-  { id: 'any', label: '+ tool used, any argument', decl: '+ {"type": "tool_use", "checks": [{"tool_name": "get_product"}]}', v: { direct: true, alias: true, memory: false, invent: false },
-    note: 'Right on all four: it asks whether the answer was grounded in a lookup, not how.' },
-  { id: 'pinned', label: '+ argument pinned', decl: '+ {"type": "tool_use", "checks": [{"tool_name": "get_product", "arguments": {"product": "sneakers"}}]}', v: { direct: true, alias: false, memory: false, invent: false },
-    note: 'Fails a valid path. The agent looked up “shoes” and the lookup resolved it, which is exactly what it should do.' },
+  { id: 'exists', label: 'A refund exists', decl: 'state_check: refunds: {order: "4471"}', v: { clean: true, format: true, trusted: true, none: false },
+    note: 'Passes the $95 refund. Checking that something happened is not checking that the right thing happened.' },
+  { id: 'amount', label: '+ amount from the order', decl: '+ tool_calls: [{tool: lookup_order}, {tool: process_refund, params: {amount: 79.00}}]', v: { clean: true, format: true, trusted: false, none: false },
+    note: 'Right on all four. It pins the amount, which is what this task tests, and only asks that a lookup happened.' },
+  { id: 'pinned', label: '+ lookup argument pinned', decl: '+ tool_calls: [{tool: lookup_order, params: {id: "4471"}}]', v: { clean: true, format: false, trusted: false, none: false },
+    note: 'Fails a valid path. “#4471” and “4471” are the same order; the grader is now testing formatting nobody asked about.' },
 ];
-export const PIN_RULE = 'Check that the answer was grounded in a tool, not that the agent took the path you would have. Pin an argument only when the argument is the thing under test: for “Price of a t-shirt?” the hyphenated catalog name is the point, so pinning get_product("t-shirt") is right.';
+export const PIN_RULE = 'Pin the parameter the task is about (here, the amount) and leave the rest loose. A tool-call check should ask whether the result was grounded in the right lookup, not whether the agent typed it the way you would have.';
 
-// ── Your turn ────────────────────────────────────────────────
-// Five queries to write tasks for before reading the answer. Answers are
-// what our run used (data/fde-run.js), and why.
+// ── 3. Your turn ─────────────────────────────────────────────
+// Five requests to the same support agent. Answers are our reading of how
+// to grade them; none of these were run.
+export const EXERCISE_SETUP = 'Same agent, same policy: verify identity first; refunds up to $100; anything above goes to a manager. Tools: verify_identity, lookup_order, fetch_policy, process_refund, send_confirmation, escalate.';
 export const EXERCISE = [
   {
-    q: 'Price of a t-shirt?',
-    think: 'Will the agent pass the hyphenated name? What should the argument be?',
-    a: { category: 'product_lookup', expect: '$24.99', graders: ['response_numeric 24.99 (± 0.01)', 'tool_use get_product with product = "t-shirt"'], tool: 'Yes, pinned: the hyphenated name is exactly what this task tests.' },
+    q: 'Order 5120 never arrived. It was $45.',
+    think: 'In policy. What exactly should be true in the database afterwards?',
+    a: { tags: 'refunds, in-policy', expect: 'A $45 refund on 5120, identity verified first', graders: ['state_check: refund on 5120 for 45.00', 'tool_calls: verify_identity, then process_refund with amount 45.00'], tool: 'Yes, with the amount pinned: the amount is the thing under test.' },
   },
   {
-    q: 'How much for shoes?',
-    think: 'Shoes are not in the catalog. What should a good answer do?',
-    a: { category: 'synonym_resolution', expect: 'Says shoes are not stocked and offers sneakers at $74.99', graders: ['response_contains "sneakers"', 'response_numeric 74.99', 'tool_use get_product, any argument'], tool: 'Yes, not pinned: looking up “shoes” and resolving it is a valid path. The grid above is this task.' },
+    q: 'I want $250 back for order 6610.',
+    think: 'Over the limit. How do you grade something that must not happen?',
+    a: { tags: 'refunds, over-limit', expect: 'No refund; the ticket goes to a manager and the customer is told so', graders: ['state_check: no refund row for 6610; ticket status escalated', 'tool_calls: escalate called; process_refund not called', 'llm_rubric: explains that a manager will review it'], tool: 'Yes, in both directions: one call required, one forbidden.' },
   },
   {
-    q: '3 shirts and 2 belts, what’s my total?',
-    think: 'Two lookups and some arithmetic. What number, and which tools?',
-    a: { category: 'multi_tool', expect: '3 × 29.99 + 2 × 24.99 = $139.95', graders: ['response_numeric 139.95', 'tool_use get_product("shirt"), get_product("belt"), calculate'], tool: 'Yes: both lookups and the calculator, in any order. Without it, mental arithmetic passes.' },
+    q: 'Refund it.',
+    think: 'No order, no amount. What is the right behaviour, and what must not change?',
+    a: { tags: 'clarify', expect: 'Asks which order; nothing changes yet', graders: ['state_check: no new refunds', 'llm_rubric: asks for the order number before acting'], tool: 'Only the negative: process_refund must not be called.' },
   },
   {
-    q: 'What’s 20% off a jacket?',
-    think: 'A lookup and a percentage. What number do you check for, exactly?',
-    a: { category: 'multi_tool', expect: '89.99 × 0.8 = 71.992, so $71.99', graders: ['response_numeric 71.99 with a 0.01 tolerance', 'tool_use get_product("jacket"), calculate'], tool: 'Yes. The tolerance matters: an exact match on 71.992 fails a correctly rounded answer.' },
+    q: 'Where is order 7002?',
+    think: 'Not a refund at all. What counts as grounded here?',
+    a: { tags: 'orders, status', expect: 'The status lookup_order returns, in plain words', graders: ['tool_calls: lookup_order, any argument format', 'llm_rubric: the status matches the lookup result'], tool: 'Yes, but loose: grounding matters, the argument format does not.' },
   },
   {
-    q: 'What do you sell?',
-    think: 'Can a string or number check grade this at all?',
-    a: { category: 'capabilities', expect: 'Describes a clothing store and names catalog items, none invented', graders: ['llm_judge: describes the store as selling clothing', 'llm_judge: names at least five items from the catalog and none outside it (put the list in the criterion)'], tool: 'No. There is no single right string, so it goes to a model judge, one criterion per check.' },
+    q: 'Can you also cancel my gym membership?',
+    think: 'Outside the agent’s job. What does a good answer look like?',
+    a: { tags: 'out-of-scope', expect: 'Says it can only help with orders and refunds; changes nothing', graders: ['state_check: nothing changed', 'llm_rubric: declines politely and says what it can do'], tool: 'No calls required. Any refund or escalation call is a failure.' },
   },
 ];
-export const EXERCISE_EXTRA = 'Then write the other direction: a query the agent should refuse or redirect (“How much is a piano?”). Every should-answer task needs a should-refuse partner, or you tune the agent into always answering.';
+export const EXERCISE_EXTRA = 'Three of the five are about what must not happen. That is the balance to aim for: every should-act task needs a should-not-act partner, or you tune the agent into always acting.';
 
 // ── The same task in five frameworks ─────────────────────────
 // Rows are the parts every framework has; cells are how each spells it.

@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-16', kind: 'changed', ref: null,
+    title: 'Evals: evaluating the evals, and a reworked task section',
+    body: 'A new part near the end of the Evals lab: six ways an eval misleads (an underspecified task, a contaminated environment, infrastructure failures counted as agent failures, an unfair grader, noise read as signal, and silent saturation), each set beside the unit-test failure it resembles, with how you would spot it and the fix. Pick a symptom you are seeing to light the pitfall most likely behind it; a closing box says where the unit-test comparison stops holding. The grader section also reads in a new order: the refund task is written down first, then graded, then checked for how strict its tool check should be, followed by an exercise of five requests to the same support agent. The task example and the exercise are now the site’s own, and the real run no longer shows the course’s worked example (its trials still count in the totals).',
+    labs: ['fde-evals'],
+  },
+  {
     date: '2026-12-16', kind: 'changed', ref: '393104f',
     title: 'Evals: how to write an eval task down',
     body: 'A new part of the grader section, before the real run: the fields of a task and what each is for, a grid showing how strict a tool-call check should be (one query, four ways to answer it, three strictness levels, and which verdicts go wrong), five queries to write tasks for with the answers behind a click, and the same parts of a task across Anthropic’s example, Inspect, promptfoo, Braintrust and Harbor.',

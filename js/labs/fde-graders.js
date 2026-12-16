@@ -1,11 +1,13 @@
 // ── FDE track: graders, worked (a partial, not a lab) ────────
-// Everything the Evals lab says about graders: eval vs grader, the three
-// kinds with their rules, a format-gate-then-judge walk, a measured run
-// (fde-run.js), then a
-// bench where one support task is graded by the source's own stack across
-// seven hand-authored trials (pick a scoring mode, add a naive string
-// check, open a trial), then the three kinds written as code, a lookup by
-// agent type, and the published cases where the grader was the bug.
+// Everything the Evals lab says about graders, in reading order (see
+// gradersHtml): eval vs grader, the task written down (fde-tasks.js), the
+// three kinds with their rules, a format-gate-then-judge walk, a bench
+// where the refund task is graded by the source's own stack across seven
+// hand-authored trials (pick a scoring mode, add a naive string check,
+// open a trial), the bench's graders as code, how strict a tool check
+// should be plus an exercise (fde-tasks.js), a measured run (fde-run.js),
+// a lookup by agent type, the frameworks table, and the published cases
+// where the grader was the bug.
 // State lives at module scope so it survives the #fdeBench rebuild and a
 // lab remount; graderClick(e) returns whether it consumed the event.
 
@@ -18,7 +20,7 @@ import {
 import { escHtml, highlightCode } from '../utils.js';
 import { chip, ours, sourcedLi } from './fde-common.js';
 import { runHtml, runClick } from './fde-run.js';
-import { tasksHtml, taskClick } from './fde-tasks.js';
+import { taskDefHtml, taskChecksHtml, frameworksHtml, taskClick } from './fde-tasks.js';
 
 let mode = 'binary';
 let naive = false;
@@ -187,7 +189,7 @@ function benchHtml() {
   return `
     <div class="lab-sub" id="fdeBench" data-section="Grader bench">
       <h3>One task, seven trials, every grader</h3>
-      <p class="lab__lead"><span class="fde-sim">Hand-authored example, not measured data</span> A support agent handles a refund. The grader stack is the one Anthropic sketches for exactly this kind of task ${chip('evals')}: a state check on the database, a tool-call check, a turn limit, and a model rubric with three assertions. Each trial below breaks a different grader. Open one to read the transcript and see why each grader decided as it did.</p>
+      <p class="lab__lead"><span class="fde-sim">Hand-authored example, not measured data</span> The refund task from the top of this section, now graded by the fuller stack Anthropic sketches for exactly this kind of task ${chip('evals')}: a state check on the database, a tool-call check, a turn limit, and a model rubric with three assertions. Each trial below breaks a different grader. Open one to read the transcript and see why each grader decided as it did.</p>
       <div class="fde-cols fde-gb__setup">
         <div class="fde-card">
           <h4>${escHtml(BENCH_TASK.title)}</h4>
@@ -268,7 +270,11 @@ function bugsHtml() {
 }
 
 export function gradersHtml() {
-  return evalVsGraderHtml() + kindsHtml() + layersHtml() + benchHtml() + tasksHtml() + runHtml() + codeHtml() + picksHtml() + bugsHtml();
+  // Reading order: what an eval is → the task → the graders that judge it →
+  // the bench grading that task → its graders as code → how strict to be,
+  // and your turn → a measured run → lookups → when the grader is wrong.
+  return evalVsGraderHtml() + taskDefHtml() + kindsHtml() + layersHtml() + benchHtml() + codeHtml()
+    + taskChecksHtml() + runHtml() + picksHtml() + frameworksHtml() + bugsHtml();
 }
 
 /** Delegated click handler for the bench. Returns true if it consumed the event. */
