@@ -96,6 +96,53 @@ export const FDE_SOURCES = {
     url: 'https://docs.harborframework.com/tasks/overview',
     kind: 'framework', date: 'docs, Dec 2026',
   },
+  // Inference: what one call reports and what it costs (Metrics lab).
+  // Appended last so every earlier chip keeps its number.
+  latency: {
+    label: 'Reducing latency (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  ratelimits: {
+    label: 'Rate limits (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/api/rate-limits',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  apierrors: {
+    label: 'Claude API errors (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/api/errors',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  stops: {
+    label: 'Stop reasons and fallback (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  pricing: {
+    label: 'Pricing (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/about-claude/pricing',
+    kind: 'anthropic', date: 'docs, read 16 Dec 2026',
+  },
+  thinking: {
+    label: 'Thinking (Claude docs)',
+    url: 'https://platform.claude.com/docs/en/build-with-claude/thinking',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  releases: {
+    label: 'Claude Platform release notes',
+    url: 'https://platform.claude.com/docs/en/release-notes/overview',
+    kind: 'anthropic', date: 'docs, Dec 2026',
+  },
+  otel: {
+    label: 'OpenTelemetry: semantic conventions for generative AI metrics (Development status)',
+    url: 'https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md',
+    kind: 'framework', date: 'spec, Dec 2026',
+  },
+  btmonitor: {
+    label: 'Braintrust: Monitor production (dashboards and alerts)',
+    url: 'https://docs.braintrust.dev/deploy/monitor',
+    kind: 'framework', date: 'docs, Dec 2026',
+  },
 };
 
 // ── 1. The role ──────────────────────────────────────────────

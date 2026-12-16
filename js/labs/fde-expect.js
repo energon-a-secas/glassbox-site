@@ -1,6 +1,7 @@
 // ── FDE track 4/4: Expectations and metrics ──────────────────
 // Setting expectations before the build (success criteria), where each
-// number is measured across the engagement (four stages), and a model
+// number is measured across the engagement (four stages), what every model
+// call reports and what a task costs (the fde-inference partial), and a model
 // comparison to run the recipe on: twelve hand-authored cases where the
 // aggregate says "upgrade" and the per-case view says "not yet".
 
@@ -10,6 +11,7 @@ import {
 } from '../data/fde-expect.js';
 import { escHtml } from '../utils.js';
 import { chip, ours, sourcedLi, fdeHead, sourcesHtml } from './fde-common.js';
+import { inferenceHtml, inferenceClick } from './fde-inference.js';
 
 let view = 'aggregate';
 let critWeight = 1;
@@ -146,12 +148,13 @@ function recipeHtml() {
 export function mountFdeExpect(root) {
   root.innerHTML = `
     <section class="lab lab-fde">
-      ${fdeHead('fde-expect', 'FDE track: expectations and metrics', 'A customer trusts an agent when the numbers were agreed before anyone saw a result. This lab covers how those numbers are set, where each one is measured, and how to read them when a new model arrives promising to be better.')}
+      ${fdeHead('fde-expect', 'FDE track: expectations and metrics', 'A customer trusts an agent when the numbers were agreed before anyone saw a result. This lab covers how those numbers are set, where each one is measured, what every model call reports and costs, and how to read them when a new model arrives promising to be better.')}
       ${criteriaHtml()}
       ${stagesHtml()}
+      ${inferenceHtml()}
       ${compareHtml()}
       ${recipeHtml()}
-      ${sourcesHtml(['success', 'ideas', 'evals', 'webinar'])}
+      ${sourcesHtml(['success', 'ideas', 'evals', 'webinar', 'latency', 'ratelimits', 'apierrors', 'stops', 'pricing', 'thinking', 'releases', 'otel', 'btmonitor'])}
     </section>`;
 
   const redraw = (focusSel) => {
@@ -159,6 +162,7 @@ export function mountFdeExpect(root) {
     if (focusSel) root.querySelector(focusSel)?.focus();
   };
   root.addEventListener('click', (e) => {
+    if (inferenceClick(e, root)) return;
     const b = e.target.closest('[data-cmp-view]');
     if (!b) return;
     view = b.dataset.cmpView;
