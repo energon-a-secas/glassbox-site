@@ -31,6 +31,12 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
+    date: '2026-12-16', kind: 'changed', ref: '7f59983',
+    title: 'Evals: graders, with worked examples',
+    body: 'The grader section now starts with the difference between an eval and a grader, gives code, model and human graders their own rules, and follows four invoice extractions through a code format gate, a model judge and a human spot check. Then one refund task runs through seven trials, each breaking a different grader: pick binary, weighted or hybrid scoring and open a trial to see what each grader saw. A real run follows: a shopping agent graded by code checks and an LLM judge on the live API, from 31% to 100% across three stages, with what the failing transcripts showed and what fixed them. Then the three kinds written as code, which grader to use for which check, and published cases where the grader was the bug.',
+    labs: ['fde-evals'],
+  },
+  {
     date: '2026-12-16', kind: 'fixed', ref: 'a9cf544',
     title: 'Agent graph, side menu and code samples no longer break',
     body: 'Agent Loop nodes wrap into rows instead of piling on top of each other, and stack on a phone. On a short lab the side menu fades and scrolls where it is cut off instead of silently ending, and a phone strip opens at its start. Code samples in Context and Agent Loop lost their striped per-line boxes, apostrophes in samples no longer show as "&#39;", the Foundations "pays off next" labels no longer spill over their text, and the Partner lab lists all fifteen sources it cites.',
