@@ -1,15 +1,17 @@
 // ── FDE track 3/4: Evals and the harness ─────────────────────
 // The anatomy of one eval run (clickable, each node resolving to its
-// glossary entry), the three grader kinds, capability vs regression as a
+// glossary entry), the graders (fde-graders.js: kinds, a worked bench,
+// code, a lookup, grader bugs), capability vs regression as a
 // lifecycle, the hillclimbing loop, and pass@k vs pass^k as a live curve.
 // Sliders are patched in place, never rebuilt: replacing a range input
 // mid-drag drops the pointer capture.
 
 import {
-  EVAL_TERMS, GRADERS, EVAL_RULES, EVAL_ANATOMY, HILLCLIMB, HILLCLIMB_NOTE, EVAL_KINDS, EVAL_GRADUATE,
+  EVAL_TERMS, EVAL_RULES, EVAL_ANATOMY, HILLCLIMB, HILLCLIMB_NOTE, EVAL_KINDS, EVAL_GRADUATE,
 } from '../data/fde-evals.js';
 import { escHtml } from '../utils.js';
 import { chip, sourcedLi, fdeHead, sourcesHtml } from './fde-common.js';
+import { gradersHtml, graderClick } from './fde-graders.js';
 
 const TERM = Object.fromEntries(EVAL_TERMS.map((t) => [t.term, t.def]));
 let node = 'transcript';
@@ -35,24 +37,6 @@ function anatomyHtml() {
       </div>
       <div class="fde-anat__def" aria-live="polite"><b>${escHtml(n.term)}</b> ${escHtml(TERM[n.term] || '')} ${chip('evals')}</div>
       <p class="fde-muted">Two harnesses, easy to confuse: the <b>evaluation harness</b> runs the tasks, records and grades them; the <b>agent harness</b> (model, prompt, tools) is the thing under test. A score belongs to the pair, never to the model alone. ${chip('evals')}</p>
-    </div>`;
-}
-
-function gradersHtml() {
-  return `
-    <div class="lab-sub" data-section="Graders">
-      <h3>Three kinds of grader, one rule for choosing</h3>
-      <p class="lab__lead">Pick the fastest, most reliable, most scalable method that can judge the thing ${chip('success')}. In practice: code wherever an answer can be matched, a model on an expert-written rubric for judgment calls, and humans to calibrate the model ${chip('ideas')}.</p>
-      <div class="fde-graders">
-        ${GRADERS.map((g, i) => `
-          <div class="fde-card fde-grader fde-grader--${i}">
-            <h4>${escHtml(g.kind)} graders</h4>
-            <p class="fde-muted">${escHtml(g.examples)}</p>
-            <p><span class="store__tag">Good</span>${escHtml(g.good)}</p>
-            <p><span class="store__tag">Costs</span>${escHtml(g.bad)}</p>
-          </div>`).join('')}
-      </div>
-      <p class="fde-muted">Read across: speed and repeatability fall left to right, nuance rises. That is why the three get combined rather than chosen between. ${chip('evals')}</p>
     </div>`;
 }
 
@@ -177,6 +161,7 @@ export function mountFdeEvals(root) {
     </section>`;
 
   root.addEventListener('click', (e) => {
+    if (graderClick(e, root)) return;
     const b = e.target.closest('[data-node]');
     if (!b) return;
     node = b.dataset.node;

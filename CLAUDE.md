@@ -49,6 +49,7 @@ js/
     sdk-sessions.js   L5 demo data: one investigation transcript (SESS_TRUNK) and two continuations, each with a clean reply and a tainted one
     fde.js            FDE track data (beyond the exam): FDE_SOURCES (the one source registry for all four FDE labs), the role from Anthropic's postings, the ladder + exam-domain bridge, layers, goals, the FDE team's 5-phase/13-step method with gates, fit check + routes, ARD, acceptance criteria, golden-set rules
     fde-evals.js      Eval vocabulary, anatomy of a run, graders, capability vs regression, hillclimbing loop, eval rules
+    fde-graders.js    EVAL_VS_GRADER, GRADER_RULES (use + rules per kind), the format-then-judgment walk (LAYER_*: four hand-authored invoice extractions through a code gate, a model judge and a human check), the grader bench (BENCH_*: one refund task, its grader stack as YAML, seven HAND-AUTHORED trials that each break a different grader, three scoring modes), GRADER_CODE (the kinds as code), GRADER_PICKS (check → grader by agent type), GRADER_BUGS (published cases where the grader was wrong)
     fde-expect.js     Success criteria, metric stages, the model-comparison recipe, and COMPARE_CASES: 12 HAND-AUTHORED cases (labelled a simulation on the page) built so B wins the average and breaks a critical case
     partner.js        Partner track (between the exam and FDE): PARTNER_SOURCES (its own registry), surfaces + true/false, model tiers, the path picker (PT_DRIVERS / PT_PATHS / pickPath), the 4-call simulation, PARTNER_FIXES (course claims the docs contradict)
     partner-install.js  Install day (endpoints, kickoff decisions, auth paths), the isolation-layer matrix, the headless flag bench (PT_FLAGS / PT_GOALS: `need` + `warn`)
@@ -80,6 +81,7 @@ js/
     rollout-delivery.js Partial: the delivery half of Rollout (deliveryClick returns whether it consumed the event)
     partner-common.js  Partial: partnerNavHtml (the track's reading order, one list) + PARTNER_SOURCES chips/sources list + the decision primitive (decisionHtml / decisionClick, picks at module scope) both partner labs use
     partner-install.js Partial: install day, isolation layers, headless bench for partner.js (installClick returns whether it consumed the event)
+    fde-graders.js Partial: everything the Evals lab says about graders (eval vs grader, kinds + rules, format-then-judgment, bench, code, lookup, bugs); graderClick(e, root) returns whether it consumed the event
     fde-common.js  Partial: source chips, "Our reading" badge, the track nav, per-lab sources list
     changelog.js  "What's new" (`half: 'site'`, key n): the last RECENT_DAYS on top with the labs they touched, then month groups; a kind filter that hides entries, never sections
     drill-recall.js  The drill's "Since last time" card: history.js aggregates → the setup view's domain bars and its two preset buttons
