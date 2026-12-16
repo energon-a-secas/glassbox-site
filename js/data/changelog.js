@@ -31,7 +31,7 @@ export const CHANGE_KINDS = [
 
 export const CHANGES = [
   {
-    date: '2026-12-16', kind: 'added', ref: null,
+    date: '2026-12-16', kind: 'added', ref: 'b830a99',
     title: 'Metrics: what to measure at inference',
     body: 'The FDE Metrics lab now covers what every model call reports and costs. Nine families (latency, tokens, cost, cache, capacity, errors and retries, stop reasons, agent shape, quality on live traffic) each name what to record, where it comes from, the trap, the OpenTelemetry name and what Braintrust charts. One refund-agent call is opened up field by field, and a calculator adds up what a four-call task costs by model, with caching, US-only inference and the Batch API. The stop_reason glossary entry also lists the values the current API returns beyond the guide.',
     labs: ['fde-expect'],
